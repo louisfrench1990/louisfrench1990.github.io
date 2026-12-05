@@ -4327,7 +4327,7 @@ function todayHomeHTML(){var info=todayInfo();var d=new Date();var DY=['SUN','MO
   if(info.state==='pre'){ttl='Season starts soon';sub='Your programme opens on day one.';rest=true;}
   else if(info.state==='post'){ttl='Season complete';sub='Combine time.';rest=true;}
   else{var wd=info.wd||dn;
-    if(wd==='SAT'){ttl='Coach\'s choice';sub='Your coach sets today\'s session in class.';rest=true;}
+    if(wd==='SAT'){var _sn=satNote(info.week);ttl=_sn?'Gym closed':'Coach\'s choice';sub=_sn||'Your coach sets today\'s session in class.';rest=true;}
     else if(wd==='SUN'){var sw=D.weeks&&D.weeks.find(function(x){return x.week===info.week;});var sp=sw&&sw.days&&sw.days.SUN&&sw.days.SUN.sunday&&D.lib&&D.lib[sw.days.SUN.sunday];
       if(sp&&sp.intensity&&sp.intensity!=='light'){ttl=clean(String(sp.title||'Today\'s session'));sub=sp.category?capWord(String(sp.category))+' — for time':'A full session today.';rest=false;}   // an overridden/hard Sunday is a real training day, not recovery
       else{ttl='Recovery day';sub='Zone-2 + prehab / rehab — nothing heavy into Monday.';rest=true;}}
@@ -5134,6 +5134,7 @@ window.importLog=function(inp){var f=inp.files&&inp.files[0];if(!f)return;var fr
     var added=0;for(var d in clean){ if(!LOG[d])LOG[d]=clean[d]; else { for(var pid in clean[d].pieces)LOG[d].pieces[pid]=clean[d].pieces[pid]; } added++; }
     saveLOG();openMyLog();render();var st2=document.getElementById('mlStatus');if(st2)st2.textContent='Imported '+added+' day'+(added===1?'':'s')+' of log.';};
   fr.readAsText(f);inp.value='';};
+function satNote(wk){try{var w=D&&D.weeks&&D.weeks.find(function(x){return x.week===wk;});var d=w&&w.days&&w.days.SAT;return (d&&d.note)||'';}catch(e){return '';}}   // closed Saturday (e.g. Boxing Day): show its note instead of "coach's choice" (2026-12-05)
 function matchLift(s){s=String(s).toLowerCase();
   if(/\bdb\b|dumbbell|kettlebell|goblet|\bkb\b|devil/.test(s))return null;
   if(s.indexOf('front squat')>=0)return 'frontsquat';
@@ -5533,7 +5534,7 @@ function curSel(){   // coach day-nav: current {weekPos,wd} — from selDay, els
 }
 // A short one-line headline for a given day+track — used by the member week-ahead strip.
 function dayHeadline(weekObj,wdKey){
-  if(wdKey==='SAT')return "Coach's choice";
+  if(wdKey==='SAT')return (weekObj&&weekObj.days&&weekObj.days.SAT&&weekObj.days.SAT.note)?'Gym closed':"Coach's choice";
   if(wdKey==='SUN')return "Zone-2 + accessory";
   var d=weekObj&&weekObj.days&&weekObj.days[wdKey];if(!d)return 'Rest';
   var ids=(d.tracks&&d.tracks[track])||[];var wod=null,first=null;
@@ -5605,7 +5606,7 @@ function renderInner(){
   document.getElementById('dateMeta').textContent='Week '+info.week+'  '+esc(w.block||'')+'  '+esc((cal.start||w.start||''));
   document.getElementById('trackName').textContent=unlocked?TL[track]:'';
   // weekend
-  if(info.wd==='SAT'){document.getElementById('body').innerHTML='<div class="centre"><div class="bd">Saturday</div><div>Coach\'s choice — set on the day.</div></div>';foot.style.display='none';document.getElementById('rpe').style.display='none';return;}
+  if(info.wd==='SAT'){document.getElementById('body').innerHTML='<div class="centre"><div class="bd">Saturday</div><div>'+esc(satNote(info.week)||'Coach\'s choice — set on the day.')+'</div></div>';foot.style.display='none';document.getElementById('rpe').style.display='none';return;}
   if(info.wd==='SUN'){var su=piece(d.sunday);
     if(su){document.getElementById('rpe').style.display='none';foot.style.display='none';document.getElementById('body').innerHTML=sec(d.sunday);return;}   // single-card Sunday session (sec renders its own title); coach gets the ✎ Edit control via sec()
     if(!(d.tracks&&(d.tracks[track]||d.tracks.class))){document.getElementById('rpe').style.display='none';foot.style.display='none';document.getElementById('body').innerHTML='<div class="centre"><div class="bd">Sunday</div><div>Zone-2 + accessory / rest</div></div>';return;}
@@ -5755,7 +5756,7 @@ function renderWeek(){
     if(isCoach&&!isWknd&&d.tracks){var ct=wkTrack[wd]||'class';
       trackTabs='<div class="wktabs">'+TRK.filter(function(t){return d.tracks[t];}).map(function(t){return '<button class="'+(t===ct?'on':'')+'" onclick="setWkTrack(\''+wd+'\',\''+t+'\')">'+TL[t]+'</button>';}).join('')+'</div>';}
     var inner;
-    if(wd==='SAT'){inner='<div class="wkmeta">Coach\'s choice</div>';}
+    if(wd==='SAT'){inner='<div class="wkmeta">'+esc((d&&d.note)||'Coach\'s choice')+'</div>';}
     else if(wd==='SUN'){var su=d.sunday&&piece(d.sunday);inner='<div class="wkmeta">'+(su?esc(clean(su.title)):'Zone-2 engine + prehab & accessory (~60 min)')+'</div>';}
     else if(isCoach&&d.tracks){var ct2=wkTrack[wd]||'class';inner='<div class="wkmeta">'+meta+'</div>'+wkTrackBody(d,ct2);}
     else{
