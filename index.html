@@ -5343,7 +5343,7 @@ window.cardSave=function(id,unit){var _b=vaultSnap();var v;if(unit==='time'){v=t
 window.skillToggle=function(i){var _b=vaultSnap();CRD.v['sk'+i]=CRD.v['sk'+i]?0:1;saveCRD();openMyLog();showChanges(_b);};
 function cardDetailHTML(def){var r=cardRating(def),t=tierOf(r.rating);
   var top='<div class="acard ath-card"><div class="ath-top"><div><div class="ath-nm">'+esc(def.name)+'</div><div class="ath-tier tier-'+(t?t.key:'none')+'">'+esc(t?t.name:'Unranked')+'</div></div><div class="ath-ov"><b>'+(r.rating==null?'–':r.rating)+'</b><span>'+esc(def.name)+'</span></div></div>'
-    +'<div class="ath-foot">'+r.n+' of '+r.m+' tested'+(r.rating==null&&r.m>1?' \u2014 test at least 2 for a rating':'')+'. The rating is the average of the tests you\u2019ve done.'+(function(){var nx=def.tests.filter(function(t,i){return r.scores[i]==null;})[0];return nx?(' Next: try '+esc(nx[1])+'.'):'';})()+'</div>'+(function(){var g=ageGrade();if(!def.ag||g<=1||r.rating==null)return '';return '<div class="ath-ag">Age-graded for age '+athleteAgeNow()+': <b>'+cardRating(def,g).rating+'</b></div>';})()+'</div>';
+    +'<div class="ath-foot">'+r.n+' of '+r.m+' tested'+(r.rating==null&&r.m>1?' \u2014 test at least 2 for a rating':'')+'. The rating is the average of your best '+Math.min(2,def.tests.length)+' \u2014 adding more tests can only push it up.'+(function(){var nx=def.tests.filter(function(t,i){return r.scores[i]==null;})[0];return nx?(' Next: try '+esc(nx[1])+'.'):'';})()+'</div>'+(function(){var g=ageGrade();if(!def.ag||g<=1||r.rating==null)return '';return '<div class="ath-ag">Age-graded for age '+athleteAgeNow()+': <b>'+cardRating(def,g).rating+'</b></div>';})()+'</div>';
   var rows=def.tests.map(function(tt,i){var v=CRD.v[tt[0]],sc=r.scores[i];var val=v>0?(tt[2]==='time'?_fmtT(v):(v+' '+(tt[2]==='kg'?'kg':'rounds'))):'';
     var extra=(tt[0]==='hyrox')?('<select id="cin-hyroxDiv" class="ath-in" style="flex:0 0 110px">'+[['open','Open'],['pro','Pro'],['doubles','Doubles']].map(function(o){return '<option value="'+o[0]+'"'+((CRD.v.hyroxDiv||'open')===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>'):'';
     return '<div class="ath-test"><div class="ath-th"><b>'+(sc!=null?'<i class="hl hl-'+_light(sc)+'"></i>':'')+esc(tt[1])+'</b><span>'+(val?esc(val)+' · score '+sc:'not done yet')+'</span></div>'
@@ -5490,7 +5490,7 @@ function cardDetailHTML(def){var cr=cardRating(def,def.ag?agK():1);
       +'<details class="ath-how"><summary>Standard</summary><p>'+esc(tt[3])+'</p></details>'+histLine(CRD.h,tt[0],tt[2]==='time',function(x){return tt[2]==='time'?_fmtT(x):String(x);})
       +'<div class="ath-ent">'+(tt[2]==='time'?tIn('cin-'+tt[0],v,!!T_HRS[tt[0]]):('<input id="cin-'+tt[0]+'" class="ath-in" inputmode="decimal" placeholder="'+(tt[2]==='kg'?'kg':'rounds')+'" value="'+(v>0?esc(String(v)):'')+'">'))+extra+'<button class="minibtn ath-save" onclick="cardSave(&#39;'+tt[0]+'&#39;,&#39;'+tt[2]+'&#39;)">Save</button></div></div>';}).join('');
   var nx=def.tests.filter(function(t,i){return cr.scores[i]==null;})[0];
-  var note='<p class="rmnote">'+cr.n+' of '+cr.m+' tested'+(cr.rating==null&&cr.m>1?' — test at least 2 for a rating':'')+'. The rating is the average of the tests you’ve done.'+(nx?' Next: try '+esc(nx[1])+'.':'')+((def.key==='crossfit'||def.key==='hyrox')?' Scores here are provisional while we tune them.':'')+'</p>';
+  var note='<p class="rmnote">'+cr.n+' of '+cr.m+' tested'+(cr.rating==null&&cr.m>1?' — test at least 2 for a rating':'')+'. The rating is the average of your best '+Math.min(2,def.tests.length)+' — adding more tests can only push it up.'+(nx?' Next: try '+esc(nx[1])+'.':'')+((def.key==='crossfit'||def.key==='hyrox')?' Scores here are provisional while we tune them.':'')+'</p>';
   return note+rows;}
 function skillsDetailHTML(){var r=skillsRating();
   return '<p class="rmnote">'+r.n+' of '+r.m+' skills · '+r.pts+' of '+r.tot+' points. Harder skills are worth more: Foundation 1, Intermediate 2, Advanced 3, Elite 5. Tick a skill once you can do it to standard.</p>'
@@ -6420,5 +6420,62 @@ function _tdFillEm(n){n=n||0;var ims=document.querySelectorAll('img.hx-em[data-e
   if(E){[].forEach.call(ims,function(i){var u=E[i.getAttribute('data-emb')];if(u)i.src=u;});return;}
   if(n===0){try{__loadAssets();}catch(e){}}if(n<40)setTimeout(function(){_tdFillEm(n+1);},250);}
 (function(){var _b=buildTodayHTML;buildTodayHTML=function(){var h=_b.apply(this,arguments);setTimeout(_tdFillEm,30);return h;};})();
+
+
+/* ===== LINKED SCORES + "ratings only go up when you add a test" (2026-12-09) ===== */
+// ---- Athlete: scored across all 5 stats; an untested stat (or sub-test) counts as 0, so adding a test can only raise it ----
+function athStats(k){k=k||1;var o={},sx=scSex();
+  var tot=(ATH.v.squat>0&&ATH.v.bench>0&&ATH.v.deadlift>0)?(+ATH.v.squat+(+ATH.v.bench)+(+ATH.v.deadlift)):null;var tb=athTotalBands(sx);
+  o.STR=(tot&&tb)?_hiScore(tb,tot*k):null;o.total=tot;
+  var p=['broadjump','powerclean'].map(function(x){return athTestScore(x,k);});o.PWR=p.some(function(x){return x!=null;})?Math.round(((p[0]||0)+(p[1]||0))/2):null;o.PWRn=p.filter(function(x){return x!=null;}).length;
+  o.SPD=athTestScore('run400',k);o.END=athTestScore('cooper',k);
+  var q=['pull','inv'].map(function(x){return athTestScore(x);});o.SKL=q.some(function(x){return x!=null;})?Math.round(((q[0]||0)+(q[1]||0))/2):null;o.SKLn=q.filter(function(x){return x!=null;}).length;
+  var got=ATH_STATS.map(function(s){return o[s[0]];});o.n=got.filter(function(x){return x!=null;}).length;
+  o.overall=o.n?Math.round(got.reduce(function(a,b){return a+(b||0);},0)/ATH_STATS.length):null;
+  var tier=SCORING.tiers[0];if(o.n===5)SCORING.tiers.forEach(function(t){if(o.overall>=t.ov)tier=t;});o.tier=(o.n===5)?tier:null;return o;}
+// ---- discipline cards: the average of your best 2 (Hyrox: best 1) — more tests can only push it up ----
+function cardRating(def,k){k=k||1;var sc=def.tests.map(function(t){return cardTestScore(t,k);});var got=sc.filter(function(x){return x!=null;});var need=Math.min(2,def.tests.length);
+  var best=got.slice().sort(function(a,b){return b-a;}).slice(0,need);
+  return {scores:sc,n:got.length,m:def.tests.length,need:need,rating:got.length>=need?Math.round(best.reduce(function(a,b){return a+b;},0)/need):null};}
+// ---- ladders <-> skills ----
+var L2S={pull:[[3,'spu5'],[5,'bmu1'],[7,'rmu1'],[8,'rmu5']],inv:[[4,'khspu5'],[5,'shspu1'],[7,'shspu5'],[8,'hsw10']]};          // reaching a rung proves these skills
+var S2L={spu5:['pull',3],bmu1:['pull',5],sbmu1:['pull',5],rmu1:['pull',7],rmu5:['pull',8],khspu5:['inv',4],shspu1:['inv',5],shspu5:['inv',7],hsw10:['inv',6],hsw25:['inv',8]};   // ticking a skill proves this rung
+var SK_IMPLIES={rmu5:['rmu1'],shspu5:['shspu1'],hsw25:['hsw10'],legless3:['legless'],legless:['rope'],sbmu1:['bmu1'],tu5:['du50']};   // harder version ticks the easier one
+function _lnkDay(){return new Date().toISOString().slice(0,10);}
+function _tickFromLadders(){var ch=false;Object.keys(L2S).forEach(function(l){var r=+ATH.v[l]||0;L2S[l].forEach(function(p){if(r>=p[0]&&!CRD.v['sk_'+p[1]]){CRD.v['sk_'+p[1]]=1;ch=true;}});});return ch;}
+function _tickImplied(id,seen){seen=seen||{};if(seen[id])return;seen[id]=1;(SK_IMPLIES[id]||[]).forEach(function(x){if(!CRD.v['sk_'+x])CRD.v['sk_'+x]=1;_tickImplied(x,seen);});}
+window.skillToggle=function(id){var _b=vaultSnap();var on=!skOwn(id);CRD.v['sk_'+id]=on?1:0;
+  if(on){_tickImplied(id);var all=Object.keys(CRD.v).filter(function(k){return /^sk_/.test(k)&&CRD.v[k];}).map(function(k){return k.slice(3);});
+    var need={};all.forEach(function(s){var m=S2L[s];if(m&&(!need[m[0]]||need[m[0]]<m[1]))need[m[0]]=m[1];});
+    var raised=false;Object.keys(need).forEach(function(l){if((+ATH.v[l]||0)<need[l]){ATH.v[l]=need[l];ATH.h.push({d:_lnkDay(),id:l,v:need[l],src:'link'});raised=true;}});
+    if(raised)saveATH();}
+  else{var m=S2L[id];if(m){var hl=ATH.h.filter(function(x){return x.id===m[0];});var last=hl[hl.length-1];
+    if(last&&last.src==='link'&&+ATH.v[m[0]]===m[1]){ATH.h.splice(ATH.h.lastIndexOf(last),1);var prev=ATH.h.filter(function(x){return x.id===m[0];}).slice(-1)[0];ATH.v[m[0]]=prev?prev.v:0;if(!prev)delete ATH.v[m[0]];saveATH();}}}
+  saveCRD();openMyLog();showChanges(_b);};
+(function(){var _as=window.athSave;window.athSave=function(id){_as(id);if((id==='pull'||id==='inv')&&_tickFromLadders()){saveCRD();try{openMyLog();}catch(e){}}};})();
+try{if(_tickFromLadders())saveCRD();}catch(e){}
+// ---- logging a session feeds the Vault (on the day you logged it, not the day you typed it) ----
+var LIFT2VAULT={backsquat:['A','squat'],bench:['A','bench'],deadlift:['A','deadlift'],snatch:['C','snatch'],cleanjerk:['C','cleanjerk'],powerclean:['A','powerclean']};
+function _vaultTest(id){var t=ATH_TESTS.filter(function(x){return x.id===id;})[0];if(t)return {st:ATH,unit:t.unit};var r=null;CARD_DEFS.forEach(function(c){c.tests.forEach(function(x){if(x[0]===id)r={st:CRD,unit:x[2]};});});return r;}
+function _vaultPut(st,id,v,lowBetter,d,got){var cur=st.v[id];if(cur>0&&(lowBetter?v>=cur:v<=cur))return;st.v[id]=v;st.h.push({d:d,id:id,v:v,src:'log'});got.push(id);}
+function logToVault(pieces){var got=[];try{var d=(typeof logDateStr==='function'&&logDateStr())||_lnkDay();
+  Object.keys(pieces).forEach(function(pid){var e=pieces[pid];if(!e||!e.result)return;var pc=null;try{pc=piece(pid);}catch(_){}
+    var lk=e.lift;if(lk==='clean'&&/power\s*clean/i.test((e.title||'')+' '+(e.detail||'')+' '+((pc&&pc.title)||'')))lk='powerclean';
+    if(lk&&LIFT2VAULT[lk]){var kg=_bestSingle(e.result);var tg=LIFT2VAULT[lk];if(kg>0)_vaultPut(tg[0]==='A'?ATH:CRD,tg[1],kg,false,d,got);}
+    var vt=(pc&&pc.vaultTest)||((/^(?:combine|test)-([a-z0-9]+)/.exec(pid)||[])[1]);var td=vt?_vaultTest(vt):null;
+    if(td&&td.unit!=='rung'){var v=td.unit==='time'?parsePerf(e.result):(td.unit==='kg'?(_bestSingle(e.result)||parseFloat(e.result)):parseFloat(String(e.result).replace(',','.')));if(v>0)_vaultPut(td.st,vt,v,td.unit==='time',d,got);}
+    var m=/^bm-(.+)$/.exec(pid);if(m&&(e.band==='rx'||e.band==='rxPlus')){var tid=m[1]==='open-145'?'o145':m[1];var tt=_vaultTest(tid);
+      if(tt&&tt.st===CRD){var bv=(tt.unit==='time')?parsePerf(e.result):parseFloat(e.result);if(bv>0)_vaultPut(CRD,tid,bv,tt.unit==='time',d,got);}}});
+  if(got.length){saveATH();saveCRD();try{oneRM=buildOneRM();}catch(e){}}}catch(e){}return got;}
+// ---- "Add your 1RM" on a strength block goes to the right Vault card ----
+function maxPromptHTML(g){if(coachMode()||boardMode)return '';var miss=missingMaxLifts(g);if(!miss.length)return '';
+  var names=miss.map(_liftLabel).join(', ');var VK={backsquat:'athlete',bench:'athlete',deadlift:'athlete',clean:'athlete',powerclean:'athlete',snatch:'weightlifting',cleanjerk:'weightlifting'};var tg=VK[miss[0]];
+  var go=tg?("goNav('home');setProfTab('"+tg+"')"):'openRM()';
+  return '<button class="maxwarn" onclick="'+go+'"><span class="mw-i">⚖</span><span class="mw-t"><b>Add your 1RM'+(miss.length>1?'s':'')+' to see your exact kg</b><span>'+esc(names)+' — '+(tg?'set in the Vault':'tap to set')+' →</span></span></button>';}
+function athNext(o){var miss=ATH_STATS.filter(function(s){return o[s[0]]==null;});
+  if(miss.length)return 'Next: test '+miss[0][2].toLowerCase()+' ('+miss[0][1]+'). Untested stats count as 0, so every test you add raises your rating'+(o.n===4?' — and this one unlocks your colour tier.':'.');
+  if(o.PWRn<2)return 'Next: do the other Power test (broad jump or power clean) — Power counts both, so it can only go up.';
+  if(o.SKLn<2)return 'Next: do the other skill ladder — Skill counts both, so it can only go up.';
+  var low=ATH_STATS.slice().sort(function(a,b){return o[a[0]]-o[b[0]];})[0];return 'Lowest stat: '+low[1]+' ('+o[low[0]]+') — that’s where the biggest gains are.';}
 
 </script></body></html>
