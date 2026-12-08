@@ -5330,7 +5330,7 @@ var CARD_DEFS=[
 var SKILLS=['50 unbroken double-unders','5 unbroken triple-unders','10 unbroken toes-to-bar','20s L-sit','Pistol squat (each leg)','Rope climb','Legless rope climb','5 strict pull-ups','10 butterfly pull-ups','1 bar muscle-up','1 ring muscle-up','5 kipping HSPU','1 strict HSPU','30s freestanding handstand','10m handstand walk','5 strict ring dips','Bodyweight overhead squat','Squat snatch (full depth)','Squat clean + split jerk','Box jump 75/60cm'];
 function cardTestScore(t,k){k=k||1;var v=CRD.v[t[0]];if(!(v>0))return null;var sx=scSex(),id=t[0];
   var b=BM_BANDS[id]?BM_BANDS[id][sx]:(_derived(id,sx)||_athBand(id,sx));if(!b)return null;var perf=(t[2]==='time')?(+v/k):(+v*k);
-  if(id==='hyrox'){var dv=CRD.v.hyroxDiv||'open';perf=perf*(dv==='pro'?0.93:(dv==='doubles'?1.10:1));}
+  if(id==='hyrox'){var dv=CRD.v.hyroxDiv||'open';perf=perf*(dv==='pro'?0.89:(dv==='doubles'?1.15:1));}
   return (t[2]==='time')?_loScore(b,perf):_hiScore(b,perf);}
 function cardRating(def,k){k=k||1;var sc=def.tests.map(function(t){return cardTestScore(t,k);});var got=sc.filter(function(x){return x!=null;});var need=Math.min(2,def.tests.length);
   return {scores:sc,n:got.length,m:def.tests.length,rating:got.length>=need?Math.round(got.reduce(function(a,b){return a+b;},0)/got.length):null};}
@@ -6513,7 +6513,7 @@ window.skillSet=function(id,lvl){var _b=vaultSnap();var cur=slLvl(id);var nl=(cu
   saveCRD();openMyLog();showChanges(_b);};
 window.exToggle=function(id){var _b=vaultSnap();CRD.v['ex_'+id]=CRD.v['ex_'+id]?0:1;saveCRD();openMyLog();showChanges(_b);};
 function skillsDetailHTML(){var r=skillsRating();
-  var head='<p class="rmnote">'+r.pts+' of '+r.tot+' points. Every rep count is <b>one unbroken set, to standard</b>. Harder lines are worth more: Foundation ×1, Intermediate ×2, Advanced ×3. Gold on every line = 99. Tap a medal to set it (tap again to step back).</p>';
+  var head='<p class="rmnote">'+r.pts+' of '+r.tot+' points. Every rep count is <b>one unbroken set, to standard</b>. Harder lines are worth more: Foundation ×1, Intermediate ×2, Advanced ×3. Bronze on every line \u2248 57, silver \u2248 81, gold = 99. Tap a medal to set it (tap again to step back).</p>';
   var groups=SKILL_GROUPS.map(function(G){var rows=SKILL_LINES.filter(function(L){return L[4]===G[0];}).map(function(L){var l=slLvl(L[0]);
       var pips=[1,2,3].map(function(i){return '<button class="sl-pip p'+i+(l>=i?' on':'')+'" onclick="skillSet(&#39;'+L[0]+'&#39;,'+i+')"><b>'+L[3][i-1]+'</b><span>'+MEDAL[i]+'</span></button>';}).join('');
       var nx=l<3?('Next: '+L[3][l]+(typeof L[3][l]==='number'?' '+(L[2]==='climbs'&&L[3][l]===1?'climb':L[2]):'')):'Gold ✓';
@@ -6662,5 +6662,47 @@ function xpPanelHTML(){var xi=xpInfo();var sk=0;try{sk=curStreak();}catch(e){}va
    +'<details class="xpp-how"><summary>How you earn XP</summary><div class="xpp-list"><span>Log a session<b>+100</b></span><span>Improve a card<b>+50</b></span><span>New card<b>+100</b></span><span>Milestone<b>+50</b></span><span>Rare card<b>+150</b></span><span>3 sessions in a week<b>+150</b></span><span>Open the app<b>+5</b></span>'
    +(rows.length?'<em>So far: '+rows.map(function(r){return r.label.toLowerCase()+' ×'+r.count;}).join(', ')+'</em>':'')+'</div></details></div>';}
 (function(){var _pc=progressChartsHTML;progressChartsHTML=function(){var h=_pc.apply(this,arguments);return (profilePage==='vault'?xpPanelHTML():'')+h;};})();
+
+
+/* ===== AGE-GRADING v2 (2026-12-09): two published curves — WMA-based running factors (by sex) for engine tests; McCulloch masters table for lifts and jumps ===== */
+var AG_END={m:[[30,1],[35,1.0284],[40,1.0575],[45,1.1028],[50,1.15],[55,1.1993],[60,1.2506],[65,1.3042],[70,1.3709],[75,1.4988]],f:[[30,1],[35,1.0197],[40,1.0399],[45,1.0939],[50,1.1507],[55,1.2104],[60,1.2733],[65,1.3394],[70,1.4268],[75,1.579]]};
+var AG_STR=[[40,1],[45,1.055],[50,1.13],[55,1.225],[60,1.34],[65,1.48],[70,1.645],[75,1.835],[80,2.05]];
+function _agInterp(T,a){if(a<=T[0][0])return T[0][1];for(var i=1;i<T.length;i++){if(a<=T[i][0]){var x=T[i-1],y=T[i];return x[1]+(y[1]-x[1])*(a-x[0])/(y[0]-x[0]);}}return T[T.length-1][1];}
+function _agAge(){var a=0;try{a=athleteAgeNow();}catch(e){}return a||0;}
+function agEnd(){var a=_agAge();if(a<35)return 1;return _agInterp(AG_END[scSex()==='f'?'f':'m'],a);}
+function agStr(){var a=_agAge();if(a<35)return 1;return _agInterp(AG_STR,a);}
+function ageGrade(){return agEnd();}
+var AG_STR_IDS={broadjump:1,powerclean:1,snatch:1,cleanjerk:1,squat:1,bench:1,deadlift:1};
+(function(){var _ats=athTestScore;athTestScore=function(id,k){if(k&&k>1)k=AG_STR_IDS[id]?agStr():agEnd();return _ats.call(this,id,k);};})();
+(function(){var _cts=cardTestScore;cardTestScore=function(t,k){if(k&&k>1)k=AG_STR_IDS[t[0]]?agStr():agEnd();return _cts.call(this,t,k);};})();
+function athStats(k){k=k||1;var o={},sx=scSex();var ks=(k>1)?agStr():1;
+  var tot=(ATH.v.squat>0&&ATH.v.bench>0&&ATH.v.deadlift>0)?(+ATH.v.squat+(+ATH.v.bench)+(+ATH.v.deadlift)):null;var tb=athTotalBands(sx);
+  o.STR=(tot&&tb)?_hiScore(tb,tot*ks):null;o.total=tot;
+  var p=['broadjump','powerclean'].map(function(x){return athTestScore(x,k);});o.PWR=p.some(function(x){return x!=null;})?Math.round(((p[0]||0)+(p[1]||0))/2):null;o.PWRn=p.filter(function(x){return x!=null;}).length;
+  o.SPD=athTestScore('run400',k);o.END=athTestScore('cooper',k);
+  o.SKL=skillsRating().rating;o.SKLn=2;
+  var got=ATH_STATS.map(function(s){return o[s[0]];});o.n=got.filter(function(x){return x!=null;}).length;
+  o.overall=o.n?Math.round(got.reduce(function(a,b){return a+(b||0);},0)/ATH_STATS.length):null;
+  var tier=SCORING.tiers[0];if(o.n===5)SCORING.tiers.forEach(function(t){if(o.overall>=t.ov)tier=t;});o.tier=(o.n===5)?tier:null;return o;}
+
+
+/* ===== CALIBRATION (2026-12-09, card 2): 400m recalibrated so a solid member scores ~70; broad jump top end 90 = 290cm men / 230cm women ===== */
+function _mkBand(A,dec){var out=[];A=A.slice().sort(function(x,y){return x[0]-y[0];});for(var sc=1;sc<=100;sc++){var v;for(var i=1;i<A.length;i++){if(sc<=A[i][0]){var a=A[i-1],b=A[i];v=a[1]+(b[1]-a[1])*(sc-a[0])/(b[0]-a[0]);break;}}if(v==null)v=A[A.length-1][1];out.push([Math.round(v*(dec||1))/(dec||1),sc]);}return out.reverse();}
+(function(){try{var s4=scMove('sprint400');if(s4&&s4.bands){
+  s4.bands.m=_mkBand([[1,150],[10,125],[20,110],[30,100],[40,92],[50,85],[60,80],[70,75],[80,68],[90,62],[99,50],[100,48]],10);
+  s4.bands.f=_mkBand([[1,170],[10,140],[20,125],[30,114],[40,105],[50,97],[60,91],[70,85],[80,77],[90,70],[99,57],[100,54]],10);}
+ var bj=scMove('broadjump');if(bj&&bj.bands){var keep=function(arr,max){return arr.filter(function(r){return r[1]<=80;});};
+  var up=function(A){return _mkBand(A,1).filter(function(r){return r[1]>80;});};
+  bj.bands.m=up([[80,260],[85,275],[90,290],[95,310],[99,330],[100,340]]).concat(keep(bj.bands.m));
+  bj.bands.f=up([[80,200],[85,215],[90,230],[95,245],[99,262],[100,270]]).concat(keep(bj.bands.f));}}catch(e){}})();
+
+
+/* ===== CALIBRATION (2026-12-09, card 2b): Cooper on its own gym-member scale (the Running card keeps the runners' 5k scale); Skills on a square-root curve ===== */
+var _COOP_GYM={m:_mkBand([[1,1200],[10,1450],[20,1650],[30,1800],[40,1930],[45,2000],[50,2080],[60,2250],[70,2500],[80,2780],[90,3100],[99,3500],[100,3700]],1),
+               f:_mkBand([[1,1000],[10,1200],[20,1380],[30,1520],[40,1640],[45,1700],[50,1770],[60,1930],[70,2150],[80,2400],[90,2700],[99,3050],[100,3200]],1)};
+function athCooperBands(sx){return _COOP_GYM[sx==='f'?'f':'m'];}
+function skillsRating(){var pts=0,tot=0,n=0,g=[0,0,0,0];SKILL_LINES.forEach(function(L){var l=slLvl(L[0]);tot+=3*L[4];pts+=l*L[4];if(l){n++;g[l]++;}});
+  var ex=SKILL_EX.filter(function(x){return CRD.v['ex_'+x[0]];}).length;
+  return {n:n,m:SKILL_LINES.length,pts:pts,tot:tot,gold:g[3],silver:g[2],bronze:g[1],ex:ex,rating:n?Math.max(1,Math.round(99*Math.sqrt(pts/tot))):null};}
 
 </script></body></html>
