@@ -2,7 +2,7 @@
 // Serves cached responses instantly (fast repeat loads) and refreshes the cache in the background,
 // so returning members open the app immediately. On a new deploy the SW self-updates (skipWaiting +
 // clients.claim); the page reloads once when the new worker takes control, so content stays fresh.
-const CACHE = 'unranked-20261209zf';
+const CACHE = 'unranked-20261209zh';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(
@@ -15,6 +15,8 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   // Never cache the SW script itself — let the browser's update check reach the network.
   if (e.request.url.endsWith('/sw.js')) return;
+  // The league table is published weekly — always read it fresh from the network.
+  if (e.request.url.indexOf('/league.json') >= 0) return;
   e.respondWith(
     caches.open(CACHE).then(cache =>
       cache.match(e.request).then(cached => {
