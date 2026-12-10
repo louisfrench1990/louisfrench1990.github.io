@@ -9017,4 +9017,32 @@ window.lpcFile=function(inp){var f=inp&&inp.files&&inp.files[0];if(!f)return;var
   var ex=b.querySelector('button[onclick="lgcExport()"]');if(ex)ex.textContent='Publish (download league.json)';
   var waIn=document.getElementById('lpcWa');if(waIn&&!wa)waIn.classList.add('lpc-need');}catch(e){}};})();
 
+
+/* ===== v44 (2026-12-10): readiness asks once a day · time boxes read "1:10" properly · a same-day re-entry replaces the first (corrections) ·
+   log-sheet names in Title Case ===== */
+// ---------- 1. "How are you feeling today?" — once a day, whatever you answered (or if you closed it) ----------
+function _readyToday(){try{var o=JSON.parse(localStorage.getItem('unranked-readiness')||'null');return !!(o&&o.date===todayStr());}catch(e){return false;}}
+(function(){var _m=maybeReadiness;maybeReadiness=function(){if(_readyToday())return;return _m.apply(this,arguments);};})();
+(function(){var _c=window.closeReadiness;window.closeReadiness=function(){try{if(!_readyToday()){localStorage.setItem('unranked-readiness',JSON.stringify({date:todayStr(),score:null,apply:false}));}}catch(e){}return _c.apply(this,arguments);};})();
+
+// ---------- 2. time boxes: "1:10" or "1.10" typed into the minutes box means 1 min 10 s (it used to read as 1 min = 60 s) ----------
+(function(){var _t=tVal;tVal=function(id){try{var g=function(k){var e=document.getElementById(id+'-'+k);return e?String(e.value).trim():'';};var h=g('h'),m=g('m'),s=g('s');
+  var colon=[h,m,s].filter(function(x){return x.indexOf(':')>=0;})[0];
+  if(colon){var p=colon.split(':').map(function(x){return parseFloat(x.replace(',','.'))||0;});var v=p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1];if(v>0)return Math.round(v*10)/10;}
+  if(m&&!s&&/^\d+[.,]\d{2}$/.test(m)){var q=m.replace(',','.').split('.');var v2=(+h||0)*3600+(+q[0])*60+(+q[1]);if(+q[1]<60&&v2>0)return v2;}}catch(e){}return _t.apply(this,arguments);};})();
+
+// ---------- 3. corrections: a second entry for the same test on the same day replaces the first ----------
+function _dedupeDay(S){if(!S||!Array.isArray(S.h))return false;var seen={},out=[],ch=false;for(var i=S.h.length-1;i>=0;i--){var e=S.h[i];if(!e||!e.id||!e.d){out.push(e);continue;}var k=e.id+'|'+e.d;if(seen[k]){ch=true;continue;}seen[k]=1;out.push(e);}
+  if(ch){S.h=out.reverse();}return ch;}
+(function(){var _a=saveATH;saveATH=function(){_dedupeDay(ATH);return _a.apply(this,arguments);};var _c=saveCRD;saveCRD=function(){_dedupeDay(CRD);return _c.apply(this,arguments);};
+  try{if(_dedupeDay(ATH))_a();if(_dedupeDay(CRD))_c();}catch(e){}})();
+
+// ---------- 4. names in the log sheet in Title Case too ----------
+try{TC_SEL+=',.lg-nm';setTimeout(function(){tcApply(document);},900);}catch(e){}
+
+// ---------- 5. "Sub-X" means under X: exactly X doesn't earn it (60.0s is not a sub-60 400m) ----------
+(function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{var sx=scSex(),ch=false;M.forEach(function(m){if(!m.got||!m.lid||!LM[m.lid]||LM[m.lid][1]!=='lo'||!(m.li>=0)||!/^Sub-/.test(m.n))return;
+  var x=null;try{x=(m.mb!=null)?MBAND[m.lid][sx==='f'?'f':'m'][m.mb][m.li]:lmAt(m.lid,sx,0)[m.li];}catch(e){}var v=_lmVal(m.lid);if(x!=null&&v>0&&v>=x){m.got=false;m.p=.99;m.d='';if(MSDATE[m.n]){delete MSDATE[m.n];ch=true;}}});
+  if(ch){try{localStorage.setItem('unranked-msd',JSON.stringify(MSDATE));}catch(e){}}}catch(e){}return M;};})();
+
 </script></body></html>
