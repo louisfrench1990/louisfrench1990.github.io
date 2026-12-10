@@ -1,10 +1,49 @@
 {
  "v": 1,
  "updated": "2026-12-10",
- "members": [],
+ "members": [
+  {
+   "n": "Louis French",
+   "s": "m",
+   "o": 78,
+   "a": {
+    "STR": 83,
+    "OLY": 80,
+    "SPD": 81,
+    "END": 77,
+    "GYM": 90,
+    "HYB": 73,
+    "HP": 62
+   },
+   "t": 7,
+   "d": "2026-12-10",
+   "v": false,
+   "r": 1,
+   "pr": null
+  },
+  {
+   "n": "Lauren",
+   "s": "f",
+   "o": 23,
+   "a": {
+    "STR": 55,
+    "OLY": 0,
+    "SPD": 70,
+    "END": 0,
+    "GYM": 39,
+    "HYB": 0,
+    "HP": 0
+   },
+   "t": 3,
+   "d": "2026-12-10",
+   "v": false,
+   "r": 2,
+   "pr": null
+  }
+ ],
  "pairs": {
   "start": "2027-01-04",
-  "wa": "07729635155",
+  "wa": "447729635155",
   "teams": [
    {
     "id": "tak2dou",
@@ -55,6 +94,17 @@
     "rb": 72,
     "div": "int",
     "fake": 1
+   },
+   {
+    "id": "tvupdkx",
+    "name": "French pie",
+    "a": "Louis French",
+    "b": "Lauren",
+    "ra": 78,
+    "rb": 23,
+    "ua": "u4fqmdgga",
+    "ub": "udqyjce0p",
+    "div": "sc"
    }
   ],
   "weeks": {
