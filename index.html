@@ -9096,4 +9096,12 @@ window.lptEnd=function(){if(!window._lptArm){window._lptArm=1;try{showToast('Tap
 // member: test banner on Compete
 (function(){var _ph=pairsHTML;pairsHTML=function(){var h=_ph.apply(this,arguments);try{var P=lpP();if(_lpT(P))h='<div class="lpt-ban"><b>🧪 Test league</b><span>A practice run — sign up, challenge and log scores for real. Everything is wiped before the league starts on 4 January.</span></div>'+h;}catch(e){}return h;};})();
 
+
+/* ===== v46 (2026-12-10): WhatsApp numbers typed the UK way (07…, +44 7…, 0044 7…) are turned into the 447… form WhatsApp links need ===== */
+function _waNorm(n){n=String(n||'').replace(/\D/g,'');if(/^00/.test(n))n=n.slice(2);if(/^0\d{9,10}$/.test(n))n='44'+n.slice(1);return n;}
+_lpWa=function(P,msg){var n=_waNorm(P&&P.wa);return 'https://wa.me/'+(n?n:'')+'?text='+encodeURIComponent(msg);};
+(function(){var _s=window.lpcSet;window.lpcSet=function(){var r=_s.apply(this,arguments);try{var P=_lpcP();var n=_waNorm(P.wa);if(n!==P.wa){P.wa=n;saveLGC();var el=document.getElementById('lpcWa');if(el)el.value=n;}try{showToast(n?('Saved as +'+n.slice(0,2)+' '+n.slice(2)):'Number cleared');}catch(e){}}catch(e){}return r;};})();
+(function(){var _c=window.lpCoach;window.lpCoach=function(){_c.apply(this,arguments);try{var P=_lpcP();if(P.wa&&_waNorm(P.wa)!==P.wa){P.wa=_waNorm(P.wa);saveLGC();var el=document.getElementById('lpcWa');if(el)el.value=P.wa;}
+  var el2=document.getElementById('lpcWa');if(el2){el2.placeholder='07700 900123';var lb=el2.closest('label');if(lb&&lb.firstChild&&lb.firstChild.nodeType===3)lb.firstChild.nodeValue='Your WhatsApp number (07… is fine)';}}catch(e){}};})();
+
 </script></body></html>
