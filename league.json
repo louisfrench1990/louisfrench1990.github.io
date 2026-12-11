@@ -20,6 +20,210 @@
    "pr": 1
   },
   {
+   "n": "Lucy Marsh (test)",
+   "s": "F",
+   "o": 77,
+   "a": {
+    "STR": 82,
+    "PWR": 90,
+    "ENG": 69,
+    "OLY": 79,
+    "GYM": 63
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 2,
+   "pr": null
+  },
+  {
+   "n": "Isaac Pike (test)",
+   "s": "M",
+   "o": 74,
+   "a": {
+    "STR": 72,
+    "PWR": 68,
+    "ENG": 74,
+    "OLY": 77,
+    "GYM": 77
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 3,
+   "pr": null
+  },
+  {
+   "n": "Alex Moore (test)",
+   "s": "M",
+   "o": 73,
+   "a": {
+    "STR": 71,
+    "PWR": 81,
+    "ENG": 55,
+    "OLY": 78,
+    "GYM": 80
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 4,
+   "pr": null
+  },
+  {
+   "n": "Becky Hart (test)",
+   "s": "F",
+   "o": 73,
+   "a": {
+    "STR": 64,
+    "PWR": 75,
+    "ENG": 70,
+    "OLY": 70,
+    "GYM": 85
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 5,
+   "pr": null
+  },
+  {
+   "n": "Eddie Lowe (test)",
+   "s": "M",
+   "o": 71,
+   "a": {
+    "STR": 81,
+    "PWR": 62,
+    "ENG": 65,
+    "OLY": 72,
+    "GYM": 73
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 6,
+   "pr": null
+  },
+  {
+   "n": "Kieran Hale (test)",
+   "s": "M",
+   "o": 67,
+   "a": {
+    "STR": 60,
+    "PWR": 81,
+    "ENG": 67,
+    "OLY": 67,
+    "GYM": 58
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 7,
+   "pr": null
+  },
+  {
+   "n": "Hannah Webb (test)",
+   "s": "F",
+   "o": 66,
+   "a": {
+    "STR": 55,
+    "PWR": 76,
+    "ENG": 60,
+    "OLY": 57,
+    "GYM": 82
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 8,
+   "pr": null
+  },
+  {
+   "n": "Callum Price (test)",
+   "s": "M",
+   "o": 64,
+   "a": {
+    "STR": 63,
+    "PWR": 63,
+    "ENG": 62,
+    "OLY": 55,
+    "GYM": 75
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 9,
+   "pr": null
+  },
+  {
+   "n": "Dani Shaw (test)",
+   "s": "F",
+   "o": 60,
+   "a": {
+    "STR": 66,
+    "PWR": 65,
+    "ENG": 54,
+    "OLY": 66,
+    "GYM": 51
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 10,
+   "pr": null
+  },
+  {
+   "n": "Faye Rhodes (test)",
+   "s": "F",
+   "o": 54,
+   "a": {
+    "STR": 54,
+    "PWR": 48,
+    "ENG": 68,
+    "OLY": 48,
+    "GYM": 53
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 11,
+   "pr": null
+  },
+  {
+   "n": "Gaz Booth (test)",
+   "s": "M",
+   "o": 52,
+   "a": {
+    "STR": 45,
+    "PWR": 53,
+    "ENG": 60,
+    "OLY": 59,
+    "GYM": 45
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 12,
+   "pr": null
+  },
+  {
+   "n": "Jess Fox (test)",
+   "s": "F",
+   "o": 47,
+   "a": {
+    "STR": 39,
+    "PWR": 41,
+    "ENG": 49,
+    "OLY": 47,
+    "GYM": 57
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 13,
+   "pr": null
+  },
+  {
    "n": "Lauren",
    "s": "f",
    "o": 27,
@@ -33,7 +237,7 @@
    "t": 3,
    "d": "2026-12-11",
    "v": false,
-   "r": 2,
+   "r": 14,
    "pr": 2
   }
  ],
