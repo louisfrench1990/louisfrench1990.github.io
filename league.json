@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "members": [
   {
    "n": "Louis French",
@@ -44,149 +44,11 @@
  "pairs": {
   "start": "2027-01-04",
   "wa": "447729635155",
-  "teams": [
-   {
-    "id": "tak2dou",
-    "name": "Test · Kettlebell Kings",
-    "a": "Sam",
-    "b": "Jo",
-    "ra": 55,
-    "rb": 72,
-    "div": "int",
-    "fake": 1
-   },
-   {
-    "id": "tbmwsuy",
-    "name": "Test · Burpee Bandits",
-    "a": "Alex",
-    "b": "Chris",
-    "ra": 46,
-    "rb": 47,
-    "div": "sc",
-    "fake": 1
-   },
-   {
-    "id": "tp8nja9",
-    "name": "Test · Wall Ball Wizards",
-    "a": "Mo",
-    "b": "Priya",
-    "ra": 79,
-    "rb": 47,
-    "div": "sc",
-    "fake": 1
-   },
-   {
-    "id": "tqsj65d",
-    "name": "Test · Deadlift Divas",
-    "a": "Dan",
-    "b": "Ellie",
-    "ra": 55,
-    "rb": 71,
-    "div": "int",
-    "fake": 1
-   },
-   {
-    "id": "t4n914u",
-    "name": "Test · Row Rage",
-    "a": "Tom",
-    "b": "Kat",
-    "ra": 52,
-    "rb": 72,
-    "div": "int",
-    "fake": 1
-   },
-   {
-    "id": "tvupdkx",
-    "name": "French pie",
-    "a": "Louis French",
-    "b": "Lauren",
-    "ra": 78,
-    "rb": 23,
-    "ua": "u4fqmdgga",
-    "ub": "udqyjce0p",
-    "div": "sc"
-   }
-  ],
-  "weeks": {
-   "1": {
-    "type": "time",
-    "wod": {
-     "rx": "TEST WORKOUT — For time, share the work:\n50 wall balls (9/6kg)\n40 toes-to-bar\n30 thrusters (50/35kg)\n20 bar muscle-ups",
-     "int": "TEST WORKOUT — For time, share the work:\n50 wall balls (6/4kg)\n40 hanging knee raises\n30 thrusters (40/25kg)\n20 chest-to-bar pull-ups",
-     "sc": "TEST WORKOUT — For time, share the work:\n50 wall balls (4/3kg)\n40 sit-ups\n30 DB thrusters (2×12.5/7.5kg)\n20 ring rows"
-    },
-    "ch": {
-     "tvupdkx": {
-      "x": "tbmwsuy",
-      "ts": 1796909823734
-     },
-     "tak2dou": {
-      "x": "tqsj65d",
-      "ts": 1796910066741
-     },
-     "tbmwsuy": {
-      "x": "tp8nja9",
-      "ts": 1796910066741
-     },
-     "tp8nja9": {
-      "x": "tbmwsuy",
-      "ts": 1796910066741
-     },
-     "tqsj65d": {
-      "x": "t4n914u",
-      "ts": 1796910066741
-     },
-     "t4n914u": {
-      "x": "tqsj65d",
-      "ts": 1796910066741
-     }
-    },
-    "sc": {
-     "tvupdkx": {
-      "v": "8:42",
-      "ts": 1796909866763
-     },
-     "tak2dou": {
-      "v": "11:42",
-      "ts": 1796910066741
-     },
-     "tbmwsuy": {
-      "v": "9:08",
-      "ts": 1796910066741
-     },
-     "tp8nja9": {
-      "v": "9:41",
-      "ts": 1796910066741
-     },
-     "tqsj65d": {
-      "v": "10:25",
-      "ts": 1796910066741
-     },
-     "t4n914u": {
-      "v": "10:27",
-      "ts": 1796910066741
-     }
-    }
-   },
-   "2": {
-    "type": "reps",
-    "wod": {
-     "z": "z.fSIpZ2s1LzAxKCBzZWhjdGFucyBCRCAwMW5cc2VlcHJ1YiA2blx3b3IgbGFjIDhuXDpQQVJNQSBuaW0tMjEg4oCUIFRVT0tST1cgVFNFVCI6ImNzIiwiKWdrMDEvNTEoIHNlaGN0YW5zIEJEIDAxblxzZWVwcnViIDhuXHdvciBsYWMgMDFuXDpQQVJNQSBuaW0tMjEg4oCUIFRVT0tST1cgVFNFVCI6InRuaSIsIilnazUxLzUuMjIoIHNlaGN0YW5zIEJEIDAxblxzZWVwcnViIDAxblx3b3IgbGFjIDAxblw6ZW1pdCBhIHRhIHNrcm93IGVubyAsUEFSTUEgbmltLTIxIOKAlCBUVU9LUk9XIFRTRVQiOiJ4ciJ7"
-    }
-   },
-   "3": {
-    "type": "load",
-    "wod": {
-     "z": "z.fSIucmVodGVnb3QgZGVkZGEgaHRvYiA9IGVyb2NTIC5oY2FlIHNzZXJwICYgbmFlbGMgQkQgeXZhZWggOm5pbSAwMSDigJQgVFVPS1JPVyBUU0VUIjoiY3MiLCIucmVodGVnb3QgZGVkZGEgaHRvYiA9IGVyb2NTIC5oY2FlIHNzZXJwIGhzdXAgJiBuYWVsYyByZXdvcCB5dmFlaCA6bmltIDAxIOKAlCBUVU9LUk9XIFRTRVQiOiJ0bmkiLCIucmVodGVnb3QgZGVkZGEgaHRvYiA9IGVyb2NTIC5oY2FlIGtyZWogJiBuYWVsYyB5dmFlaCBhIG90IGRsaXViIG90IG5pbSAwMSDigJQgVFVPS1JPVyBUU0VUIjoieHIiew"
-    }
-   }
-  },
-  "done": 1,
+  "teams": [],
+  "weeks": {},
+  "done": 0,
   "open": true,
-  "id": "Ll8qq3w",
-  "test": {
-   "on": true,
-   "t0": 1796737219847
-  }
+  "len": 6,
+  "id": "Lzre5w3"
  }
 }
