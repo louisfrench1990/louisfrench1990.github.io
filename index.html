@@ -9968,4 +9968,31 @@ function _gfTop(r){var sx='m';try{sx=scSex();}catch(e){}var k=(sx==='f'||sx==='F
     var re=new RegExp('(<option value="'+id+'"[^>]*>)([^<]*)(</option>)');h=h.replace(re,function(m,a,t,c){var lock=!v&&!gfGateOK(id);var tag=v?(' — '+v+u+(v>=top?' ✓':' of '+top+u)):(lock?'':'');return a+(lock?'🔒 ':'')+t+tag+c;});});});
   h=h.replace('<span>Gymnastics</span>','<span>Gymnastics</span>');}catch(e){}return h;};})();
 
+
+/* ===== v68 (2026-12-11): gymnastics scoring on a curve (Ash): every movement has a score for its first rep (or starting distance/time)
+   and a top score at the biggest set we'd expect (the cap); in between the score rises on a curve — early reps count most.
+   Harder movements start higher. A line's score is its best movement; Gymnastics = average of the 6 lines (+1 per foil), as before.
+   Cards are unchanged (still earned at the same reps). ===== */
+// id: [start reps/m/s, score at start, cap, score at cap]
+var GCURVE={
+ gy_ttb:[1,30,30,60],gy_pu:[1,30,30,60],gy_c2b:[1,55,30,75],gy_bmu:[1,72,30,93],gy_tt:[1,94,5,99],
+ gy_ttr:[1,30,30,60],gy_rpu:[1,30,30,60],gy_dip:[1,55,30,75],gy_rmu:[1,72,30,93],gy_bup:[1,94,5,99],
+ gy_push:[1,20,60,55],gy_khspu:[1,55,30,75],gy_shspu:[1,72,30,93],gy_fshspu:[1,94,5,99],
+ gy_rrow:[1,20,30,55],gy_rope:[1,55,10,75],gy_legless:[1,72,8,88],gy_peg:[1,88,5,93],gy_lpeg:[1,94,3,99],
+ gy_su:[10,20,200,55],gy_du:[1,50,200,85],gy_tu:[1,88,10,93],gy_dux:[1,94,10,99],
+ gy_bear:[10,20,60,55],gy_ww:[1,55,15,75],gy_hsw:[5,72,25,88],gy_hhold:[10,85,60,93],gy_course:[1,95,2,99]};
+function gCurve(id,v,k){var C=GCURVE[id];if(!C||!(v>0))return null;k=k||1;var n=v/k;var a=C[0],lo=C[1],cap=C[2],hi=C[3];
+  if(n<a)return Math.max(1,Math.round(lo*n/a));if(n>=cap)return hi;return Math.round(lo+(hi-lo)*Math.log(n/a)/Math.log(cap/a));}
+function gCap(id,k){var C=GCURVE[id];return C?Math.max(1,Math.round(C[2]*(k||1))):null;}
+(function(){var _r=_gfRung;_gfRung=function(F,ri,v,sx,age){try{var r=F.r[ri];if(GCURVE[r[0]]){var k=_gfK(r,sx,age);var s=gCurve(r[0],v,k);if(s!=null)return s;}}catch(e){}return _r.apply(this,arguments);};})();
+// "Next:" hint — the fewest reps that lift your line by 2, on your movement or the next one up
+(function(){var _n=_gfNext;_gfNext=function(F,b,sx,age){try{var cur=b?b.sc:0;var tgt=function(id){var r=F.r.filter(function(x){return x[0]===id;})[0];if(!r||!GCURVE[id])return null;var k=_gfK(r,sx,age);var have=+CRD.v[id]||0;var cap=gCap(id,k);
+    for(var n=Math.max(1,have+1);n<=cap;n++){var s=gCurve(id,n,k);if(s>=cur+2)return {id:id,reps:n,sc:s};}return null;};
+    if(b){var t=tgt(b.id);if(t)return t;}
+    var ids=F.r.map(function(r){return r[0];});var start=b?ids.indexOf(b.id)+1:0;for(var i=start;i<ids.length;i++){if(gfGateOK(ids[i])){var t2=tgt(ids[i]);if(t2)return t2;}}}catch(e){}return _n.apply(this,arguments);};})();
+// dropdown "of N" uses the cap
+_gfTop=function(r){var sx='m';try{sx=scSex();}catch(e){}var k=(sx==='f'||sx==='F')?(+r[3]||1):1;var c=gCap(r[0],k);if(c)return c;var last=r[2][r[2].length-1];return Math.max(1,Math.round(last[0]*k));};
+// page note: how lines score now
+(function(){var _gp=gymPageHTML;gymPageHTML=function(){var h=_gp.apply(this,arguments);try{h=h.replace(/(<div class="gy-head">[\s\S]*?<p>)([\s\S]*?)(<\/p>)/,function(m,a,b,c){return a+'Your best <b>unbroken set</b>. Every movement starts at a score for 1 rep and climbs on a curve to its top score at the biggest set (shown as “of 30”) — the first reps count most. Harder movements start higher. Your line counts its best movement; a harder movement counts once you’ve logged the base below it.'+c;});}catch(e){}return h;};})();
+
 </script></body></html>
