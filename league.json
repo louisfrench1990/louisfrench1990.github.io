@@ -40,11 +40,188 @@
  "pairs": {
   "start": "2027-01-04",
   "wa": "447729635155",
-  "teams": [],
-  "weeks": {},
+  "teams": [
+   {
+    "id": "tfvqvjc",
+    "name": "Test · Kettlebell Kings",
+    "a": "Sam, Jo",
+    "b": "Ellie",
+    "ra": 62.7,
+    "rb": 62.7,
+    "div": "int",
+    "fake": 1,
+    "m": [
+     {
+      "n": "Sam",
+      "r": 68
+     },
+     {
+      "n": "Jo",
+      "r": 58
+     },
+     {
+      "n": "Ellie",
+      "r": 62
+     }
+    ],
+    "us": [
+     "",
+     "",
+     ""
+    ],
+    "cap": "Sam"
+   },
+   {
+    "id": "t1s6pwb",
+    "name": "Test · Burpee Bandits",
+    "a": "Alex, Chris",
+    "b": "Ben",
+    "ra": 60.7,
+    "rb": 60.7,
+    "div": "sc",
+    "fake": 1,
+    "m": [
+     {
+      "n": "Alex",
+      "r": 73
+     },
+     {
+      "n": "Chris",
+      "r": 46
+     },
+     {
+      "n": "Ben",
+      "r": 63
+     }
+    ],
+    "us": [
+     "",
+     "",
+     ""
+    ],
+    "cap": "Alex"
+   },
+   {
+    "id": "ty5z9c8",
+    "name": "Test · Wall Ball Wizards",
+    "a": "Mo, Priya",
+    "b": "Amy",
+    "ra": 63,
+    "rb": 63,
+    "div": "sc",
+    "fake": 1,
+    "m": [
+     {
+      "n": "Mo",
+      "r": 49
+     },
+     {
+      "n": "Priya",
+      "r": 60
+     },
+     {
+      "n": "Amy",
+      "r": 80
+     }
+    ],
+    "us": [
+     "",
+     "",
+     ""
+    ],
+    "cap": "Mo"
+   },
+   {
+    "id": "tef98t7",
+    "name": "Test · Deadlift Divas",
+    "a": "Dan, Ellie",
+    "b": "Sam",
+    "ra": 62.7,
+    "rb": 62.7,
+    "div": "int",
+    "fake": 1,
+    "m": [
+     {
+      "n": "Dan",
+      "r": 76
+     },
+     {
+      "n": "Ellie",
+      "r": 52
+     },
+     {
+      "n": "Sam",
+      "r": 60
+     }
+    ],
+    "us": [
+     "",
+     "",
+     ""
+    ],
+    "cap": "Dan"
+   },
+   {
+    "id": "tmkkb7q",
+    "name": "Test · Row Rage",
+    "a": "Tom, Kat",
+    "b": "Chris",
+    "ra": 62,
+    "rb": 62,
+    "div": "int",
+    "fake": 1,
+    "m": [
+     {
+      "n": "Tom",
+      "r": 50
+     },
+     {
+      "n": "Kat",
+      "r": 70
+     },
+     {
+      "n": "Chris",
+      "r": 66
+     }
+    ],
+    "us": [
+     "",
+     "",
+     ""
+    ],
+    "cap": "Tom"
+   }
+  ],
+  "weeks": {
+   "1": {
+    "type": "time",
+    "wod": {
+     "rx": "TEST WORKOUT — For time, share the work:\n50 wall balls (9/6kg)\n40 toes-to-bar\n30 thrusters (50/35kg)\n20 bar muscle-ups",
+     "int": "TEST WORKOUT — For time, share the work:\n50 wall balls (6/4kg)\n40 hanging knee raises\n30 thrusters (40/25kg)\n20 chest-to-bar pull-ups",
+     "sc": "TEST WORKOUT — For time, share the work:\n50 wall balls (4/3kg)\n40 sit-ups\n30 DB thrusters (2×12.5/7.5kg)\n20 ring rows"
+    }
+   },
+   "2": {
+    "type": "reps",
+    "wod": {
+     "z": "z.fSIpZ2s1LzAxKCBzZWhjdGFucyBCRCAwMW5cc2VlcHJ1YiA2blx3b3IgbGFjIDhuXDpQQVJNQSBuaW0tMjEg4oCUIFRVT0tST1cgVFNFVCI6ImNzIiwiKWdrMDEvNTEoIHNlaGN0YW5zIEJEIDAxblxzZWVwcnViIDhuXHdvciBsYWMgMDFuXDpQQVJNQSBuaW0tMjEg4oCUIFRVT0tST1cgVFNFVCI6InRuaSIsIilnazUxLzUuMjIoIHNlaGN0YW5zIEJEIDAxblxzZWVwcnViIDAxblx3b3IgbGFjIDAxblw6ZW1pdCBhIHRhIHNrcm93IGVubyAsUEFSTUEgbmltLTIxIOKAlCBUVU9LUk9XIFRTRVQiOiJ4ciJ7"
+    }
+   },
+   "3": {
+    "type": "load",
+    "wod": {
+     "z": "z.fSIucmVodGVnb3QgZGVkZGEgaHRvYiA9IGVyb2NTIC5oY2FlIHNzZXJwICYgbmFlbGMgQkQgeXZhZWggOm5pbSAwMSDigJQgVFVPS1JPVyBUU0VUIjoiY3MiLCIucmVodGVnb3QgZGVkZGEgaHRvYiA9IGVyb2NTIC5oY2FlIHNzZXJwIGhzdXAgJiBuYWVsYyByZXdvcCB5dmFlaCA6bmltIDAxIOKAlCBUVU9LUk9XIFRTRVQiOiJ0bmkiLCIucmVodGVnb3QgZGVkZGEgaHRvYiA9IGVyb2NTIC5oY2FlIGtyZWogJiBuYWVsYyB5dmFlaCBhIG90IGRsaXViIG90IG5pbSAwMSDigJQgVFVPS1JPVyBUU0VUIjoieHIiew"
+    }
+   }
+  },
   "done": 0,
   "open": true,
   "len": 6,
-  "id": "Lnbixx7"
+  "id": "Llx5esj",
+  "hold": {},
+  "test": {
+   "on": true,
+   "t0": 1796985587930
+  }
  }
 }
