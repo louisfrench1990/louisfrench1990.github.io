@@ -9830,4 +9830,20 @@ heroCardHTML=_lgPrev(heroCardHTML);
 // after a coach change, refresh Compete behind the coach page so the preview is current when it closes
 (function(){var _cl=window.lgClose;window.lgClose=function(){var r=_cl.apply(this,arguments);try{if(profilePage==='compete'&&LGC&&LGC.pairs){var m=document.getElementById('myLogMask');if(m&&m.classList.contains('on')){var bd=document.querySelector('#myLogMask .mlbody');var stp=bd?bd.scrollTop:0;openMyLog();bd=document.querySelector('#myLogMask .mlbody');if(bd)bd.scrollTop=stp;}}}catch(e){}return r;};})();
 
+
+/* ===== v64 (2026-12-11): captain sign-up fixes — on the coach's phone the teammate list always comes from the coach's own athlete list
+   (the same names as the pool preview), whether or not it's published yet; a teammate picked in one box can't be picked in the other;
+   "Published" is only claimed after GitHub confirms it. ===== */
+_lpPickNames=function(){var me=_lpNameKey(athleteName);var coach=!!(LGC&&LGC.pairs);var P=coach?LGC.pairs:(lpP()||{});var mine=null;try{mine=lpMyTeam(P);}catch(e){}var taken={},seen={};
+  (P.teams||[]).forEach(function(t){if(t===mine)return;lpMembers(t).forEach(function(x){taken[_lpNameKey(x.n)]=1;});});
+  var src=coach?(LGC.list||[]):((LEAGUE&&LEAGUE.members)||[]);
+  return src.map(function(m){return String(m.n||'').trim();}).filter(function(n){var l=_lpNameKey(n);if(!n||l===me||taken[l]||seen[l])return false;seen[l]=1;return true;}).sort(function(a,b){return a.localeCompare(b);});};
+function _lpMateSync(){var a=document.getElementById('lpJS1'),b=document.getElementById('lpJS2');if(!a||!b)return;[a,b].forEach(function(sel){[].forEach.call(sel.options,function(o){if(!o.hasAttribute('value'))o.setAttribute('value',o.textContent);});});
+  [[a,b],[b,a]].forEach(function(p){var other=p[1].value;[].forEach.call(p[0].options,function(o){var off=!!o.value&&o.value!=='__other'&&o.value===other;o.disabled=off;if(off&&!/ — picked$/.test(o.textContent))o.textContent+=' — picked';if(!off)o.textContent=o.textContent.replace(/ — picked$/,'');});});}
+(function(){var _s=window.lpMateSel;window.lpMateSel=function(i){var r=_s.apply(this,arguments);_lpMateSync();return r;};})();
+(function(){var _j=window.lpJoin;window.lpJoin=function(){var r=_j.apply(this,arguments);try{_lpMateSync();}catch(e){}return r;};})();
+// only say "Published" once the website has it
+(function(){var _e=window.lgcExport;window.lgcExport=function(){var keep=LGC&&LGC.lastPub;var r=_e.apply(this,arguments);try{if(ghTok()&&LGC){LGC.lastPub=keep||'';saveLGC();}}catch(e){}return r;};})();
+(function(){var _g=ghPutLeague;ghPutLeague=function(txt){var sig='';try{sig=_lgSig(LGC.list,LGC.pairs);}catch(e){}return _g.apply(this,arguments).then(function(x){try{LGC.lastPub=sig;saveLGC();}catch(e){}return x;});};})();
+
 </script></body></html>
