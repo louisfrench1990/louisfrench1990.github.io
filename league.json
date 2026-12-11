@@ -34,7 +34,7 @@
    "d": "2026-12-11",
    "v": false,
    "r": 2,
-   "pr": null
+   "pr": 2
   },
   {
    "n": "Gaz Booth (test)",
@@ -51,7 +51,7 @@
    "d": "2026-12-11",
    "v": false,
    "r": 3,
-   "pr": null
+   "pr": 3
   },
   {
    "n": "Eddie Lowe (test)",
@@ -68,7 +68,7 @@
    "d": "2026-12-11",
    "v": false,
    "r": 4,
-   "pr": null
+   "pr": 4
   },
   {
    "n": "Faye Rhodes (test)",
@@ -85,7 +85,7 @@
    "d": "2026-12-11",
    "v": false,
    "r": 5,
-   "pr": null
+   "pr": 5
   },
   {
    "n": "Hannah Webb (test)",
@@ -102,7 +102,7 @@
    "d": "2026-12-11",
    "v": false,
    "r": 6,
-   "pr": null
+   "pr": 6
   },
   {
    "n": "Lucy Marsh (test)",
@@ -119,7 +119,7 @@
    "d": "2026-12-11",
    "v": false,
    "r": 7,
-   "pr": null
+   "pr": 7
   },
   {
    "n": "Jess Fox (test)",
@@ -136,7 +136,7 @@
    "d": "2026-12-11",
    "v": false,
    "r": 8,
-   "pr": null
+   "pr": 8
   },
   {
    "n": "Isaac Pike (test)",
@@ -153,7 +153,7 @@
    "d": "2026-12-11",
    "v": false,
    "r": 9,
-   "pr": null
+   "pr": 9
   },
   {
    "n": "Becky Hart (test)",
@@ -170,7 +170,7 @@
    "d": "2026-12-11",
    "v": false,
    "r": 10,
-   "pr": null
+   "pr": 10
   },
   {
    "n": "Dani Shaw (test)",
@@ -187,7 +187,7 @@
    "d": "2026-12-11",
    "v": false,
    "r": 11,
-   "pr": null
+   "pr": 11
   },
   {
    "n": "Alex Moore (test)",
@@ -204,7 +204,7 @@
    "d": "2026-12-11",
    "v": false,
    "r": 12,
-   "pr": null
+   "pr": 12
   },
   {
    "n": "Callum Price (test)",
@@ -221,7 +221,7 @@
    "d": "2026-12-11",
    "v": false,
    "r": 13,
-   "pr": null
+   "pr": 13
   },
   {
    "n": "Lauren",
@@ -238,13 +238,46 @@
    "d": "2026-12-11",
    "v": false,
    "r": 14,
-   "pr": 2
+   "pr": 14
   }
  ],
  "pairs": {
   "start": "2027-01-04",
   "wa": "447729635155",
-  "teams": [],
+  "teams": [
+   {
+    "id": "tdgee2x",
+    "name": "French pies",
+    "cap": "u4fqmdgga",
+    "m": [
+     {
+      "n": "Louis French",
+      "r": 81,
+      "u": "u4fqmdgga"
+     },
+     {
+      "n": "Lauren",
+      "r": 27,
+      "u": ""
+     },
+     {
+      "n": "Gaz Booth (test)",
+      "r": 69,
+      "u": ""
+     }
+    ],
+    "a": "Louis French, Lauren",
+    "b": "Gaz Booth (test)",
+    "ra": 59,
+    "rb": 59,
+    "us": [
+     "u4fqmdgga",
+     "",
+     ""
+    ],
+    "div": "sc"
+   }
+  ],
   "weeks": {
    "1": {
     "type": "time",
