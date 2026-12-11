@@ -3,6 +3,40 @@
  "updated": "2026-12-11",
  "members": [
   {
+   "n": "Lucy Marsh (test)",
+   "s": "F",
+   "o": 84,
+   "a": {
+    "STR": 93,
+    "PWR": 77,
+    "ENG": 81,
+    "OLY": 89,
+    "GYM": 82
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 1,
+   "pr": null
+  },
+  {
+   "n": "Kieran Hale (test)",
+   "s": "M",
+   "o": 81,
+   "a": {
+    "STR": 79,
+    "PWR": 84,
+    "ENG": 86,
+    "OLY": 72,
+    "GYM": 82
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 2,
+   "pr": null
+  },
+  {
    "n": "Louis French",
    "s": "m",
    "o": 81,
@@ -16,8 +50,178 @@
    "t": 5,
    "d": "2026-12-11",
    "v": false,
-   "r": 1,
+   "r": 3,
    "pr": 1
+  },
+  {
+   "n": "Jess Fox (test)",
+   "s": "F",
+   "o": 79,
+   "a": {
+    "STR": 83,
+    "PWR": 86,
+    "ENG": 75,
+    "OLY": 78,
+    "GYM": 74
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 4,
+   "pr": null
+  },
+  {
+   "n": "Becky Hart (test)",
+   "s": "F",
+   "o": 78,
+   "a": {
+    "STR": 70,
+    "PWR": 85,
+    "ENG": 81,
+    "OLY": 85,
+    "GYM": 67
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 5,
+   "pr": null
+  },
+  {
+   "n": "Dani Shaw (test)",
+   "s": "F",
+   "o": 67,
+   "a": {
+    "STR": 72,
+    "PWR": 52,
+    "ENG": 61,
+    "OLY": 76,
+    "GYM": 72
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 6,
+   "pr": null
+  },
+  {
+   "n": "Hannah Webb (test)",
+   "s": "F",
+   "o": 61,
+   "a": {
+    "STR": 66,
+    "PWR": 70,
+    "ENG": 46,
+    "OLY": 67,
+    "GYM": 58
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 7,
+   "pr": null
+  },
+  {
+   "n": "Eddie Lowe (test)",
+   "s": "M",
+   "o": 55,
+   "a": {
+    "STR": 63,
+    "PWR": 65,
+    "ENG": 51,
+    "OLY": 47,
+    "GYM": 51
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 8,
+   "pr": null
+  },
+  {
+   "n": "Faye Rhodes (test)",
+   "s": "F",
+   "o": 55,
+   "a": {
+    "STR": 62,
+    "PWR": 57,
+    "ENG": 51,
+    "OLY": 57,
+    "GYM": 46
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 9,
+   "pr": null
+  },
+  {
+   "n": "Callum Price (test)",
+   "s": "M",
+   "o": 51,
+   "a": {
+    "STR": 56,
+    "PWR": 40,
+    "ENG": 40,
+    "OLY": 62,
+    "GYM": 56
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 10,
+   "pr": null
+  },
+  {
+   "n": "Alex Moore (test)",
+   "s": "M",
+   "o": 49,
+   "a": {
+    "STR": 50,
+    "PWR": 38,
+    "ENG": 54,
+    "OLY": 50,
+    "GYM": 55
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 11,
+   "pr": null
+  },
+  {
+   "n": "Isaac Pike (test)",
+   "s": "M",
+   "o": 48,
+   "a": {
+    "STR": 46,
+    "PWR": 48,
+    "ENG": 41,
+    "OLY": 44,
+    "GYM": 63
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 12,
+   "pr": null
+  },
+  {
+   "n": "Gaz Booth (test)",
+   "s": "M",
+   "o": 45,
+   "a": {
+    "STR": 46,
+    "PWR": 59,
+    "ENG": 43,
+    "OLY": 43,
+    "GYM": 35
+   },
+   "t": 5,
+   "d": "2026-12-11",
+   "v": false,
+   "r": 13,
+   "pr": null
   },
   {
    "n": "Lauren",
@@ -33,17 +237,78 @@
    "t": 3,
    "d": "2026-12-11",
    "v": false,
-   "r": 2,
+   "r": 14,
    "pr": 2
   }
  ],
  "pairs": {
   "start": "2027-01-04",
   "wa": "447729635155",
-  "teams": [],
-  "weeks": {},
+  "teams": [
+   {
+    "id": "toprstw",
+    "name": "Test · Kettlebell Kings",
+    "fake": 1,
+    "cap": "Alex Moore (test)",
+    "m": [
+     {
+      "n": "Alex Moore (test)",
+      "r": 49,
+      "u": ""
+     },
+     {
+      "n": "Gaz Booth (test)",
+      "r": 45,
+      "u": ""
+     },
+     {
+      "n": "Faye Rhodes (test)",
+      "r": 55,
+      "u": ""
+     }
+    ],
+    "a": "Alex Moore (test), Gaz Booth (test)",
+    "b": "Faye Rhodes (test)",
+    "ra": 49.7,
+    "rb": 49.7,
+    "us": [
+     "",
+     "",
+     ""
+    ],
+    "div": "sc"
+   }
+  ],
+  "weeks": {
+   "1": {
+    "type": "time",
+    "wod": {
+     "rx": "TEST WORKOUT — For time, share the work:\n50 wall balls (9/6kg)\n40 toes-to-bar\n30 thrusters (50/35kg)\n20 bar muscle-ups",
+     "int": "TEST WORKOUT — For time, share the work:\n50 wall balls (6/4kg)\n40 hanging knee raises\n30 thrusters (40/25kg)\n20 chest-to-bar pull-ups",
+     "sc": "TEST WORKOUT — For time, share the work:\n50 wall balls (4/3kg)\n40 sit-ups\n30 DB thrusters (2×12.5/7.5kg)\n20 ring rows"
+    }
+   },
+   "2": {
+    "type": "reps",
+    "wod": {
+     "z": "z.fSIpZ2s1LzAxKCBzZWhjdGFucyBCRCAwMW5cc2VlcHJ1YiA2blx3b3IgbGFjIDhuXDpQQVJNQSBuaW0tMjEg4oCUIFRVT0tST1cgVFNFVCI6ImNzIiwiKWdrMDEvNTEoIHNlaGN0YW5zIEJEIDAxblxzZWVwcnViIDhuXHdvciBsYWMgMDFuXDpQQVJNQSBuaW0tMjEg4oCUIFRVT0tST1cgVFNFVCI6InRuaSIsIilnazUxLzUuMjIoIHNlaGN0YW5zIEJEIDAxblxzZWVwcnViIDAxblx3b3IgbGFjIDAxblw6ZW1pdCBhIHRhIHNrcm93IGVubyAsUEFSTUEgbmltLTIxIOKAlCBUVU9LUk9XIFRTRVQiOiJ4ciJ7"
+    }
+   },
+   "3": {
+    "type": "load",
+    "wod": {
+     "z": "z.fSIucmVodGVnb3QgZGVkZGEgaHRvYiA9IGVyb2NTIC5oY2FlIHNzZXJwICYgbmFlbGMgQkQgeXZhZWggOm5pbSAwMSDigJQgVFVPS1JPVyBUU0VUIjoiY3MiLCIucmVodGVnb3QgZGVkZGEgaHRvYiA9IGVyb2NTIC5oY2FlIHNzZXJwIGhzdXAgJiBuYWVsYyByZXdvcCB5dmFlaCA6bmltIDAxIOKAlCBUVU9LUk9XIFRTRVQiOiJ0bmkiLCIucmVodGVnb3QgZGVkZGEgaHRvYiA9IGVyb2NTIC5oY2FlIGtyZWogJiBuYWVsYyB5dmFlaCBhIG90IGRsaXViIG90IG5pbSAwMSDigJQgVFVPS1JPVyBUU0VUIjoieHIiew"
+    }
+   }
+  },
   "done": 0,
   "open": true,
-  "id": "L8s2za2"
+  "id": "Lhn015r",
+  "hold": {},
+  "len": 6,
+  "test": {
+   "on": true,
+   "t0": 1796991287307
+  }
  }
 }
