@@ -9476,4 +9476,13 @@ try{new MutationObserver(function(){var a=document.querySelector('#lgOv .lpc-ope
 // after a reset, this phone's own Compete page shows the empty league straight away (before it's published)
 (function(){var _r=window.lpcReset;window.lpcReset=function(){var armed=window._lpcRArm;_r.apply(this,arguments);try{if(armed&&LEAGUE){LEAGUE.pairs=JSON.parse(JSON.stringify(LGC.pairs));try{localStorage.setItem('unranked-league',JSON.stringify(LEAGUE));}catch(e){}}}catch(e){}};})();
 
+
+/* ===== v55 (2026-12-11): the Join form shows all three places — you (filled in) + your 2 teammates ===== */
+(function(){var _j=window.lpJoin;window.lpJoin=function(){_j.apply(this,arguments);try{var b=document.querySelector('#lgOv .lg-box');if(!b)return;var me=(athleteName||'').trim()||'You';
+  var l1=document.getElementById('lpJP'),l2=document.getElementById('lpJP2');if(!l1||!l2)return;var lb1=l1.closest('label'),lb2=l2.closest('label');
+  if(lb1&&lb1.firstChild&&lb1.firstChild.nodeType===3)lb1.firstChild.nodeValue='Teammate 2';if(lb2&&lb2.firstChild&&lb2.firstChild.nodeType===3)lb2.firstChild.nodeValue='Teammate 3';
+  if(lb1)lb1.insertAdjacentHTML('beforebegin','<label class="lp-lbl">Teammate 1 (you)<input class="ath-in lp-in" value="'+escA(me)+'" disabled></label>');}catch(e){}};})();
+// Compete banner still described the old pairs league
+try{new MutationObserver(function(){document.querySelectorAll('.lg-soon p').forEach(function(p){if(/Pairs League|another pair/.test(p.textContent))p.textContent='The Trios League: teams of 3, any 2 of you do one workout a week, challenge another team for bonus points. 6 weeks. Week 1’s workout drops Sunday 3 January, 7pm.';});}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+
 </script></body></html>
