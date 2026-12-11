@@ -5,18 +5,16 @@
   {
    "n": "Louis French",
    "s": "m",
-   "o": 78,
+   "o": 81,
    "a": {
-    "STR": 83,
+    "STR": 79,
+    "PWR": 81,
+    "ENG": 77,
     "OLY": 80,
-    "SPD": 81,
-    "END": 77,
-    "GYM": 90,
-    "HYB": 73,
-    "HP": 62
+    "GYM": 89
    },
-   "t": 7,
-   "d": "2026-12-10",
+   "t": 5,
+   "d": "2026-12-11",
    "v": false,
    "r": 1,
    "pr": 1
@@ -44,11 +42,183 @@
  "pairs": {
   "start": "2027-01-04",
   "wa": "447729635155",
-  "teams": [],
-  "weeks": {},
+  "teams": [
+   {
+    "id": "t79w143",
+    "name": "Test · Kettlebell Kings",
+    "a": "Sam, Jo",
+    "b": "Ellie",
+    "ra": 46.3,
+    "rb": 46.3,
+    "div": "sc",
+    "fake": 1,
+    "m": [
+     {
+      "n": "Sam",
+      "r": 47
+     },
+     {
+      "n": "Jo",
+      "r": 47
+     },
+     {
+      "n": "Ellie",
+      "r": 45
+     }
+    ],
+    "us": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "tqrrjr5",
+    "name": "Test · Burpee Bandits",
+    "a": "Alex, Chris",
+    "b": "Ben",
+    "ra": 61,
+    "rb": 61,
+    "div": "int",
+    "fake": 1,
+    "m": [
+     {
+      "n": "Alex",
+      "r": 54
+     },
+     {
+      "n": "Chris",
+      "r": 64
+     },
+     {
+      "n": "Ben",
+      "r": 65
+     }
+    ],
+    "us": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "t9hiz9x",
+    "name": "Test · Wall Ball Wizards",
+    "a": "Mo, Priya",
+    "b": "Amy",
+    "ra": 48.7,
+    "rb": 48.7,
+    "div": "sc",
+    "fake": 1,
+    "m": [
+     {
+      "n": "Mo",
+      "r": 50
+     },
+     {
+      "n": "Priya",
+      "r": 49
+     },
+     {
+      "n": "Amy",
+      "r": 47
+     }
+    ],
+    "us": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "t15ytz2",
+    "name": "Test · Deadlift Divas",
+    "a": "Dan, Ellie",
+    "b": "Sam",
+    "ra": 66.7,
+    "rb": 66.7,
+    "div": "int",
+    "fake": 1,
+    "m": [
+     {
+      "n": "Dan",
+      "r": 71
+     },
+     {
+      "n": "Ellie",
+      "r": 70
+     },
+     {
+      "n": "Sam",
+      "r": 59
+     }
+    ],
+    "us": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "id": "ttd63tl",
+    "name": "Test · Row Rage",
+    "a": "Tom, Kat",
+    "b": "Chris",
+    "ra": 58.7,
+    "rb": 58.7,
+    "div": "sc",
+    "fake": 1,
+    "m": [
+     {
+      "n": "Tom",
+      "r": 74
+     },
+     {
+      "n": "Kat",
+      "r": 46
+     },
+     {
+      "n": "Chris",
+      "r": 56
+     }
+    ],
+    "us": [
+     "",
+     "",
+     ""
+    ]
+   }
+  ],
+  "weeks": {
+   "1": {
+    "type": "time",
+    "wod": {
+     "rx": "TEST WORKOUT — For time, share the work:\n50 wall balls (9/6kg)\n40 toes-to-bar\n30 thrusters (50/35kg)\n20 bar muscle-ups",
+     "int": "TEST WORKOUT — For time, share the work:\n50 wall balls (6/4kg)\n40 hanging knee raises\n30 thrusters (40/25kg)\n20 chest-to-bar pull-ups",
+     "sc": "TEST WORKOUT — For time, share the work:\n50 wall balls (4/3kg)\n40 sit-ups\n30 DB thrusters (2×12.5/7.5kg)\n20 ring rows"
+    }
+   },
+   "2": {
+    "type": "reps",
+    "wod": {
+     "z": "z.fSIpZ2s1LzAxKCBzZWhjdGFucyBCRCAwMW5cc2VlcHJ1YiA2blx3b3IgbGFjIDhuXDpQQVJNQSBuaW0tMjEg4oCUIFRVT0tST1cgVFNFVCI6ImNzIiwiKWdrMDEvNTEoIHNlaGN0YW5zIEJEIDAxblxzZWVwcnViIDhuXHdvciBsYWMgMDFuXDpQQVJNQSBuaW0tMjEg4oCUIFRVT0tST1cgVFNFVCI6InRuaSIsIilnazUxLzUuMjIoIHNlaGN0YW5zIEJEIDAxblxzZWVwcnViIDAxblx3b3IgbGFjIDAxblw6ZW1pdCBhIHRhIHNrcm93IGVubyAsUEFSTUEgbmltLTIxIOKAlCBUVU9LUk9XIFRTRVQiOiJ4ciJ7"
+    }
+   },
+   "3": {
+    "type": "load",
+    "wod": {
+     "z": "z.fSIucmVodGVnb3QgZGVkZGEgaHRvYiA9IGVyb2NTIC5oY2FlIHNzZXJwICYgbmFlbGMgQkQgeXZhZWggOm5pbSAwMSDigJQgVFVPS1JPVyBUU0VUIjoiY3MiLCIucmVodGVnb3QgZGVkZGEgaHRvYiA9IGVyb2NTIC5oY2FlIHNzZXJwIGhzdXAgJiBuYWVsYyByZXdvcCB5dmFlaCA6bmltIDAxIOKAlCBUVU9LUk9XIFRTRVQiOiJ0bmkiLCIucmVodGVnb3QgZGVkZGEgaHRvYiA9IGVyb2NTIC5oY2FlIGtyZWogJiBuYWVsYyB5dmFlaCBhIG90IGRsaXViIG90IG5pbSAwMSDigJQgVFVPS1JPVyBUU0VUIjoieHIiew"
+    }
+   }
+  },
   "done": 0,
   "open": true,
   "len": 6,
-  "id": "Lzre5w3"
+  "id": "Leenf7g",
+  "hold": {},
+  "test": {
+   "on": true,
+   "t0": 1796981998429
+  }
  }
 }
