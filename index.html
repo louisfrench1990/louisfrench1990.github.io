@@ -10073,4 +10073,50 @@ try{if(typeof track!=='undefined'&&track!=='class'){track='class';}}catch(e){}
 // Health & Physique: side pages, linked from All sets
 (function(){var _vg=vaultGridHTML;vaultGridHTML=function(){var h=_vg.apply(this,arguments);try{if(VTAB==='sets'&&h.indexOf('sp-side')<0){h+='<div class="sp-side"><div class="dsec">Also in the Vault</div><p class="vm-sub">Not part of your card — check in any time.</p><button class="hx-row" onclick="setProfTab(&#39;health&#39;)"><span>Health check</span><em>cardio, grip, balance, blood pressure</em><b>›</b></button><button class="hx-row" onclick="setProfTab(&#39;physique&#39;)"><span>Body scan</span><em>body fat · your weight class</em><b>›</b></button></div>';}}catch(e){}return h;};})();
 
+
+/* ===== v71 (2026-12-11): gymnastics on PERCENTILES (Ash): 85 = top 10–15%, 90 = top 1%, 95 = top 0.1%, 100 = world record
+   (gym average ≈ 55). Every movement has its own table (men's reps; women scaled by the ladder's women factor); a line scores its
+   best movement; no steps to unlock. Anchors: BTWB averages (pull-ups 25/13, T2B 22/13), Open 20.5 ring MU shares, elite sets. ===== */
+var GPCT={
+ gy_pu:[[1,20],[25,55],[35,70],[45,85],[60,90],[75,95],[100,99]],
+ gy_ttb:[[1,20],[20,55],[30,70],[45,85],[70,90],[100,95],[156,100]],
+ gy_c2b:[[1,30],[12,55],[20,70],[30,85],[40,90],[50,95],[70,99]],
+ gy_bmu:[[1,70],[10,85],[20,90],[30,95],[50,99]],
+ gy_tt:[[1,95],[3,97],[5,99]],
+ gy_ttr:[[1,20],[15,55],[25,70],[35,85],[50,90],[70,95]],
+ gy_rpu:[[1,20],[20,55],[30,70],[40,85],[50,90],[60,95]],
+ gy_dip:[[1,25],[15,55],[25,70],[40,85],[55,90],[70,95]],
+ gy_rmu:[[1,75],[8,85],[15,90],[30,95],[50,99]],
+ gy_bup:[[1,95],[3,97],[5,99]],
+ gy_push:[[1,10],[30,55],[45,70],[70,85],[100,90],[150,95]],
+ gy_khspu:[[1,35],[12,55],[20,70],[30,85],[45,90],[60,95]],
+ gy_shspu:[[1,60],[5,70],[15,85],[25,90],[35,95],[50,99]],
+ gy_fshspu:[[1,93],[3,96],[5,99]],
+ gy_rrow:[[1,10],[20,45],[30,55]],
+ gy_rope:[[1,45],[3,55],[5,65],[10,80],[15,85]],
+ gy_legless:[[1,75],[3,85],[5,90],[8,95],[12,99]],
+ gy_peg:[[1,88],[3,92],[5,95],[10,98]],
+ gy_lpeg:[[1,95],[2,97],[3,99]],
+ gy_su:[[10,10],[100,35],[200,45]],
+ gy_du:[[1,30],[50,55],[100,70],[200,85],[400,90],[700,95],[1000,99]],
+ gy_tu:[[1,80],[10,88],[30,92],[50,95]],
+ gy_dux:[[1,90],[3,95],[10,99]],
+ gy_bear:[[10,10],[60,40]],
+ gy_ww:[[1,35],[5,55],[10,70],[15,78]],
+ gy_hsw:[[1,50],[5,60],[10,70],[25,85],[50,90],[100,95],[200,99]],
+ gy_hhold:[[5,45],[15,55],[30,70],[60,85],[90,90],[120,95],[180,99]],
+ gy_course:[[1,95],[2,99]]};
+function _gpK(id){var r=null;GF.forEach(function(F){F.r.forEach(function(x){if(x[0]===id)r=x;});});var f=false;try{f=String(scSex()).toLowerCase()==='f';}catch(e){}return (f&&r&&+r[3])?+r[3]:1;}
+function gPct(id,v){var T=GPCT[id];if(!T||!(v>0))return null;var n=v/_gpK(id);if(n<T[0][0])return Math.max(1,Math.round(T[0][1]*n/T[0][0]));
+  for(var i=0;i<T.length-1;i++){if(n<=T[i+1][0])return Math.round(T[i][1]+(T[i+1][1]-T[i][1])*(n-T[i][0])/(T[i+1][0]-T[i][0]));}return T[T.length-1][1];}
+function gpRepsFor(id,score){var T=GPCT[id];if(!T)return null;var k=_gpK(id);for(var i=0;i<T.length;i++){if(T[i][1]>=score){if(i===0)return Math.max(1,Math.round(T[0][0]*k));var a=T[i-1],b=T[i];return Math.max(1,Math.ceil((a[0]+(b[0]-a[0])*(score-a[1])/(b[1]-a[1]))*k));}}return null;}
+// no steps to unlock
+try{Object.keys(GF_GATE).forEach(function(k){delete GF_GATE[k];});}catch(e){}
+gfScore=function(F,sx,age){F._gated=null;var best=null;F.r.forEach(function(r,ri){var v=+CRD.v[r[0]]||0;var s=gPct(r[0],v);if(s==null)return;if(!best||s>best.sc)best={sc:s,ri:ri,v:v,id:r[0]};});return best;};
+_gfNext=function(F,b,sx,age){try{if(!b)return null;var T=GPCT[b.id];if(!T)return null;var v=+CRD.v[b.id]||0;var lim=Math.ceil(T[T.length-1][0]*_gpK(b.id));for(var n=v+1;n<=lim;n++){var s=gPct(b.id,n);if(s>=b.sc+1)return {id:b.id,reps:n,sc:s};}}catch(e){}return null;};
+// dropdown: "of N" = the top-15% number (score 85) for that movement; ✓ once you're there
+_gfTop=function(r){var n=gpRepsFor(r[0],85);if(n)return n;var T=GPCT[r[0]];return T?Math.round(T[T.length-1][0]*_gpK(r[0])):1;};
+(function(){var _gp=gymPageHTML;gymPageHTML=function(){var h=_gp.apply(this,arguments);try{h=h.replace(/(<div class="gy-head">[\s\S]*?<p>)([\s\S]*?)(<\/p>)/,function(m,a,b,c){return a+'Log your best <b>unbroken set</b> on any movement. Each movement is scored against everyone who trains: about <b>55</b> is average, <b>85</b> is top 10–15%, <b>90</b> top 1%, <b>95</b> top 0.1%, <b>100</b> a world record. A line counts your best movement. ✓ = you’ve hit the top-15% number (shown as “of N”).'+c;});
+  h=h.replace(/<div class="gf-gate">[\s\S]*?<\/div>/g,'');}catch(e){}return h;};})();
+
 </script></body></html>
