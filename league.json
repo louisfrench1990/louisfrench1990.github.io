@@ -11,10 +11,10 @@
     "PWR": 81,
     "ENG": 77,
     "OLY": 80,
-    "GYM": 89
+    "GYM": 88
    },
    "t": 5,
-   "d": "2026-12-11",
+   "d": "2026-12-12",
    "v": false,
    "r": 1,
    "pr": 1
@@ -41,11 +41,42 @@
   "start": "2027-01-04",
   "wa": "447729635155",
   "teams": [],
-  "weeks": {},
+  "weeks": {
+   "1": {
+    "type": "time",
+    "wod": {
+     "z": "z.fSIiOiJjcyIsIiI6InRuaSIsIiI6InhyIns"
+    }
+   }
+  },
   "done": 0,
   "open": true,
   "id": "L31nwgx",
-  "joins": {},
+  "joins": {
+   "french": {
+    "tm": "French",
+    "m": {
+     "u4fqmdgga": {
+      "n": "Louis French",
+      "o": 81,
+      "u": "u4fqmdgga",
+      "p": "Lauren & Ash",
+      "ts": 1797083763731
+     }
+    },
+    "cp": {
+     "key": "u4fqmdgga",
+     "mm": [
+      "Lauren",
+      "Ash"
+     ],
+     "ts": 1797083763731
+    },
+    "wait": [
+     "Ash"
+    ]
+   }
+  },
   "hold": {},
   "len": 6
  }
