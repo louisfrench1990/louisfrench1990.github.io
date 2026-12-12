@@ -11081,7 +11081,7 @@ function lpRulebookHTML(){var P=_rbP(),len=+P.len||LP_LEN||6,C=lpCaps(P),S=lpSea
     +'<li><b>Sign up.</b> Everyone sends their rating. A captain picks 2 teammates from the athlete pool and signs the team up.</li>'
     +'<li><b>Every Sunday 7pm</b> the week’s workout appears on Compete, a version for each division.</li>'
     +'<li><b>By Monday 9pm</b> your captain picks 3 teams to challenge, in order of preference. First come, first served.</li>'
-    +'<li><b>Any 2 of you</b> do the workout together during the week. The captain sends your score by <b>Saturday 6pm</b>.</li>'
+    +'<li><b>Any 2 of you</b> do the workout together in the gym during the week. The captain sends your score by <b>Saturday 6pm</b>.</li>'
     +'<li><b>Points:</b> 1st in your division gets one point for each team in it, then one less per place. Beat the team you challenged for up to +3.</li>'
     +'<li><b>Everyone</b> in the team does at least 2 of the '+len+' workouts. Play your <b>🃏 Joker</b> once to double a week’s placing points.</li></ol></div>';
   h+='<div class="rb-h">Season '+S+' dates</div><p class="rb-p">Starts Monday '+_rbD(new Date(P.start+'T00:00:00'),{day:'numeric',month:'long'})+'. Last scores due '+_rbD(DL.due,{weekday:'long',day:'numeric',month:'long'})+', '+_rbT(DL.due)+'. The next season starts around '+_rbD(nxt,{day:'numeric',month:'long'})+', after a 2-week break.</p>'
@@ -11102,11 +11102,11 @@ function lpRulebookHTML(){var P=_rbP(),len=+P.len||LP_LEN||6,C=lpCaps(P),S=lpSea
     +'<p>Your coach sets the caps before each season and can move a team by hand if something’s clearly wrong.</p>');
   h+=sec('week','3. A league week','<ol><li><b>Sunday 7pm</b> — the workout appears on Compete for your division (and in the League row on Train).</li>'
     +'<li><b>Sunday 7pm to Monday 9pm</b> — your captain sends 3 challenge picks (section 5). Play your Joker with them if you want (section 6).</li>'
-    +'<li><b>During the week</b> — any 2 of the 3 do the workout together. You choose who, and it can be different people each week.</li>'
+    +'<li><b>During the week</b> — any 2 of the 3 do the workout <b>together, in the gym</b>: a class slot or open gym, any time before Saturday 6pm. You choose who, and it can be different people each week.</li>'
     +'<li><b>By Saturday 6pm</b> — your captain taps <b>Log your team score</b>, enters it and ticks which 2 did it. Division 1 also says Rx or Intermediate.</li>'
     +'<li><b>After Saturday 6pm</b> — the week is final. Your coach publishes, and everyone sees the table, the challenge results and a <b>week result</b> card.</li></ol>'
     +'<p>Every message goes to your coach on WhatsApp from the app’s buttons. It says <b>Sent</b> until your coach reads it, then <b>Received by your coach</b>. Nothing counts until it’s published.</p>'
-    +'<p>If you send your score twice, the later one before the deadline counts.</p>');
+    +'<p><b>Want another go?</b> Do it again before Saturday 6pm and send the new score. The last score sent counts.</p>');
   h+=sec('points','4. Points','<p><b>Placing points every week:</b> 1st in your division gets one point for each team in the division, 2nd gets one less, and so on down to 1 point for last. Teams with the same score share the place. No score = 0.</p>'
     +'<p class="rb-ex"><b>Example, 6 teams:</b> 1st 6 · 2nd 5 · 3rd 4 · 4th 3 · 5th 2 · 6th 1 · no score 0.</p>'
     +'<p><b>Plus your challenge bonus</b> (section 5) and, once a season, your <b>Joker</b> (section 6).</p>'
@@ -11148,7 +11148,7 @@ function lpRulebookHTML(){var P=_rbP(),len=+P.len||LP_LEN||6,C=lpCaps(P),S=lpSea
     ['Our captain is away. Who sends the score?','Anyone in the team. Their buttons say Send anyway.'],
     ['We missed a week. What happens?','0 placing points that week. If you’d challenged someone, you lose that challenge. You’re back in it next week.'],
     ['Two teams picked the same team. Who gets it?','Whoever’s message arrived first. The other team gets their next pick.'],
-    ['Can we redo the workout?','Your coach decides that. If you send two scores, the later one before Saturday 6pm counts.'],
+    ['Can we redo the workout?','Yes. Do it again before Saturday 6pm and send the new score. The last score sent counts, even if it’s worse.'],['Where and when do we do it?','In the gym, together: a class slot or open gym, any time from Sunday 7pm to Saturday 6pm.'],
     ['Division 1: when should we drop to Intermediate?','When a movement or load isn’t safe or possible for you. You still score, but below every Rx score that week.'],
     ['Our ratings went up. Do we change division?','Not during the season. Divisions only change through promotion and relegation at the end.'],
     ['Someone in our team is injured.','Tell your coach. The other two can carry on every week, and the coach can waive the 2-workout rule.'],
