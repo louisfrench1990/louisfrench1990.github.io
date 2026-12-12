@@ -34,7 +34,7 @@
    "d": "2026-12-11",
    "v": false,
    "r": 2,
-   "pr": 14
+   "pr": 2
   }
  ],
  "pairs": {
@@ -45,6 +45,8 @@
   "done": 0,
   "open": true,
   "id": "L31nwgx",
-  "joins": {}
+  "joins": {},
+  "hold": {},
+  "len": 6
  }
 }
