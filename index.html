@@ -11556,4 +11556,18 @@ function _lvlGoal(){try{var lv=xpInfo().level;var nx=FINISHES.filter(function(f)
   h=h.replace(/Unlock in the Shop for [\d,]+ credits/,'In the Shop for 1,000 league credits');}catch(e){}return h;};})();
 _credGoal=function(){return _lvlGoal();};
 
+// ======================= v86k (13 Dec, Ash): RPG-style scoring — easy to climb early, slow through 70–85, long grind above =======================
+// Lifts: fraction of the 85 load (Ash: squat 40=50, 60=55, 80=60, 100=65, 120=70, 140=75, 160=80, 180=85). Runs/row: multiples of the 70 time. Broad jump: fraction of the 70 distance.
+var RPG_HI={squat:1,bench:1,deadlift:1,total:1,snatch:1,cleanjerk:1};var RPG_LO={run1mile:1,run5k:1,run400:1,row2k:1};var RPG_BJ={broadjump:1};
+function _rpgT(id,sx,age){if(LMS[id])return _lmsAt(id,sx,age);var A=lmAt(id,sx,age);return A?[A[0],null,A[1],A[2],A[3]]:null;}
+function _rpgPts(id,T){var p;
+  if(RPG_HI[id]){var A=T[2];p=[[A*0.05,1],[A*0.111,30],[A*0.222,50],[A*0.333,55],[A*0.444,60],[A*0.556,65],[A*0.667,70],[A*0.778,75]];if(T[1]!=null&&T[1]>A*0.778)p.push([T[1],80]);p.push([T[2],85],[T[3],90],[T[4],95],[T[4]*1.07,99]);}
+  else if(RPG_LO[id]){var B=T[0];p=[[B*2.6,1],[B*2.0,30],[B*1.55,50],[B*1.35,55],[B*1.2,60],[B*1.09,65],[B,70]];if(T[1]!=null)p.push([T[1],80]);p.push([T[2],85],[T[3],90],[T[4],95],[T[4]*0.93,99]);}
+  else{var C=T[0];p=[[C*0.35,1],[C*0.55,30],[C*0.72,50],[C*0.79,55],[C*0.86,60],[C*0.93,65],[C,70],[T[2],85],[T[3],90],[T[4],95],[T[4]*1.07,99]];}
+  return p;}
+function _rpgScore(id,v,sx,age){if(!(+v>0))return null;v=+v;var T=_rpgT(id,sx,age);if(!T)return null;var p=_rpgPts(id,T),lo=!!RPG_LO[id];
+  if(lo){if(v>=p[0][0])return 1;if(v<=p[p.length-1][0])return 99;for(var i=0;i<p.length-1;i++){var a=p[i],b=p[i+1];if(v<=a[0]&&v>=b[0])return Math.round(a[1]+(b[1]-a[1])*(a[0]-v)/(a[0]-b[0]));}}
+  else{if(v<=p[0][0])return 1;if(v>=p[p.length-1][0])return 99;for(var j=0;j<p.length-1;j++){var c=p[j],d=p[j+1];if(v>=c[0]&&v<=d[0])return Math.round(c[1]+(d[1]-c[1])*(v-c[0])/(d[0]-c[0]));}}return null;}
+(function(){var _s=lmScore;lmScore=function(id,v,sx,age){if((RPG_HI[id]||RPG_LO[id]||RPG_BJ[id])&&LM[id]){var r=_rpgScore(id,v,sx,age);if(r!=null)return r;}return _s.apply(this,arguments);};})();
+
 </script></body></html>
