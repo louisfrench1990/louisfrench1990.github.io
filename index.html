@@ -6684,8 +6684,8 @@ var SETS=[
 var RAR={green:['Common','●'],blue:['Uncommon','◆'],gold:['Rare','★'],limited:['Limited','✦']};
 // ---- the Season set (everyone in the gym chases the same cards; the programme can override it with D.season) ----
 var SEASON_DEFAULT={id:'winter2627',name:'Winter 26/27',ends:'2027-02-28',cards:[
- {id:'xmas26',name:'Christmas 2026',how:'Train on the last class day before Christmas (Fri 18 Dec)',type:'logday',dates:['2026-12-18']},
- {id:'comeback26',name:'Christmas Comeback',how:'Back training on 28 or 29 December',type:'logday',dates:['2026-12-28','2026-12-29']},
+ {id:'xmas26',name:'Christmas 2026',how:'Do the Christmas Day home workout (25 burpees for time) and log it on 25 Dec',type:'logday',dates:['2026-12-25']},
+ {id:'comeback26',name:'Christmas Comeback',how:'Do the long WOD morning class on 28 or 29 December',type:'logday',dates:['2026-12-28','2026-12-29']},
  {id:'jan12',name:'New Year, Same Outlaw',how:'Log 12 sessions in January',type:'count',from:'2027-01-01',to:'2027-01-31',n:12},
  {id:'combine',name:'Combine Finisher',how:'Complete every Combine test',type:'combine',from:'2027-01-04',to:'2027-02-21'},
  {id:'combinepb',name:'Combine PB',how:'Improve any card during the Combine (4 Jan – 21 Feb)',type:'pb',from:'2027-01-04',to:'2027-02-21'},
@@ -11048,7 +11048,7 @@ try{if(typeof TD_FOCUS!=='undefined'){TD_FOCUS.olympic=['#d7dde8',TD_FOCUS.olymp
 
 // ---------- G2: per-block minutes from the day (day.mins = {pieceId: minutes}) ----------
 (function(){var _b=buildTodayHTML;buildTodayHTML=function(){var h=_b.apply(this,arguments);try{var ds=_tdSelDs();var I=_tdInfo(ds),day=I&&I.day;if(!day||!day.mins)return h;
-  var d0=document.createElement('div');d0.innerHTML=h;var ch=false;Object.keys(day.mins).forEach(function(pid){var s=d0.querySelector('[id="ssx-'+pid+'"] .tl-min');if(s){s.textContent=day.mins[pid]+'′';ch=true;}});return ch?d0.innerHTML:h;}catch(e){return h;}};})();
+  var d0=document.createElement('div');d0.innerHTML=h;var ch=false;Object.keys(day.mins).forEach(function(pid){var s=d0.querySelector('[id="ssx-'+pid+'"] .tl-min');if(s){s.textContent=(+day.mins[pid]>0?day.mins[pid]+'′':'Own time');ch=true;}});return ch?d0.innerHTML:h;}catch(e){return h;}};})();
 function _dayMins(day){var tm=(day&&day.timing)||{},out=[];((day&&day.tracks&&day.tracks.class)||[]).forEach(function(id){var p=null;try{p=piece(id);}catch(e){}if(!p||p.type==='header')return;var k=_tdKind(p,id);var m=(day.mins&&day.mins[id]!=null)?+day.mins[id]:(+tm[k]||0);out.push({id:id,k:(p.type==='armour'?'armour':(p.vaultTest||(p.category==='test')||/^tw-/.test(id)?'test':k)),m:m,t:(p.title||id)});});return out;}
 function progLengthCheck(from,days,cls){cls=cls||60;var out=[];var d=new Date(from+'T12:00:00');var KN={warmup:'warm-up',focus:'strength',armour:'armour',test:'test',prep:'prep',wod:'WOD',flush:'flush'};
   for(var i=0;i<days;i++){var ds=_tdDs(d);d.setDate(d.getDate()+1);var dow=new Date(ds+'T12:00:00').getDay();if(dow===0)continue;var I=null;try{I=_tdInfo(ds);}catch(e){}var day=I&&I.day;if(!day||day.closed||day.focus==='closed')continue;
