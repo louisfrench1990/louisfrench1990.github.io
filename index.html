@@ -11452,5 +11452,18 @@ window.lpcFillProg=function(){try{var w=+_lpcW||1,p=null;Object.keys(D.lib||{}).
   put('lpcW_rx','rx');put('lpcW_int','intermediate');put('lpcW_sc','scaled');
   var ty=document.getElementById('lpcType');if(ty&&p.league.type)ty.value=p.league.type;var tg=document.getElementById('lpcTag');if(tg&&p.league.tag)tg.value=p.league.tag;
   showToast('Filled from the programme — check it, then Save workout');}catch(e){}};
+/* v86b (13 Dec, Ash): ratings re-anchored to his scale (vs CrossFit Open athletes: 85 = top 10%, 90 = top 0.1%, 95 = top 0.01%),
+   with famous milestones: bench/squat/deadlift 85 = 3/4/5 plates, 80 = 120/160/200; runs keep 85 (sub-6 mile, sub-20 5k, sub-60 400m),
+   tighter 90/95. SCORING ONLY — set-card ladders keep their own numbers (Ash: cards are progression steps, not tied to 80/85/90/95). */
+var LMS={squat:[[140,160,180,200,220],0.67],bench:[[100,120,140,160,180],0.55],deadlift:[[180,200,220,240,260],0.66],total:[[420,480,540,600,660],0.635],
+  run1mile:[[420,null,360,300,280],null],run5k:[[1500,null,1200,1050,960],null],run400:[[70,null,60,54,50],null]};
+function _lmsAt(id,sx,age){var L=LM[id],S=LMS[id];var w=(sx==='f')?(S[1]!=null?S[1]:L[3]):1;var f=lmAgeF(id,age);var nice=(sx==='f'&&!(age>=30));
+  return S[0].map(function(x){if(x==null)return null;var v=x*w*f;if(L[0]==='kg')return Math.round(v/2.5)*2.5;if(nice){var st=v>=1200?30:(v>=300?15:(v>=90?5:1));return Math.round(v/st)*st;}return Math.round(v);});}
+function _lmsScore(id,v,sx,age){var L=LM[id];if(!L||!(+v>0))return null;v=+v;var T=_lmsAt(id,sx,age),lo=L[1]==='lo';var pts;
+  if(lo)pts=[[T[0]*2,1],[T[0]*1.25,50],[T[0],70]];else if(typeof LM_C!=='undefined'&&LM_C[id]){var C=_lmC(id,sx,age);pts=[[C*0.47,1],[C,50],[T[0],70]];}else pts=[[T[0]*0.35,1],[T[0]*0.75,50],[T[0],70]];
+  if(T[1]!=null)pts.push([T[1],80]);pts.push([T[2],85],[T[3],90],[T[4],95],[lo?T[4]*0.93:T[4]*1.07,99]);
+  if(lo){if(v>=pts[0][0])return 1;if(v<=pts[pts.length-1][0])return 99;for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1];if(v<=a[0]&&v>=b[0])return Math.round(a[1]+(b[1]-a[1])*(a[0]-v)/(a[0]-b[0]));}}
+  else{if(v<=pts[0][0])return 1;if(v>=pts[pts.length-1][0])return 99;for(var j=0;j<pts.length-1;j++){var c=pts[j],d=pts[j+1];if(v>=c[0]&&v<=d[0])return Math.round(c[1]+(d[1]-c[1])*(v-c[0])/(d[0]-c[0]));}}return null;}
+(function(){var _s=lmScore;lmScore=function(id,v,sx,age){if(LMS[id]&&LM[id])return _lmsScore(id,v,sx,age);return _s.apply(this,arguments);};})();
 
 </script></body></html>
