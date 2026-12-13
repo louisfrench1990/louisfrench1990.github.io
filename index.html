@@ -5626,7 +5626,7 @@ function personalizeWod(text,cat,isBench){
     return ln.replace(lm[0],val+'kg'+tag);
   }).join('\n');}
 const esc=s=>(s==null?'':String(s)).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const piece=id=>D.lib[id]||null;
+const piece=id=>_lgHide(D.lib[id]||null);
 function labelFor(p){if(!p)return '';if(p&&/^wp-/.test(p.id))return 'WOD Prep';if(p.type==='warmup')return 'Warm-up';if(p.type==='cooldown')return 'Flush';if(p.type==='armour')return 'Armour';if(p.type==='strength')return 'Strength';if(p.type==='skill')return 'Skill';if(p.engineOk)return 'Engine';return 'WOD';}
 function clsFor(p){return p&&p.type==='wod'&&!p.engineOk?'wod':'';}
 function pv(p){const V=vb(p);const v=(V&&(V[variant]||V.rx))||{};let pres=v.prescription,note='';
@@ -8392,7 +8392,7 @@ window.lpCoach=function(){var P=_lpcP();var w=_lpcW,W=P.weeks[w]||{};var D=lpDat
    +'<div class="lpc-sec"><b>Workout</b><select class="ath-in" onchange="lpcWeek(this.value)">'+wopts+'</select><p class="lg-p">Live '+_lpWhen(D.rel)+' · challenges lock '+_lpWhen(D.lock)+' · scores due '+_lpWhen(D.due)+'.</p>'
    +'<label>Score type<select id="lpcType" class="ath-in"><option value="time"'+(W.type==='time'||!W.type?' selected':'')+'>Time (lower wins)</option><option value="reps"'+(W.type==='reps'?' selected':'')+'>Reps (higher wins)</option><option value="load"'+(W.type==='load'?' selected':'')+'>Load kg (higher wins)</option></select></label>'
    +LPORD.map(function(d){return '<label>'+LPDIV[d]+'<textarea id="lpcW_'+d+'" class="lg-code lpc-wod" placeholder="'+LPDIV[d]+' version">'+esc((W.wod&&W.wod[d])||'')+'</textarea></label>';}).join('')
-   +'<button class="btn-primary" onclick="lpcSaveW()">Save workout</button></div>'
+   +'<button class="ghost lpc-fill" onclick="lpcFillProg()">Fill from the programme</button><button class="btn-primary" onclick="lpcSaveW()">Save workout</button></div>'
    +'<div class="lpc-sec"><b>Challenges & scores</b><p class="lg-p">Select the week’s league messages in WhatsApp, copy, paste here. Anything else in the paste is ignored; a later message from the same team replaces an earlier one; challenges sent after the Monday lock don’t count.</p><textarea id="lpcIn" class="lg-code" placeholder="Paste WhatsApp messages"></textarea><button class="btn-primary" onclick="lpcRead()">Read messages</button>'
    +'<div class="lpc-res">'+(res||'')+'</div>'
    +'<label class="lpc-pub"><input type="checkbox" '+((+P.done||0)>=w?'checked':'')+' onchange="lpcDone('+w+',this.checked)"> Week '+w+' results are final — show them on everyone’s table</label></div>'
@@ -11048,8 +11048,8 @@ try{if(typeof TD_FOCUS!=='undefined'){TD_FOCUS.olympic=['#d7dde8',TD_FOCUS.olymp
 
 // ---------- G2: per-block minutes from the day (day.mins = {pieceId: minutes}) ----------
 (function(){var _b=buildTodayHTML;buildTodayHTML=function(){var h=_b.apply(this,arguments);try{var ds=_tdSelDs();var I=_tdInfo(ds),day=I&&I.day;if(!day||!day.mins)return h;
-  var d0=document.createElement('div');d0.innerHTML=h;var ch=false;Object.keys(day.mins).forEach(function(pid){var s=d0.querySelector('[id="ssx-'+pid+'"] .tl-min');if(s){s.textContent=(+day.mins[pid]>0?day.mins[pid]+'′':'Own time');ch=true;}});return ch?d0.innerHTML:h;}catch(e){return h;}};})();
-function _dayMins(day){var tm=(day&&day.timing)||{},out=[];((day&&day.tracks&&day.tracks.class)||[]).forEach(function(id){var p=null;try{p=piece(id);}catch(e){}if(!p||p.type==='header')return;var k=_tdKind(p,id);var m=(day.mins&&day.mins[id]!=null)?+day.mins[id]:(+tm[k]||0);out.push({id:id,k:(p.type==='armour'?'armour':(p.vaultTest||(p.category==='test')||/^tw-/.test(id)?'test':k)),m:m,t:(p.title||id)});});return out;}
+  var d0=document.createElement('div');d0.innerHTML=h;var ch=false;Object.keys(day.mins).forEach(function(pid){var s=d0.querySelector('[id="ssx-'+pid+'"] .tl-min');if(s){s.textContent=(+day.mins[pid]>0?day.mins[pid]+'′':(+day.mins[pid]<0?'Instead':'Own time'));ch=true;}});return ch?d0.innerHTML:h;}catch(e){return h;}};})();
+function _dayMins(day){var tm=(day&&day.timing)||{},out=[];((day&&day.tracks&&day.tracks.class)||[]).forEach(function(id){var p=null;try{p=piece(id);}catch(e){}if(!p||p.type==='header')return;var k=_tdKind(p,id);var m=(day.mins&&day.mins[id]!=null)?Math.max(0,+day.mins[id]):(+tm[k]||0);out.push({id:id,k:(p.type==='armour'?'armour':(p.vaultTest||(p.category==='test')||/^tw-/.test(id)?'test':k)),m:m,t:(p.title||id)});});return out;}
 function progLengthCheck(from,days,cls){cls=cls||60;var out=[];var d=new Date(from+'T12:00:00');var KN={warmup:'warm-up',focus:'strength',armour:'armour',test:'test',prep:'prep',wod:'WOD',flush:'flush'};
   for(var i=0;i<days;i++){var ds=_tdDs(d);d.setDate(d.getDate()+1);var dow=new Date(ds+'T12:00:00').getDay();if(dow===0)continue;var I=null;try{I=_tdInfo(ds);}catch(e){}var day=I&&I.day;if(!day||day.closed||day.focus==='closed')continue;
     var B=_dayMins(day);if(!B.length)continue;var sum=B.reduce(function(a,b){return a+b.m;},0);
@@ -11439,5 +11439,18 @@ function _lpChecks(P){var out=[],len=+P.len||LP_LEN||6,cw=0;try{cw=lpCurWeek(P)|
 // v85c: masters series chase with their base series' plan; Press and Rope wait for their own plans (were getting the pull-up plan)
 (function(){var _o=chaseOptions;chaseOptions=function(){try{milestones().forEach(function(m){var mm=/^(.*) · [MW]\d+$/.exec(m.s||'');if(mm&&!CH_MAP[m.s]&&CH_MAP[mm[1]])CH_MAP[m.s]=CH_MAP[mm[1]];});}catch(e){}
   var r=_o.apply(this,arguments);try{r=r.filter(function(m){return ['Press','Rope'].indexOf(m.s)<0;});}catch(e){}return r;};})();
+/* v86 (13 Dec): league workouts live in the programme (Friday class) — hidden on screen until the Sunday 7pm drop
+   (coach always sees them); the coach page can fill a league week from the programmed workout. */
+var _lgPH={};
+function _lgHide(p){try{if(!p||!p.league||!p.league.drop)return p;if(typeof coachMode==='function'&&coachMode())return p;var dd=new Date(p.league.drop);if(isNaN(dd)||new Date()>=dd)return p;
+  if(_lgPH[p.id])return _lgPH[p.id];var when=dd.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
+  var v={prescription:'This week’s league workout stays secret until the drop.',target:'Drops '+when+', 7pm — here and on Compete.'};
+  return _lgPH[p.id]={id:p.id,type:'wod',category:p.category,intensity:p.intensity,format:p.format,score:p.score,title:'LEAGUE WEEK '+p.league.week+' — drops Sunday 7pm',why:v.target,movements:[],equipment:[],league:p.league,hidden:true,variants:{rx:v,rxPlus:v,intermediate:v,scaled:v}};}catch(e){return p;}}
+window.lpcFillProg=function(){try{var w=+_lpcW||1,p=null;Object.keys(D.lib||{}).some(function(k){var x=D.lib[k];if(x&&x.league&&+x.league.week===w&&(+x.league.season||1)===1){p=x;return true;}return false;});
+  if(!p){showToast('No programmed league workout for week '+w);return;}
+  var V=p.variants||{},nm=p.league.name?p.league.name+'\n':'';var put=function(id,k){var el=document.getElementById(id),x=V[k]||{};if(el)el.value=nm+(x.prescription||'')+(x.target?'\n'+x.target:'');};
+  put('lpcW_rx','rx');put('lpcW_int','intermediate');put('lpcW_sc','scaled');
+  var ty=document.getElementById('lpcType');if(ty&&p.league.type)ty.value=p.league.type;var tg=document.getElementById('lpcTag');if(tg&&p.league.tag)tg.value=p.league.tag;
+  showToast('Filled from the programme — check it, then Save workout');}catch(e){}};
 
 </script></body></html>
