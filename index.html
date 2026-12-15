@@ -11763,7 +11763,7 @@ var _secNew={};
 (function(){var _p=setProfTab;setProfTab=window.setProfTab=function(k){try{if(String(k).indexOf('set:')===0)delete _secNew[String(k).slice(4)];}catch(e){}return _p.apply(this,arguments);};})();
 window._secLocked=function(id){if(id==='bonus'){try{setProfTab('bonus');}catch(e){}return;}try{showToast('Locked — keep training and you’ll find a card that opens it');}catch(e){}};
 (function(){var _t=setTileHTML;setTileHTML=function(x){try{if(x&&x.got===0&&!x.S.season){var S=x.S;
-    return '<button class="st locked" onclick="_secLocked(&#39;'+S.id+'&#39;)"><span class="st-em">'+_embImg(S.emb)+'<i class="st-lk">?</i></span><span class="st-txt"><span class="st-tag">Locked set</span><b>???</b><span class="st-sub">'+(S.id==='bonus'?'Log an extra test to open it ›':'Find any card in this set to open it')+'</span><span class="st-bar"><i style="width:0%"></i></span><span class="st-n"><b>0</b>/'+x.all+'</span></span></button>';}
+    return '<button class="st locked" onclick="_secLocked(&#39;'+S.id+'&#39;)"><span class="st-em">'+_embImg(S.emb)+'<i class="st-lk">?</i></span><span class="st-txt"><b>??? Set</b><span class="st-sub">'+(S.id==='bonus'?'Log an extra test to open it ›':'Find any card in this set to open it')+'</span><span class="st-bar"><i style="width:0%"></i></span><span class="st-n"><b>0</b>/'+x.all+'</span></span></button>';}
   }catch(e){}var h=_t.apply(this,arguments);try{var o=_secOpen()||{};if(x&&o[x.S.id]===1){o[x.S.id]=2;_secSave(o);_secNew[x.S.id]=1;}if(x&&_secNew[x.S.id]){h=h.replace(/^<button class="st/,'<button class="st st-new');h=h.replace('<span class="st-txt">','<span class="st-txt"><span class="st-newb">New set</span>');}}catch(e){}return h;};})();
 // no Next up / Still to collect / Chase a card / Health side links on the Athlete pages
 (function(){var _vg=vaultGridHTML;vaultGridHTML=function(){var h=_vg.apply(this,arguments);try{
@@ -11791,7 +11791,7 @@ window._setBw=function(){var el=document.getElementById('set-bw');if(!el)return;
 (function(){var _o=openSettings;openSettings=window.openSettings=function(){var r=_o.apply(this,arguments);try{var m=[].slice.call(document.querySelectorAll('.mask.on')).pop()||document;
   if(!m.querySelector('.set-bw')){var you=[].slice.call(m.querySelectorAll('.ml-line')).filter(function(l){return /^You/.test(l.textContent);})[0];var host=you?you.parentNode:null;
     if(host){var cur=null;try{cur=_bw();}catch(e){}var d=document.createElement('div');d.className='set-bw';
-      d.innerHTML='<div class="ml-line"><span>Bodyweight</span><span class="ml-res" id="set-bw-now">'+(cur?cur+' kg':'not set')+'</span></div><div class="set-bw-row"><input id="set-bw" type="text" inputmode="decimal" autocomplete="off" placeholder="'+(cur?cur:'e.g. 80')+'"><span>kg</span><button class="minibtn" onclick="_setBw()">Save</button></div><div class="rmnote">Some cards need it. It stays on this phone.</div>';
+      d.innerHTML='<div class="ml-line"><span>Bodyweight</span><span class="ml-res" id="set-bw-now">'+(cur?cur+' kg':'not set')+'</span></div><div class="set-bw-row"><input id="set-bw" type="text" inputmode="decimal" autocomplete="off" placeholder="'+(cur?cur:'e.g. 80')+'"><span>kg</span><button class="minibtn" onclick="_setBw()">Save</button></div><div class="rmnote">For your Masters weight class. It stays on this phone.</div>';
       var nt=you.nextElementSibling&&you.nextElementSibling.classList.contains('rmnote')?you.nextElementSibling:you;host.insertBefore(d,nt.nextSibling);}}}catch(e){}return r;};})();
 // ---- card art hook: drop art/<key>.webp files in and list the key here; cards without art keep the drawn icon
 var CARD_ART_V='2';var CARD_ART_KEYS=['bench-green','bench-blue','bench-purple','bench-legendary','bench-mythic','back-squat-green','back-squat-blue','back-squat-purple','back-squat-legendary','back-squat-mythic','deadlift-green','deadlift-blue','deadlift-purple','deadlift-legendary','deadlift-mythic','snatch-green','snatch-blue','snatch-purple','snatch-legendary','snatch-mythic','clean-and-jerk-green','clean-and-jerk-blue','clean-and-jerk-purple','clean-and-jerk-legendary','clean-and-jerk-mythic'];
@@ -11958,8 +11958,8 @@ try{LMA.R100=[[30,1],[40,1],[45,1.007],[50,1.028],[55,1.07],[60,1.106],[65,1.148
 try{if(!LM.row100)LM.row100=['t','lo',[17,15.5,14.5,13.5],1.2,'R100','100m Row','100m Row','speed'];RPG_LO.row100=1;PR_NM.row100='100m Row';}catch(e){}
 (function(){var _t=_rpgT;_rpgT=function(id,sx,age){if(id!=='row100')return _t.apply(this,arguments);var f=1;try{f=lmAgeF('row100',age)||1;}catch(e){}return R100[sx==='f'?'f':'m'].map(function(x){return Math.round(x*f*10)/10;});};})();
 try{ARCH.forEach(function(a){if(a.key==='speed'&&a.tests&&!a.tests.some(function(t){return t[1]==='row100';}))a.tests.push(['c','row100']);});}catch(e){}
-try{SETS.forEach(function(S){if(S.id==='speed'&&S.series.indexOf('100m Row')<0){S.series.push('100m Row');S.sub='400m, broad jump, 100m row (power clean: card only)';}});}catch(e){}
-try{VD_COMBO.pwr={title:'Power',note:'400m, broad jump and 100m row count for your Power rating. Power clean is for the cards.',tests:[['athlete','run400'],['athlete','broadjump'],['rowing','row100'],['athlete','powerclean']]};VD_ONE.pwr=1;SET_LOG.speed=['pwr','Log 400m / broad jump / 100m row'];}catch(e){}
+try{SETS.forEach(function(S){if(S.id==='speed'&&S.series.indexOf('100m Row')<0){S.series.push('100m Row');S.sub='400m, broad jump, 100m row';}});}catch(e){}
+try{VD_COMBO.pwr={title:'Power',note:'400m, broad jump and 100m row make up your Power rating.',tests:[['athlete','run400'],['athlete','broadjump'],['rowing','row100']]};VD_ONE.pwr=1;SET_LOG.speed=['pwr','Log 400m / broad jump / 100m row'];}catch(e){}
 // 100m Row cards: our own round targets (the generic ladder rounded them to whole seconds)
 var R100C={m:[17,15.5,14.5,13.5],f:[20.5,18.5,17.5,16.5]};
 (function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{M=M.filter(function(m){return m.s!=='100m Row';});var f=scSex()==='f';var v=0;try{v=_bestEver(CRD,'row100')||0;}catch(e){v=+CRD.v.row100||0;}
@@ -11970,5 +11970,19 @@ try{HX_SEC.row100='g-speed';TW_SEC.row100='g-speed';TW_LBL.row100='100m row';}ca
 (function(){var _vd=vaultDetailHTML;vaultDetailHTML=function(k){var h=_vd.apply(this,arguments);if(k!=='scores'||h.indexOf('id="at-row100"')>=0)return h;try{var d=document.createElement('div');d.innerHTML=h;var bj=d.querySelector('#at-broadjump');var t=_vdTestNodes('rowing').T.row100;
   if(bj&&t){t.id='at-row100';bj.parentNode.insertBefore(t,bj.nextSibling);var gs=d.querySelector('#g-speed .dsec-sub');if(gs)gs.textContent='400m, broad jump, 100m row';h=d.innerHTML;}}catch(e){}return h;};})();
 (function(){var _ht=heroTabHTML;heroTabHTML=function(){var h=_ht.apply(this,arguments);try{if(VARCH==='speed')h=h.split('setProfTab(&#39;rowing&#39;)').join('hxEdit(&#39;g-speed&#39;,&#39;at-row100&#39;)');}catch(e){}return h;};})();
+
+/* ===== v86y (15 Dec, Ash): Iron = Bench, Back Squat, Deadlift, Total (Bodyweight pile gone); Total = 5 cards in order incl. the 1,000lb Club;
+   Power = 400m, Broad Jump, 100m Row (Power Clean pile gone); set tiles just say "Iron Set" etc. ===== */
+try{SETS.forEach(function(S){if(S.id==='iron')S.series=S.series.filter(function(x){return x!=='Bodyweight';});if(S.id==='speed')S.series=S.series.filter(function(x){return x!=='Power Clean';});});}catch(e){}
+var TOT5={m:[[300,'300kg Club','green'],[420,'420kg Club','blue'],[453.5,'1,000lb Club','purple'],[540,'540kg Club','legendary'],[600,'600kg Club','mythic']],
+          f:[[200,'200kg Club','green'],[250,'250kg Club','blue'],[300,'300kg Club','purple'],[340,'340kg Club','legendary'],[400,'400kg Club','mythic']]};
+(function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{M=M.filter(function(m){return m.s!=='Bodyweight'&&m.s!=='Total'&&m.s!=='Power Clean';});
+  var f=scSex()==='f',v=0;try{v=_lmVal('total')||0;}catch(e){}var ag=agK()>1,age=_agAge(),k=1;if(ag){try{k=lmAgeF('total',age)||1;}catch(e){}}
+  TOT5[f?'f':'m'].forEach(function(T){var thr=ag?Math.round(T[0]*k/2.5)*2.5:T[0];var got=v>0&&v>=thr;var how='Powerlifting total (squat + bench + deadlift) of '+(T[1]==='1,000lb Club'?'454kg (1,000lb)':T[0]+'kg')+(ag&&thr!==T[0]?' (age-graded for '+age+': '+thr+'kg)':'');
+    M.push({s:'Total',g:'Strength',n:T[1],got:got,how:how,p:v>0?Math.min(.99,v/thr):0,t:T[2],d:got?_xStamp(T[1]):'',agx:ag&&got&&v<T[0]});});}catch(e){}return M;};})();
+(function(){var _t=setTileHTML;setTileHTML=function(x){var h=_t.apply(this,arguments);try{if(/class="st[^"]*locked/.test(h))return h;
+  h=h.replace(/<span class="st-sub">[\s\S]*?<\/span>/,'').replace(/<span class="st-tag">([^<]*)<\/span>/,function(a,t){return /★|✦/.test(t)?'<span class="st-tag">'+t.replace(/\s*set$/i,'')+'</span>':'';});
+  h=h.replace(/(<span class="st-txt">(?:<span class="st-newb">[^<]*<\/span>)?(?:<span class="st-tag">[^<]*<\/span>)?<b>)([^<]*)(<\/b>)/,function(a,o,n,c){return o+n+(/ Set$/i.test(n)?'':' Set')+c;});}catch(e){}return h;};})();
+(function(){var _vg=vaultGridHTML;vaultGridHTML=function(){var h=_vg.apply(this,arguments);try{h=h.replace(/(<button class="st sea-st"[\s\S]*?)<span class="st-tag">[^<]*<\/span>([\s\S]*?)<span class="st-sub">[^<]*<\/span>/,'$1$2');}catch(e){}return h;};})();
 
 </script></body></html>
