@@ -2,7 +2,7 @@
 // Serves cached responses instantly (fast repeat loads) and refreshes the cache in the background,
 // so returning members open the app immediately. On a new deploy the SW self-updates (skipWaiting +
 // clients.claim); the page reloads once when the new worker takes control, so content stays fresh.
-const CACHE = 'unranked-20261215d';
+const CACHE = 'unranked-20261215e';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(
@@ -21,9 +21,9 @@ self.addEventListener('fetch', e => {
     caches.open(CACHE).then(cache =>
       cache.match(e.request).then(cached => {
         const network = fetch(e.request)
-          .then(r => { try { cache.put(e.request, r.clone()); } catch (x) {} return r; })
+          .then(r => { try { if (r && r.ok) cache.put(e.request, r.clone()); } catch (x) {} return r; })
           .catch(() => cached);
-        return cached || network;   // cached instantly if present; else wait for network
+        return cached || network;   // cached instantly if present; else wait for network (only good responses are cached, so a missing file is never stuck)
       })
     )
   );
