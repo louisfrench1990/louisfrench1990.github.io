@@ -11794,7 +11794,7 @@ window._setBw=function(){var el=document.getElementById('set-bw');if(!el)return;
       d.innerHTML='<div class="ml-line"><span>Bodyweight</span><span class="ml-res" id="set-bw-now">'+(cur?cur+' kg':'not set')+'</span></div><div class="set-bw-row"><input id="set-bw" type="text" inputmode="decimal" autocomplete="off" placeholder="'+(cur?cur:'e.g. 80')+'"><span>kg</span><button class="minibtn" onclick="_setBw()">Save</button></div><div class="rmnote">For your Masters weight class. It stays on this phone.</div>';
       var nt=you.nextElementSibling&&you.nextElementSibling.classList.contains('rmnote')?you.nextElementSibling:you;host.insertBefore(d,nt.nextSibling);}}}catch(e){}return r;};})();
 // ---- card art hook: drop art/<key>.webp files in and list the key here; cards without art keep the drawn icon
-var CARD_ART_V='2';var CARD_ART_KEYS=['bench-green','bench-blue','bench-purple','bench-legendary','bench-mythic','back-squat-green','back-squat-blue','back-squat-purple','back-squat-legendary','back-squat-mythic','deadlift-green','deadlift-blue','deadlift-purple','deadlift-legendary','deadlift-mythic','snatch-green','snatch-blue','snatch-purple','snatch-legendary','snatch-mythic','clean-and-jerk-green','clean-and-jerk-blue','clean-and-jerk-purple','clean-and-jerk-legendary','clean-and-jerk-mythic'];
+var CARD_ART_V='2';var CARD_ART_KEYS=['400m-green','400m-blue','400m-purple','400m-legendary','400m-mythic','broad-jump-green','broad-jump-blue','broad-jump-purple','broad-jump-legendary','broad-jump-mythic','100m-row-green','100m-row-blue','100m-row-purple','100m-row-legendary','100m-row-mythic','bench-green','bench-blue','bench-purple','bench-legendary','bench-mythic','back-squat-green','back-squat-blue','back-squat-purple','back-squat-legendary','back-squat-mythic','deadlift-green','deadlift-blue','deadlift-purple','deadlift-legendary','deadlift-mythic','snatch-green','snatch-blue','snatch-purple','snatch-legendary','snatch-mythic','clean-and-jerk-green','clean-and-jerk-blue','clean-and-jerk-purple','clean-and-jerk-legendary','clean-and-jerk-mythic'];
 function _artKey(c){var s=String((c&&(c.s||c.n))||'').replace(/\s*·\s*M\d+$/,'').replace(/ Age Grade$/,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return ({'5k':'5k-run','10k':'10k-run'})[s]||s;}
 (function(){var _b=_bdSlot;_bdSlot=function(c){var h=_b.apply(this,arguments);try{if(c&&c.got){var k=_artKey(c);if(CARD_ART_KEYS.indexOf(k)>=0)h=h.replace(/^<div ([^>]*)class="bd-c /,'<div $1class="bd-c has-art ').replace(/(<span class="bd-no">)/,'<img class="bd-photo" src="art/'+k+'.webp?v='+CARD_ART_V+'" alt="" loading="lazy">$1');}}catch(e){}return h;};})();
 
@@ -11993,5 +11993,26 @@ var GY5_T={'10 Ring Rows':'green','First Toes-to-bar':'blue','First Chest-to-bar
  'First Ring Pull-up':'green','First Toes-to-rings':'blue','First Ring Dip':'purple','First Ring Muscle-up':'legendary','First Ring Back Uprise':'mythic'};
 (function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{M=M.filter(function(m){return !(m.g==='Gymnastics'&&GY5_DROP[m.n]);});M.forEach(function(m){if(m.g==='Gymnastics'&&GY5_T[m.n])m.t=GY5_T[m.n];});}catch(e){}return M;};})();
 (function(){var _sm=setsModel;setsModel=function(){var out=_sm.apply(this,arguments);try{var R={green:0,blue:1,purple:2,gold:2,legendary:3,mythic:4};out.forEach(function(x){if(x.S.id!=='gymnast')return;var ser=x.S.series;x.cards.sort(function(a,b){return (ser.indexOf(a.s)-ser.indexOf(b.s))||(R[a.t]-R[b.t]);});x.cards.forEach(function(c,i){c.no=i+1;});});}catch(e){}return out;};})();
+
+/* ===== v87a (15 Dec, Ash): one rarity rule for every scored ladder (gymnastics keeps its skill ladder).
+   Uncommon = a 70 score, Rare = 80, Legendary = 85, Mythic = 90 — targets re-cut from the rating tables and rounded to numbers people chase.
+   Masters (Ash-approved age tables) unchanged. ===== */
+var RR_T=[70,80,85,90],RR_TIER=['blue','purple','legendary','mythic'];
+function _rrInv(id,target,sx){var L=LM[id];if(!L)return null;var lo=L[1]==='lo';var base=lmAt(id,sx,0);if(!base)return null;var a=Math.min.apply(null,base)*0.4,b=Math.max.apply(null,base)*2.2;
+  for(var i=0;i<70;i++){var m=(a+b)/2;var s=lmScore(id,m,sx,0);if(s==null)return null;if(lo){if(s>=target)a=m;else b=m;}else{if(s>=target)b=m;else a=m;}}return lo?a:b;}
+function _rrNice(id,v){var L=LM[id],u=L[0],lo=L[1]==='lo';var st;
+  if(u==='kg')st=v<100?2.5:5;else if(u==='cm')st=5;else if(u==='t'){st=v<30?0.5:(v<120?1:(v<600?5:(v<1800?15:(v<3600?30:60))));}else st=1;
+  var r=lo?Math.floor(v/st+1e-9)*st:Math.ceil(v/st-1e-9)*st;return Math.round(r*10)/10;}
+function rrLadder(id,sx){var out=[];RR_T.forEach(function(t,i){var v=_rrInv(id,t,sx);out.push(v==null?null:_rrNice(id,v));});return out;}
+(function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{var sx=scSex();var cache={};
+  if(!window.RR_ON)return M;M.forEach(function(m){if(!m.lid||!LM[m.lid]||!(m.li>=0)||m.li>3||m.mb!=null||m.g==='Gymnastics'||m.g==='Masters'||String(m.s).indexOf(' · M')>=0||m.s==='Total'||m.s==='100m Row')return;
+    var id=m.lid,L=LM[id],lo=L[1]==='lo';var R=cache[id]||(cache[id]=rrLadder(id,sx));var x=R[m.li];if(x==null)return;var v=_lmVal(id)||0;
+    var n=_lmName(id,x),old=m.n;m.n=n;try{m.how=_lmHow(id,x);}catch(e){}m.t=RR_TIER[m.li];m.got=v>0&&(lo?v<x:v>=x);m.p=m.got?1:(v>0?Math.min(.99,lo?x/v:v/x):0);m.d=m.got?_xStamp(n):'';delete m.agx;});}catch(e){}return M;};})();
+
+// nicer round targets: the biggest round step that still keeps the card inside its rarity band
+function _rrNice2(id,v,t,tNext,sx){var L=LM[id],u=L[0],lo=L[1]==='lo';var steps=u==='kg'?[10,5,2.5]:(u==='cm'?[10,5,1]:(u==='t'?[300,60,30,15,10,5,1]:[5,1]));
+  for(var i=0;i<steps.length;i++){var st=steps[i];if(u==='t'&&st>v/8)continue;if(u==='kg'&&st>v/6)continue;var r=lo?Math.floor(v/st+1e-9)*st:Math.ceil(v/st-1e-9)*st;r=Math.round(r*10)/10;var s=lmScore(id,r,sx,0);if(s!=null&&s>=t&&(tNext==null||s<tNext))return r;}
+  return _rrNice(id,v);}
+rrLadder=function(id,sx){var out=[];RR_T.forEach(function(t,i){var v=_rrInv(id,t,sx);out.push(v==null?null:_rrNice2(id,v,t,RR_T[i+1]||null,sx));});return out;};
 
 </script></body></html>
