@@ -11965,5 +11965,10 @@ var R100C={m:[17,15.5,14.5,13.5],f:[20.5,18.5,17.5,16.5]};
 (function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{M=M.filter(function(m){return m.s!=='100m Row';});var f=scSex()==='f';var v=0;try{v=_bestEver(CRD,'row100')||0;}catch(e){v=+CRD.v.row100||0;}
   var stamp=function(n){return _xStamp(n);};var n0='First 100m Row';M.push({s:'100m Row',g:'Power',n:n0,got:v>0,how:'Row 100m all-out on a Concept2 and log it',p:0,t:'green',d:v>0?stamp(n0):''});
   ['blue','purple','legendary','mythic'].forEach(function(t,i){var x=R100C[f?'f':'m'][i];var n='Sub-'+x+'s 100m Row';var got=v>0&&v<x;M.push({s:'100m Row',g:'Power',n:n,got:got,how:'100m row under '+x+' seconds',p:v>0?Math.min(.99,x/v):0,t:t,d:got?stamp(n):''});});}catch(e){}return M;};})();
+// 100m row: on the Scores page (Power section) so "Log a new result", the Add link and the Next-test button all open it
+try{HX_SEC.row100='g-speed';TW_SEC.row100='g-speed';TW_LBL.row100='100m row';}catch(e){}
+(function(){var _vd=vaultDetailHTML;vaultDetailHTML=function(k){var h=_vd.apply(this,arguments);if(k!=='scores'||h.indexOf('id="at-row100"')>=0)return h;try{var d=document.createElement('div');d.innerHTML=h;var bj=d.querySelector('#at-broadjump');var t=_vdTestNodes('rowing').T.row100;
+  if(bj&&t){t.id='at-row100';bj.parentNode.insertBefore(t,bj.nextSibling);var gs=d.querySelector('#g-speed .dsec-sub');if(gs)gs.textContent='400m, broad jump, 100m row';h=d.innerHTML;}}catch(e){}return h;};})();
+(function(){var _ht=heroTabHTML;heroTabHTML=function(){var h=_ht.apply(this,arguments);try{if(VARCH==='speed')h=h.split('setProfTab(&#39;rowing&#39;)').join('hxEdit(&#39;g-speed&#39;,&#39;at-row100&#39;)');}catch(e){}return h;};})();
 
 </script></body></html>
