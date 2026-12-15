@@ -11794,7 +11794,7 @@ window._setBw=function(){var el=document.getElementById('set-bw');if(!el)return;
       d.innerHTML='<div class="ml-line"><span>Bodyweight</span><span class="ml-res" id="set-bw-now">'+(cur?cur+' kg':'not set')+'</span></div><div class="set-bw-row"><input id="set-bw" type="text" inputmode="decimal" autocomplete="off" placeholder="'+(cur?cur:'e.g. 80')+'"><span>kg</span><button class="minibtn" onclick="_setBw()">Save</button></div><div class="rmnote">Some cards need it. It stays on this phone.</div>';
       var nt=you.nextElementSibling&&you.nextElementSibling.classList.contains('rmnote')?you.nextElementSibling:you;host.insertBefore(d,nt.nextSibling);}}}catch(e){}return r;};})();
 // ---- card art hook: drop art/<key>.webp files in and list the key here; cards without art keep the drawn icon
-var CARD_ART_V='2';var CARD_ART_KEYS=['bench-green','bench-blue','bench-purple','bench-legendary','bench-mythic','back-squat-green','back-squat-blue','back-squat-purple','back-squat-legendary','back-squat-mythic','deadlift-green','deadlift-blue','deadlift-purple','deadlift-legendary','deadlift-mythic'];
+var CARD_ART_V='2';var CARD_ART_KEYS=['bench-green','bench-blue','bench-purple','bench-legendary','bench-mythic','back-squat-green','back-squat-blue','back-squat-purple','back-squat-legendary','back-squat-mythic','deadlift-green','deadlift-blue','deadlift-purple','deadlift-legendary','deadlift-mythic','snatch-green','snatch-blue','snatch-purple','snatch-legendary','snatch-mythic','clean-and-jerk-green','clean-and-jerk-blue','clean-and-jerk-purple','clean-and-jerk-legendary','clean-and-jerk-mythic'];
 function _artKey(c){var s=String((c&&(c.s||c.n))||'').replace(/\s*·\s*M\d+$/,'').replace(/ Age Grade$/,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return ({'5k':'5k-run','10k':'10k-run'})[s]||s;}
 (function(){var _b=_bdSlot;_bdSlot=function(c){var h=_b.apply(this,arguments);try{if(c&&c.got){var k=_artKey(c);if(CARD_ART_KEYS.indexOf(k)>=0)h=h.replace(/^<div ([^>]*)class="bd-c /,'<div $1class="bd-c has-art ').replace(/(<span class="bd-no">)/,'<img class="bd-photo" src="art/'+k+'.webp?v='+CARD_ART_V+'" alt="" loading="lazy">$1');}}catch(e){}return h;};})();
 
@@ -11949,6 +11949,21 @@ function _artSet(c){try{for(var i=0;i<SETS.length;i++){if(SETS[i].series&&SETS[i
       +'<span class="ca-bot"><b class="ca-nm">'+esc(title)+'</b><span class="ca-ft"><span class="ca-rar">'+esc(r[0])+'</span><span class="ca-no">'+num+'</span></span></span></div>';}catch(e){return _b.apply(this,arguments);}};})();
 
 // art file missing: try the art/ folder, then fall back to the normal card face
-window._caErr=function(im){try{var s=im.getAttribute('src')||'';if(s.indexOf('art-')===0){im.setAttribute('src',s.replace(/^art-/,'art/'));return;}im.onerror=null;var c=im.closest('.bd-c.ca');if(c){c.classList.add('ca-noart');}im.remove();}catch(e){}};
+window._caErr=function(im){try{var s=im.getAttribute('src')||'';if(s.indexOf('art-')===0){im.setAttribute('src',s.replace(/^art-/,'art/'));return;}if(s.indexOf('art/art/')!==0&&s.indexOf('art/')===0){im.setAttribute('src',s.replace(/^art\//,'art/art/'));return;}im.onerror=null;var c=im.closest('.bd-c.ca');if(c){c.classList.add('ca-noart');}im.remove();}catch(e){}};
+
+/* ===== v86w (15 Dec, Ash): 100m row joins Power (rating + a 5-card pile). Targets from Concept2 2024/2026 100m rankings and Rowing Level age tables.
+   Men 70/80/85/90/95 = 16.4 / 15.0 / 14.3 / 13.6 / 12.9s · Women 19.8 / 18.1 / 17.1 / 16.2 / 15.4s. Below 70 the usual run/row multiples. ===== */
+var R100={m:[16.4,15.0,14.3,13.6,12.9],f:[19.8,18.1,17.1,16.2,15.4]};
+try{LMA.R100=[[30,1],[40,1],[45,1.007],[50,1.028],[55,1.07],[60,1.106],[65,1.148],[70,1.197],[75,1.246],[80,1.303],[85,1.408]];}catch(e){}
+try{if(!LM.row100)LM.row100=['t','lo',[17,15.5,14.5,13.5],1.2,'R100','100m Row','100m Row','speed'];RPG_LO.row100=1;PR_NM.row100='100m Row';}catch(e){}
+(function(){var _t=_rpgT;_rpgT=function(id,sx,age){if(id!=='row100')return _t.apply(this,arguments);var f=1;try{f=lmAgeF('row100',age)||1;}catch(e){}return R100[sx==='f'?'f':'m'].map(function(x){return Math.round(x*f*10)/10;});};})();
+try{ARCH.forEach(function(a){if(a.key==='speed'&&a.tests&&!a.tests.some(function(t){return t[1]==='row100';}))a.tests.push(['c','row100']);});}catch(e){}
+try{SETS.forEach(function(S){if(S.id==='speed'&&S.series.indexOf('100m Row')<0){S.series.push('100m Row');S.sub='400m, broad jump, 100m row (power clean: card only)';}});}catch(e){}
+try{VD_COMBO.pwr={title:'Power',note:'400m, broad jump and 100m row count for your Power rating. Power clean is for the cards.',tests:[['athlete','run400'],['athlete','broadjump'],['rowing','row100'],['athlete','powerclean']]};VD_ONE.pwr=1;SET_LOG.speed=['pwr','Log 400m / broad jump / 100m row'];}catch(e){}
+// 100m Row cards: our own round targets (the generic ladder rounded them to whole seconds)
+var R100C={m:[17,15.5,14.5,13.5],f:[20.5,18.5,17.5,16.5]};
+(function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{M=M.filter(function(m){return m.s!=='100m Row';});var f=scSex()==='f';var v=0;try{v=_bestEver(CRD,'row100')||0;}catch(e){v=+CRD.v.row100||0;}
+  var stamp=function(n){return _xStamp(n);};var n0='First 100m Row';M.push({s:'100m Row',g:'Power',n:n0,got:v>0,how:'Row 100m all-out on a Concept2 and log it',p:0,t:'green',d:v>0?stamp(n0):''});
+  ['blue','purple','legendary','mythic'].forEach(function(t,i){var x=R100C[f?'f':'m'][i];var n='Sub-'+x+'s 100m Row';var got=v>0&&v<x;M.push({s:'100m Row',g:'Power',n:n,got:got,how:'100m row under '+x+' seconds',p:v>0?Math.min(.99,x/v):0,t:t,d:got?stamp(n):''});});}catch(e){}return M;};})();
 
 </script></body></html>
