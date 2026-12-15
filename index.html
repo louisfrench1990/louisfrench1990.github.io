@@ -12015,4 +12015,32 @@ function _rrNice2(id,v,t,tNext,sx){var L=LM[id],u=L[0],lo=L[1]==='lo';var steps=
   return _rrNice(id,v);}
 rrLadder=function(id,sx){var out=[];RR_T.forEach(function(t,i){var v=_rrInv(id,t,sx);out.push(v==null?null:_rrNice2(id,v,t,RR_T[i+1]||null,sx));});return out;};
 
+/* ===== v87c (15 Dec, Ash's definite cards): men's ladders as given; women in proportion (the app's women/men ratio per lift).
+   Bench 60/100/120/140/180 · Squat 100/140/160/180/220 · Deadlift 140/180/200/220/260 · Total 300/420/1,000lb (Rare)/540/660
+   Snatch 60/80/90/100/140 · C&J 80/100/115/125/170 · Weightlifting Total (snatch + C&J) 140/180/205/225/310 ===== */
+var LAD5={'Bench':['bench',[60,100,120,140,180]],'Back Squat':['squat',[100,140,160,180,220]],'Deadlift':['deadlift',[140,180,200,220,260]],
+  'Total':['total',[300,420,453.5,540,660]],'Snatch':['snatch',[60,80,90,100,140]],'Clean & Jerk':['cleanjerk',[80,100,115,125,170]],'Weightlifting Total':['olytot',[140,180,205,225,310]]};
+var LAD5_T=['green','blue','purple','legendary','mythic'];
+function _ladVal(id){if(id==='olytot'){var s=0,c=0;try{s=_bestEver(CRD,'snatch')||0;c=_bestEver(CRD,'cleanjerk')||0;}catch(e){}return (s>0&&c>0)?s+c:0;}var v=0;try{v=_lmVal(id)||0;}catch(e){}return v;}
+function _ladK(id,sx){if(sx!=='f')return 1;if(id==='olytot'||id==='snatch'||id==='cleanjerk')return 0.7;try{return _rpgT(id,'f',0)[2]/_rpgT(id,'m',0)[2];}catch(e){return 0.65;}}
+function _ladRound(x){var st=x<100?2.5:5;return Math.round(x/st)*st;}
+(function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{var sx=scSex()==='f'?'f':'m';M=M.filter(function(m){return !LAD5[m.s];});
+  var ag=agK()>1,age=_agAge();
+  Object.keys(LAD5).forEach(function(ser){var id=LAD5[ser][0],k=_ladK(id,sx),v=_ladVal(id),af=1;if(ag){try{af=lmAgeF(id==='olytot'?'snatch':id,age)||1;}catch(e){}}
+    LAD5[ser][1].forEach(function(x0,i){var club=(ser==='Total'||ser==='Weightlifting Total');var is1000=ser==='Total'&&x0===453.5&&sx==='m';
+      var x=sx==='f'?_ladRound(x0*k):x0;var thr=ag?_ladRound(x*af):x;
+      var n=is1000?'1,000lb Club':(ser==='Total'?x+'kg Club':(ser==='Weightlifting Total'?x+'kg Weightlifting Total':x+'kg '+ser));
+      var what=ser==='Total'?'Powerlifting total (squat + bench + deadlift) of '+(is1000?'454kg (1,000lb)':x+'kg'):(ser==='Weightlifting Total'?'Snatch + clean & jerk of '+x+'kg':ser+' of '+x+'kg');
+      var got=v>0&&v>=thr;M.push({s:ser,g:club?'Strength':(id==='snatch'||id==='cleanjerk'||id==='olytot'?'Weightlifting':'Strength'),n:n,got:got,how:what+(ag&&thr!==x?' (age-graded for '+age+': '+thr+'kg)':''),p:v>0?Math.min(.99,v/thr):0,t:LAD5_T[i],d:got?_xStamp(n):'',agx:ag&&got&&v<x});});});}catch(e){}return M;};})();
+try{SETS.forEach(function(S){if(S.id==='olympic'&&S.series.indexOf('Weightlifting Total')<0)S.series.push('Weightlifting Total');});}catch(e){}
+try{CARD_ART_KEYS.push('total-green','total-blue','total-purple','total-legendary','total-mythic');}catch(e){}
+// art files: also find them under the names ChatGPT downloads use (e.g. 400m-run-common-art.png), in any of the places they've been uploaded
+var ART_ALIAS={'400m':'400m-run'};var ART_WORD={green:'common',blue:'uncommon',purple:'rare',legendary:'legendary',mythic:'mythic'};
+window._caErr=function(im){try{var s=(im.getAttribute('src')||'').split('?')[0];var m=im._caK?null:s.replace(/^art\/art\/|^art\/|^art-/,'').match(/^([a-z0-9-]+)-(green|blue|purple|legendary|mythic)\.webp$/);
+  if(m){im._caK=m[1];im._caT=m[2];}var k=im._caK,t=im._caT;if(!k){im.remove();return;}var a=ART_ALIAS[k]||k,w=ART_WORD[t];
+  var C=['art-'+k+'-'+t+'.webp','art/'+k+'-'+t+'.webp','art/art/'+k+'-'+t+'.webp',a+'-'+w+'-art.png','art/'+a+'-'+w+'-art.png',a+'-'+w+'-art1.png'];
+  var i=C.indexOf(s);if(i<0)i=0;if(i+1<C.length){im.setAttribute('src',C[i+1]+'?v='+CARD_ART_V);return;}
+  im.onerror=null;var c=im.closest('.bd-c.ca');if(c)c.classList.add('ca-noart');im.remove();}catch(e){}};
+try{['2k-row','5k-run'].forEach(function(k){['green','blue','purple','legendary','mythic'].forEach(function(t){CARD_ART_KEYS.push(k+'-'+t);});});}catch(e){}
+
 </script></body></html>
