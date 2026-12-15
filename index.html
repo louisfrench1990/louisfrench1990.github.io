@@ -11985,4 +11985,13 @@ var TOT5={m:[[300,'300kg Club','green'],[420,'420kg Club','blue'],[453.5,'1,000l
   h=h.replace(/(<span class="st-txt">(?:<span class="st-newb">[^<]*<\/span>)?(?:<span class="st-tag">[^<]*<\/span>)?<b>)([^<]*)(<\/b>)/,function(a,o,n,c){return o+n+(/ Set$/i.test(n)?'':' Set')+c;});}catch(e){}return h;};})();
 (function(){var _vg=vaultGridHTML;vaultGridHTML=function(){var h=_vg.apply(this,arguments);try{h=h.replace(/(<button class="st sea-st"[\s\S]*?)<span class="st-tag">[^<]*<\/span>([\s\S]*?)<span class="st-sub">[^<]*<\/span>/,'$1$2');}catch(e){}return h;};})();
 
+/* ===== v86z (15 Dec, Ash): gymnastics piles = 5 cards each, one per rarity, one movement per card.
+   Bar: 10 ring rows · T2B · C2B · BMU · triple touch | Rings: ring pull-up · T2R · ring dip · RMU · back uprise |
+   Press: 20 push-ups · kipping HSPU · strict HSPU · 20 strict HSPU · freestanding HSPU | Skipping: unchanged | Handstand: bear crawl · wall walk · HS walk · 30s hold · Outlaw Course ===== */
+var GY5_DROP={'First Pull-up':1,'20 Bar Muscle-ups':1,'20 Ring Muscle-ups':1,'Outlaw Course There & Back':1};
+var GY5_T={'10 Ring Rows':'green','First Toes-to-bar':'blue','First Chest-to-bar':'purple','First Bar Muscle-up':'legendary','First Triple Touch':'mythic',
+ 'First Ring Pull-up':'green','First Toes-to-rings':'blue','First Ring Dip':'purple','First Ring Muscle-up':'legendary','First Ring Back Uprise':'mythic'};
+(function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{M=M.filter(function(m){return !(m.g==='Gymnastics'&&GY5_DROP[m.n]);});M.forEach(function(m){if(m.g==='Gymnastics'&&GY5_T[m.n])m.t=GY5_T[m.n];});}catch(e){}return M;};})();
+(function(){var _sm=setsModel;setsModel=function(){var out=_sm.apply(this,arguments);try{var R={green:0,blue:1,purple:2,gold:2,legendary:3,mythic:4};out.forEach(function(x){if(x.S.id!=='gymnast')return;var ser=x.S.series;x.cards.sort(function(a,b){return (ser.indexOf(a.s)-ser.indexOf(b.s))||(R[a.t]-R[b.t]);});x.cards.forEach(function(c,i){c.no=i+1;});});}catch(e){}return out;};})();
+
 </script></body></html>
