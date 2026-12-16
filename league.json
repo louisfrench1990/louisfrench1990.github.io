@@ -1,12 +1,38 @@
 {
  "v": 1,
- "updated": "2026-12-13",
- "members": [],
+ "updated": "2026-12-16",
+ "members": [
+  {
+   "n": "Charlotte",
+   "s": "f",
+   "o": 67,
+   "a": {
+    "STR": 73,
+    "PWR": 64,
+    "ENG": 65,
+    "OLY": 64,
+    "GYM": 68
+   },
+   "t": 5,
+   "d": "2026-12-16",
+   "v": false,
+   "r": 1,
+   "pr": null
+  }
+ ],
  "pairs": {
   "start": "2027-01-04",
   "wa": "447729635155",
   "teams": [],
-  "weeks": {},
+  "weeks": {
+   "1": {
+    "tag": "",
+    "type": "time",
+    "wod": {
+     "z": "z.fSIiOiJjcyIsIiI6InRuaSIsIiI6InhyIns"
+    }
+   }
+  },
   "done": 0,
   "open": true,
   "len": 6,
