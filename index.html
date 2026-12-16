@@ -12157,5 +12157,7 @@ setTimeout(function(){try{_XT_BASE={};_xtStores().forEach(function(p){_XT_BASE[p
   // one-off: tests already logged this season (from 14 Dec) that never made it onto the calendar
   var done=false;try{done=localStorage.getItem('unranked-xtback')==='1';}catch(e){}if(!done){var all=[];_xtStores().forEach(function(p){((p[1]&&p[1].h)||[]).forEach(function(e){if(e&&e.d>='2026-12-14')all.push(e);});});
     if(_xtAdd(all)){try{render();}catch(e){}}try{localStorage.setItem('unranked-xtback','1');}catch(e){}}}catch(e){}},2500);
+// v87h: Bar art (Mythic = 5 Triple Touches)
+try{CARD_ART_KEYS.push('bar-mythic');}catch(e){}
 
 </script></body></html>
