@@ -12168,5 +12168,17 @@ try{GCURVE.gy_hhold=[30,85,90,93];GF.forEach(function(F){F.r.forEach(function(r)
 var HHOLD_PTS=[[10,60],[20,75],[30,85],[60,90],[90,93]];
 (function(){var _g=gCurve;gCurve=function(id,v,k){if(id!=='gy_hhold')return _g.apply(this,arguments);if(!(v>0))return null;var n=v/(k||1),P=HHOLD_PTS;
   if(n<P[0][0])return Math.max(1,Math.round(P[0][1]*n/P[0][0]));for(var i=0;i<P.length-1;i++){if(n<=P[i+1][0])return Math.round(P[i][1]+(P[i+1][1]-P[i][1])*(n-P[i][0])/(P[i+1][0]-P[i][0]));}return P[P.length-1][1];};})();
+// v87k (Ash): Press Mythic = 3 unbroken freestanding HSPU (kipping allowed, Games style). Cards only: the rating is unchanged.
+try{GY6.Press={id:'press',c:[['gy_push',20],['gy_khspu',1],['gy_shspu',1],['gy_shspu',20],['gy_fshspu',3]]};}catch(e){}
+// v87k (Ash): the foil skills earn cards — a 6th Gymnastics pile, "Foils". Their +1 rating bonus is unchanged.
+var FOIL_CARDS=[['legless','Legless Rope Climb','purple'],['peg','Pegboard Ascent','purple'],['presshs','Press to Handstand','legendary'],['blever','Back Lever 3s','legendary'],['flever','Front Lever 3s','mythic']];
+try{SETS.forEach(function(S){if(S.id==='gymnast'&&S.series.indexOf('Foils')<0)S.series.push('Foils');});}catch(e){}
+(function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{M=M.filter(function(m){return !(m.g==='Gymnastics'&&m.s==='Foils');});
+  FOIL_CARDS.forEach(function(f){var id='ex_'+f[0];var v=0;try{v=_bestEver(CRD,id)||0;}catch(e){}v=Math.max(v,+CRD.v[id]||0);var got=v>0,n=f[1];var how='';try{var x=SKILL_EX.filter(function(s){return s[0]===f[0];})[0];how=x?x[2]:'';}catch(e){}
+    var d='';if(got){if(!MSDATE[n]){MSDATE[n]=todayStr();try{localStorage.setItem('unranked-msd',JSON.stringify(MSDATE));}catch(e){}}d=MSDATE[n];}
+    M.push({s:'Foils',g:'Gymnastics',n:n,got:got,how:how?(how.charAt(0).toUpperCase()+how.slice(1)):'1 rep to standard',p:got?1:0,t:f[2],d:d,lid:'gyf_foil',li:-3});});}catch(e){}return M;};})();
+// foil cards each get their own art (two share a rarity), keyed by card name, e.g. art-legless-rope-climb-purple.webp
+(function(){var _k=_artKey;_artKey=window._artKey=function(c){try{if(c&&c.s==='Foils'&&c.n)return String(c.n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}catch(e){}return _k.apply(this,arguments);};})();
+(function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{M.forEach(function(m){if(m.n==='3 Freestanding HSPU')m.how='3 freestanding handstand push-ups unbroken (kipping allowed)';});}catch(e){}return M;};})();
 
 </script></body></html>
