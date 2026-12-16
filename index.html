@@ -12180,5 +12180,7 @@ try{SETS.forEach(function(S){if(S.id==='gymnast'&&S.series.indexOf('Foils')<0)S.
 // foil cards each get their own art (two share a rarity), keyed by card name, e.g. art-legless-rope-climb-purple.webp
 (function(){var _k=_artKey;_artKey=window._artKey=function(c){try{if(c&&c.s==='Foils'&&c.n)return String(c.n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}catch(e){}return _k.apply(this,arguments);};})();
 (function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{M.forEach(function(m){if(m.n==='3 Freestanding HSPU')m.how='3 freestanding handstand push-ups unbroken (kipping allowed)';});}catch(e){}return M;};})();
+// v87l: art for the 1 Mile pile and five gymnastics Commons/Uncommons
+try{CARD_ART_KEYS.push('1-mile-green','1-mile-blue','1-mile-purple','1-mile-legendary','1-mile-mythic','bar-green','press-green','skipping-green','skipping-blue','handstand-green');}catch(e){}
 
 </script></body></html>
