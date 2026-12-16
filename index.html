@@ -12184,5 +12184,19 @@ try{SETS.forEach(function(S){if(S.id==='gymnast'&&S.series.indexOf('Foils')<0)S.
 try{CARD_ART_KEYS.push('1-mile-green','1-mile-blue','1-mile-purple','1-mile-legendary','1-mile-mythic','bar-green','press-green','skipping-green','skipping-blue','handstand-green');}catch(e){}
 // v87m: art for Isabel (5) and the Handstand pile (Uncommon, Rare, Legendary)
 try{CARD_ART_KEYS.push('isabel-green','isabel-blue','isabel-purple','isabel-legendary','isabel-mythic','handstand-blue','handstand-purple','handstand-legendary');}catch(e){}
+// v87n: the Hero card flips between Age-graded and Open again (the flip stopped finding the end of the card once "Share my card" and "Next test" were added under it)
+(function(){var _ht=heroTabHTML;heroTabHTML=function(){var h=_ht.apply(this,arguments);try{if(h.indexOf('hflip')>=0||ageGrade()<=1)return h;
+  try{var tg=agToggleHTML();if(tg)h=h.replace(tg,'');}catch(e){}
+  var A='<div class="hx-hero">',i=h.indexOf(A);if(i<0)return h;
+  var js=['<button class="sh-btn"','<div class="nt-box"','<button class="sea-link"','<div class="v-start">','<div class="hx-chips">'].map(function(x){return h.indexOf(x,i);}).filter(function(x){return x>i;});if(!js.length)return h;var j=Math.min.apply(null,js);
+  var inner=h.slice(i+A.length,j).replace(/\s+$/,'');if(inner.slice(-6)!=='</div>')return h;inner=inner.slice(0,-6);
+  var ag=AGMODE,other;AGMODE=!ag;try{other=heroCardHTML(heroModel());}finally{AGMODE=ag;}
+  other=other.replace(/ id="[^"]*"/g,'');
+  var fx=function(x){return x.split('<div class="hc-noph" onclick="pickPhoto()">').join('<div class="hc-noph">').split('<span class="pc-addph">').join('<span class="pc-addph" onclick="event.stopPropagation();pickPhoto()">');};
+  var front=fx(ag?inner:other),back=fx(ag?other:inner);
+  var hint='<div class="hf-hint"><span class="'+(ag?'on':'')+'">Age-graded '+athleteAgeNow()+'</span><i>⟲ tap card to flip</i><span class="'+(ag?'':'on')+'">Open</span></div>';
+  h=h.slice(0,i)+'<div class="hx-hero hf-wrap"><div class="hflip'+(ag?'':' on')+'" onclick="hFlip(event)" onpointerdown="_hfPD(event)"><div class="hf-face hf-front">'+front+'</div><div class="hf-face hf-back">'+back+'</div></div>'+hint+'</div>'+h.slice(j);
+  }catch(e){}return h;};})();
+try{CARD_ART_KEYS.push('rings-legendary','rings-blue');}catch(e){}
 
 </script></body></html>
