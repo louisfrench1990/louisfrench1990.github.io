@@ -17,7 +17,7 @@
    "d": "2026-12-18",
    "v": false,
    "r": 1,
-   "pr": null
+   "pr": 1
   },
   {
    "n": "Charlotte",
@@ -34,7 +34,24 @@
    "d": "2026-12-16",
    "v": false,
    "r": 2,
-   "pr": 1
+   "pr": 2
+  },
+  {
+   "n": "Russell millington",
+   "s": "m",
+   "o": 59,
+   "a": {
+    "STR": 68,
+    "PWR": 64,
+    "ENG": 70,
+    "OLY": 67,
+    "GYM": 28
+   },
+   "t": 5,
+   "d": "2026-12-18",
+   "v": false,
+   "r": 3,
+   "pr": null
   },
   {
    "n": "Danielle Starmer",
@@ -50,8 +67,8 @@
    "t": 5,
    "d": "2026-12-18",
    "v": false,
-   "r": 3,
-   "pr": 2
+   "r": 4,
+   "pr": 3
   }
  ],
  "pairs": {
