@@ -12235,5 +12235,28 @@ try{GPCT.gy_hsw=HS_PTS.gy_hsw;GPCT.gy_hhold=HS_PTS.gy_hhold;}catch(e){}
   for(var i=0;i<P.length-1;i++){if(n<=P[i+1][0])return Math.round(P[i][1]+(P[i+1][1]-P[i][1])*(n-P[i][0])/(P[i+1][0]-P[i][0]));}return P[P.length-1][1];};})();
 // art: skipping Rare / Legendary / Mythic
 try{CARD_ART_KEYS.push('skipping-purple','skipping-legendary','skipping-mythic');}catch(e){}
+// v87r: changing your name in the athlete pool — the member changes it in Settings and taps Send my rating again;
+// the coach's "Add codes" recognises the same phone (its id) and renames the old entry (and in any team) instead of adding a second person
+function _lpRename(text){var ren=[];try{var P=lgParse(text||'');
+  P.forEach(function(p){if(!p||!p.u||!p.n)return;var k=_lpNameKey(p.n);var L=LGC.list||[];var ex=L.filter(function(m){return m.u&&m.u===p.u&&_lpNameKey(m.n)!==k;})[0];if(!ex)return;
+    if(L.some(function(m){return m!==ex&&_lpNameKey(m.n)===k;}))return;var old=ex.n,ok=_lpNameKey(old);ex.n=p.n;ren.push(old+' → '+p.n);
+    try{var PP=_lpcP();(PP.teams||[]).forEach(function(t){if(!Array.isArray(t.m))return;var hit=false;t.m.forEach(function(x){if((x.u&&x.u===p.u)||_lpNameKey(x.n)===ok){x.n=p.n;hit=true;}});if(hit)_lpSetTrio(t,t.m);});}catch(e){}
+    try{Object.keys(LGC.joins||{}).forEach(function(j){var G=LGC.joins[j];if(!G)return;if(G.cp&&Array.isArray(G.cp.mm))G.cp.mm=G.cp.mm.map(function(n){return _lpNameKey(n)===ok?p.n:n;});if(G.m)Object.keys(G.m).forEach(function(q){var x=G.m[q];if(x&&((x.u&&x.u===p.u)||_lpNameKey(x.n)===ok))x.n=p.n;});});}catch(e){}});
+  if(ren.length)saveLGC();}catch(e){}if(ren.length){setTimeout(function(){try{showToast('Renamed: '+ren.join(', '));}catch(e){}},2200);}return ren;}
+(function(){var _a=window.lgcAdd;if(typeof _a!=='function')return;window.lgcAdd=function(){try{var el=document.getElementById('lgcIn');_lpRename(el?el.value:'');}catch(e){}return _a.apply(this,arguments);};})();
+(function(){if(typeof lpcRatings!=='function')return;var _r=lpcRatings;lpcRatings=function(text){try{_lpRename(text);}catch(e){}return _r.apply(this,arguments);};})();
+(function(){var _p=lpPoolHTML;lpPoolHTML=function(){var h=_p.apply(this,arguments);try{if(h.indexOf('You’re in the pool.')>=0&&h.indexOf('lp-rename')<0)h=h.replace('you move into your team.','you move into your team. <span class="lp-rename">Want a different name shown (e.g. your surname)? Change it in Settings, then tap <b>Send my rating</b> again — your coach’s list updates.</span>');}catch(e){}return h;};})();
+
+// v87s (17 Dec, Ash): Legendary broad jump card 275cm → 260cm (women and age-graded versions scaled the same way). Cards only — the broad jump score is unchanged until the post-test-week review.
+var BJ_L_NEW=260,BJ_L_OLD=275;
+function _bjL(x){return Math.round(x*BJ_L_NEW/BJ_L_OLD/5)*5;}
+(function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{var sx=scSex(),v=+_lmVal('broadjump')||0;var ag=false,age=0;try{ag=agK()>1;age=_agAge();}catch(e){}
+  M.forEach(function(m){if(m.lid!=='broadjump'||m.li!==2)return;var mm=String(m.n).match(/^(\d+)cm/);if(!mm)return;var oldX=+mm[1],x=_bjL(oldX);if(x===oldX)return;
+    var tg=x;if(m.mb==null&&ag){try{tg=_bjL(lmAt('broadjump',sx,age)[2]);}catch(e){}}
+    var n=m.n.replace(/^\d+cm/,x+'cm');m.n=n;m.how=String(m.how||'').replace(/\d+cm/g,function(q){var y=+q.slice(0,-2);return (y===oldX?x:_bjL(y))+'cm';});
+    m.got=v>0&&v>=tg;if(m.mb==null&&ag&&m.got&&!(v>=x))m.agx=true;
+    m.d='';if(m.got){if(!MSDATE[n]){MSDATE[n]=todayStr();try{localStorage.setItem('unranked-msd',JSON.stringify(MSDATE));}catch(e){}}m.d=MSDATE[n];}
+    m.p=m.got?1:(v>0?Math.min(.99,v/tg):0);});}catch(e){}return M;};})();
+(function(){if(typeof agInfo!=='function')return;var _ai=agInfo;agInfo=function(m){var r=_ai.apply(this,arguments);try{if(m&&m.lid==='broadjump'&&m.li===2&&typeof r==='string')r=r.replace(/(\d+)cm/g,function(q,a){return _bjL(+a)+'cm';});}catch(e){}return r;};})();
 
 </script></body></html>
