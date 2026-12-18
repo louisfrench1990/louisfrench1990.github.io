@@ -12076,7 +12076,7 @@ window.openArtCheck=async function(){var m=document.getElementById('acMask');if(
 // v87e: Bar, Rings and Skipping card ladders (Ash, 15 Dec). Cards only: the Gymnastics rating is unchanged.
 var GY6={Bar:{id:'bar',c:[['gy_ttb',1],['gy_c2b',1],['gy_bmu',1],['gy_bmu',20],['gy_tt',5]]},
  Rings:{id:'rings',c:[['gy_ttr',1],['gy_dip',1],['gy_rmu',1],['gy_rmu',15],['gy_bup',1]],own:{gy_bup:1}},
- Skipping:{id:'skip',c:[['gy_su',100],['gy_du',1],['gy_du',100],['gy_tu',3],['gy_dux',3]]}};
+ Skipping:{id:'skip',c:[['gy_su',100],['gy_du',1],['gy_du',100],['gy_dux',3],['gy_tu',3]]}};
 (function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{var T=['green','blue','purple','legendary','mythic'];
   M=M.filter(function(m){return !(m.g==='Gymnastics'&&GY6[m.s]);});
   Object.keys(GY6).forEach(function(s){var L=GY6[s];var vals=L.c.map(function(c){var v=_bestEver(CRD,c[0])||0;return (typeof _gmOK!=='function'||_gmOK(c[0],v))?v:0;});
@@ -12286,5 +12286,26 @@ window.lpCapPick=function(){var P=lpP();var t=lpMyTeam(P);if(!t)return;var cn=lp
     +'<button class="lg-sec" onclick="lgClose()">Cancel</button></div>');};
 window.lpCapSend=function(n){var P=lpP();var t=lpMyTeam(P);if(!t)return;var me=lpCapName(t)||(athleteName||'').trim();
   var o={v:1,k:'cap',tm:t.id,n:me,x:n,ts:Date.now()};lgOverlay(_lpSendBox(P,'Hand over captain','🏆 Trios League — new captain\nTeam: '+t.name+'\n'+me+' hands the captaincy to '+n,_lpCode(o)));};
+
+
+// v87u (18 Dec, Ash): women's scoring set from Ash's equivalents (a woman's score = a man's score at these pairs):
+// 400m 60s = 70s · mile 6:00 = 7:00 · 5k 20:00 = 23:00 · bench 140 = 80 · squat 180 = 120 (unchanged) · deadlift 200 = 140 · total in proportion.
+// 10k, half, 2k row, 100m row and the Olympic lifts already matched. Broad jump kept at 0.80 (norms data). Men's scores unchanged.
+try{LMS.run400[1]=1.1667;LMS.run1mile[1]=1.1667;LMS.run5k[1]=1.15;LMS.bench[1]=0.5714;LMS.deadlift[1]=0.70;LMS.total[1]=0.6556;}catch(e){}
+// Skipping: double-under crossovers are now the Legendary card and triple-unders the Mythic (cards swapped in GY6); scoring follows —
+// triple-unders reach 99 at 50 unbroken, crossovers top out at 97. Art follows the movement.
+try{GPCT.gy_tu=[[1,80],[3,85],[10,88],[20,92],[30,95],[50,99]];GPCT.gy_dux=[[1,76],[3,82],[10,86],[20,90],[30,93],[50,97]];}catch(e){}
+(function(){if(typeof _artFor!=='function')return;var _a=_artFor;_artFor=function(c){var r=_a.apply(this,arguments);try{if(c&&c.s==='Skipping'){if(r==='skipping-legendary')return 'skipping-mythic';if(r==='skipping-mythic')return 'skipping-legendary';}}catch(e){}return r;};})();
+// Broad jump Rare card 250 → 240cm (Ash: Rare and Legendary were too close); women and age-graded scaled the same way. Cards only.
+function _bjR(x){return Math.round(x*240/250/5)*5;}
+(function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{var sx=scSex(),v=+_lmVal('broadjump')||0;var ag=false,age=0;try{ag=agK()>1;age=_agAge();}catch(e){}
+  M.forEach(function(m){if(m.lid!=='broadjump'||m.li!==1)return;var mm=String(m.n).match(/^(\d+)cm/);if(!mm)return;var oldX=+mm[1],x=_bjR(oldX);if(x===oldX)return;
+    var tg=x;if(m.mb==null&&ag){try{tg=_bjR(lmAt('broadjump',sx,age)[1]);}catch(e){}}
+    var n=m.n.replace(/^\d+cm/,x+'cm');m.n=n;m.how=String(m.how||'').replace(/\d+cm/g,function(q){var y=+q.slice(0,-2);return (y===oldX?x:_bjR(y))+'cm';});
+    m.got=v>0&&v>=tg;if(m.mb==null&&ag&&m.got&&!(v>=x))m.agx=true;
+    m.d='';if(m.got){if(!MSDATE[n]){MSDATE[n]=todayStr();try{localStorage.setItem('unranked-msd',JSON.stringify(MSDATE));}catch(e){}}m.d=MSDATE[n];}
+    m.p=m.got?1:(v>0?Math.min(.99,v/tg):0);});}catch(e){}return M;};})();
+// women's 5k card targets follow the new 5k ratio (men × 1.15, to 15s): Rare sub-23:00, Legendary sub-20:45, Mythic sub-18:30
+try{MBAND.run5k.f=MBAND.run5k.m.map(function(r){return r.map(function(x){return Math.round(x*1.15/15)*15;});});}catch(e){}
 
 </script></body></html>
