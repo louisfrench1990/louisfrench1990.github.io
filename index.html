@@ -12076,7 +12076,7 @@ window.openArtCheck=async function(){var m=document.getElementById('acMask');if(
 // v87e: Bar, Rings and Skipping card ladders (Ash, 15 Dec). Cards only: the Gymnastics rating is unchanged.
 var GY6={Bar:{id:'bar',c:[['gy_ttb',1],['gy_c2b',1],['gy_bmu',1],['gy_bmu',20],['gy_tt',5]]},
  Rings:{id:'rings',c:[['gy_ttr',1],['gy_dip',1],['gy_rmu',1],['gy_rmu',15],['gy_bup',1]],own:{gy_bup:1}},
- Skipping:{id:'skip',c:[['gy_su',100],['gy_du',1],['gy_du',100],['gy_dux',3],['gy_tu',3]]}};
+ Skipping:{id:'skip',c:[['gy_su',100],['gy_du',1],['gy_du',100],['gy_dux',10],['gy_tu',10]]}};
 (function(){var _m=milestones;milestones=function(){var M=_m.apply(this,arguments);try{var T=['green','blue','purple','legendary','mythic'];
   M=M.filter(function(m){return !(m.g==='Gymnastics'&&GY6[m.s]);});
   Object.keys(GY6).forEach(function(s){var L=GY6[s];var vals=L.c.map(function(c){var v=_bestEver(CRD,c[0])||0;return (typeof _gmOK!=='function'||_gmOK(c[0],v))?v:0;});
@@ -12307,5 +12307,24 @@ function _bjR(x){return Math.round(x*240/250/5)*5;}
     m.p=m.got?1:(v>0?Math.min(.99,v/tg):0);});}catch(e){}return M;};})();
 // women's 5k card targets follow the new 5k ratio (men × 1.15, to 15s): Rare sub-23:00, Legendary sub-20:45, Mythic sub-18:30
 try{MBAND.run5k.f=MBAND.run5k.m.map(function(r){return r.map(function(x){return Math.round(x*1.15/15)*15;});});}catch(e){}
+
+// v87v (18 Dec, Ash): finalising the women's equivalents and card tidy-ups.
+// Broad jump: a man's 260 = a woman's 215 (ratio 0.827, was 0.80) — scoring and cards, every age band.
+try{MBAND.broadjump.f=MBAND.broadjump.m.map(function(r){return r.map(function(x){return Math.round(x*0.827/5)*5;});});}catch(e){}
+// Mile cards: Legendary = the old Mythic (men sub-5:00), Mythic 15s quicker (sub-4:45); women in proportion (×1.1667). Cards only — mile scoring unchanged.
+try{MBAND.run1mile.m=MBAND.run1mile.m.map(function(r){return [r[0],r[1],r[3],r[3]-15];});MBAND.run1mile.f=MBAND.run1mile.f.map(function(r,i){var m=MBAND.run1mile.m[i];return [r[0],r[1],Math.round(m[2]*1.1667/5)*5,Math.round(m[3]*1.1667/5)*5];});}catch(e){}
+// 100m row Rare card: 15.5s → 15.0s men, 18.5s → 18.0s women (Ash's pair). Cards only.
+try{R100C.m[1]=15;R100C.f[1]=18;}catch(e){}
+// Women's Helen was set faster than the men's (×0.94) and Open 14.5 the same as the men's (×1.00); both now ×1.10 like Isabel/DT/Murph. Benchmark cards only — not in the 5 ratings.
+try{LM.helen[3]=1.10;LM.o145[3]=1.10;}catch(e){}
+
+// v87w (18 Dec, Ash): one rule for the run/row/jump cards — Uncommon 70 · Rare 85 · Legendary 90 · Mythic 95 (lifts keep Ash's own ladders).
+// 100m row: the Concept2-based curve was too hard for the gym (best so far 15.6s, and a Rare card scored 76). Scores now hit the cards:
+// men 17.0 = 70, 16.2 = 80, 15.5 = 85, 14.5 = 90, 13.5 = 95; women ×1.2 (20.4 / 19.4 / 18.6 / 17.4 / 16.2). Rare card back to sub-15.5s / sub-18.5s.
+try{R100.m=[17.0,16.2,15.5,14.5,13.5];R100.f=[20.4,19.4,18.6,17.4,16.2];R100C.m[1]=15.5;R100C.f[1]=18.5;}catch(e){}
+// Broad jump (Ash): men's Rare 240 = 85 and Legendary 260 = 90 — the curve moves to the cards (Uncommon 220 = 70, Mythic 300 = 95 unchanged);
+// every age band moves the same way (Rare −10cm, Legendary −15cm); women ×0.827. Replaces the card-only overrides from v87s/v87u.
+try{MBAND.broadjump.m=MBAND.broadjump.m.map(function(r){return [r[0],r[1]-10,r[2]-15,r[3]];});MBAND.broadjump.f=MBAND.broadjump.m.map(function(r){return r.map(function(x){return Math.round(x*0.827/5)*5;});});}catch(e){}
+_bjL=function(x){return x;};_bjR=function(x){return x;};
 
 </script></body></html>
