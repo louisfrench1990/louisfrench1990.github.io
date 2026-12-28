@@ -12515,4 +12515,33 @@ function lpClubHTML(P){try{if(!P||!(P.teams||[]).length&&!(P.seasons||[]).length
    +'<p><b>How long:</b> season results (team names and players) are kept as league history and for the Club of the Year ranking. Want to come off the league? Ask your coach: they can remove you at any time.</p>'
    +'<p>The league is run by Urban Outlaws (My Fitness Local Ltd). Questions about your data: ask your coach.</p>');
   var f=h.indexOf('<details class="rb-s" id="rb-faq"');if(f>=0)h=h.slice(0,f)+club+data+h.slice(f);else h+=club+data;}catch(e){}return h;};})();
+</script><style>.ss-txt.rxf{white-space:normal;display:flex;flex-direction:column;gap:2px;line-height:1.4}
+.rx-h{margin:10px 0 3px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim,#9a9aa8)}
+.rx-h:first-child{margin-top:0}
+.rx-i{display:flex;gap:10px;align-items:baseline;padding:3px 0}
+.rx-q{flex:0 0 auto;min-width:72px;text-decoration:none;font-weight:800;font-variant-numeric:tabular-nums;color:var(--txt,#fff)}
+.rx-wide span{padding-left:0}
+.rx-at{font-weight:700;color:#ffb347;white-space:nowrap}
+.rx-rest{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12px;color:var(--dim,#9a9aa8);font-style:italic}
+.rx-rest:before,.rx-rest:after{content:"";flex:1;height:1px;background:var(--line,#2a2a33)}
+.rx-note{margin-top:6px;font-size:13px;font-style:italic;color:var(--dim,#9a9aa8)}
+</style><script>/* ===== v98 (28 Dec 2026, Ash): tidy layout for programme pieces marked fmt:'rich' — section headings, quantities in a column,
+   rest lines as dividers, notes in italics. Plain text stays plain everywhere else (whiteboard, logs). ===== */
+function rxFmtLine(l){l=String(l||'').trim();if(!l)return '';
+  var at=function(s){return s.replace(/(@\s?[0-9][^,()]*?%|@\s?[0-9.\/]+kg)/g,'<span class="rx-at">$1</span>');};
+  if(/^rest\b/i.test(l))return '<div class="rx-rest"><span>'+at(l)+'</span></div>';
+  if(/:$/.test(l))return '<div class="rx-h">'+at(l.slice(0,-1))+'</div>';
+  var m=l.match(/^(Min(?:ute)? \d+):\s*(.*)$/i);if(m)return '<div class="rx-i"><b class="rx-q">'+m[1]+'</b><span>'+at(m[2])+'</span></div>';
+  m=l.match(/^(\d[^\s]*(?:\s(?:cal|min|sec|×|m|ft|reps)(?=\s))?)\s+(.*)$/);if(m)return '<div class="rx-i"><b class="rx-q">'+m[1]+'</b><span>'+at(m[2])+'</span></div>';
+  if(/\.$/.test(l))return '<div class="rx-note">'+at(l)+'</div>';
+  return '<div class="rx-i rx-wide"><span>'+at(l)+'</span></div>';}
+function rxFmt(txtEscaped){var lines=String(txtEscaped||'').split(/\n|<br\s*\/?>/);return lines.map(rxFmtLine).join('');}
+function _rxSwap(h){return String(h).replace(/<div class="ss-txt">([\s\S]*?)<\/div>/,function(_,t){return '<div class="ss-txt rxf">'+rxFmt(t)+'</div>';});}
+(function(){var _b=sessBodyHTML;sessBodyHTML=window.sessBodyHTML=function(p,pid){var h=_b.apply(this,arguments);try{if(p&&p.fmt==='rich')h=_rxSwap(h);}catch(e){}return h;};})();
+// Your extras: the Stretch row (from the day's cooldown) and the athlete programme rows
+(function(){var _x=_tdExtra;_tdExtra=function(day,ds){var h=_x.apply(this,arguments);try{var ids=(day&&day.tracks&&day.tracks.class)||[];var cd=null;ids.forEach(function(id){var q=piece(id);if(q&&q.type==='cooldown')cd=q;});
+  if(cd&&cd.fmt==='rich'){var i=h.indexOf('id="ssx-str"');if(i>=0){var a=h.lastIndexOf('<div',i);var j=h.indexOf('<div class="ss-txt">',i);var k=h.indexOf('</div>',j);if(j>0&&k>j){var V=cd.variants||{};var raw=String((V.rx||V.scaled||{}).prescription||'');h=h.slice(0,j)+'<div class="ss-txt rxf">'+rxFmt(esc(raw))+h.slice(k);}}}
+  (day&&day.xtra||[]).forEach(function(id,n){var p=null;try{p=piece(id);}catch(e){}if(!p||p.fmt!=='rich')return;var i=h.indexOf('id="ssx-ath'+n+'"');if(i<0)return;var j=h.indexOf('<div class="ss-txt">',i);var k=h.indexOf('</div>',j);if(j<0||k<0)return;
+    var V=p.variants||{};var raw=String((V.rx||V.scaled||{}).prescription||'');h=h.slice(0,j)+'<div class="ss-txt rxf">'+rxFmt(esc(raw))+h.slice(k);});
+  }catch(e){}return h;};})();
 </script></body></html>
