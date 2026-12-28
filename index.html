@@ -12544,4 +12544,16 @@ function _rxSwap(h){return String(h).replace(/<div class="ss-txt">([\s\S]*?)<\/d
   (day&&day.xtra||[]).forEach(function(id,n){var p=null;try{p=piece(id);}catch(e){}if(!p||p.fmt!=='rich')return;var i=h.indexOf('id="ssx-ath'+n+'"');if(i<0)return;var j=h.indexOf('<div class="ss-txt">',i);var k=h.indexOf('</div>',j);if(j<0||k<0)return;
     var V=p.variants||{};var raw=String((V.rx||V.scaled||{}).prescription||'');h=h.slice(0,j)+'<div class="ss-txt rxf">'+rxFmt(esc(raw))+h.slice(k);});
   }catch(e){}return h;};})();
+</script><style>
+</style><script>/* ===== v99 (28 Dec 2026, Ash): masters rule in the rulebook — 60+ take 10/15/20% off their own weights and the pair's distance ===== */
+(function(){var _r=lpRulebookHTML;lpRulebookHTML=function(){var h=_r.apply(this,arguments);try{
+  h=h.replace('<summary>11. Club of the Year</summary>','<summary>12. Club of the Year</summary>').replace('<summary>12. Your data</summary>','<summary>13. Your data</summary>');
+  var sec='<details class="rb-s" id="rb-masters"><summary>11. Masters (60+)</summary><div class="rb-b">'
+   +'<p>Everyone does the same workout, but athletes aged 60 and over get a discount on weights and distances:</p>'
+   +'<div class="rb-tw"><table class="rb-t"><thead><tr><th>Age</th><th>Weights and distances</th></tr></thead><tbody><tr><td>60–64</td><td>10% off</td></tr><tr><td>65–69</td><td>15% off</td></tr><tr><td>70+</td><td>20% off</td></tr></tbody></table></div>'
+   +'<p><b>Weights:</b> off your own bar, dumbbell or hold, rounded to the nearest 2.5kg. <b>Distances</b> (row, run, bike, ski metres): off your pair’s total, using the oldest partner’s band. Reps and calories stay the same. Your score counts the same as everyone else’s.</p>'
+   +'<p>Tell your coach your age band once so they can check. This rule is new for Season 1: we’ll review it after the first couple of weeks.</p></div></details>';
+  var i=h.indexOf('<details class="rb-s" id="rb-club"');if(i>=0)h=h.slice(0,i)+sec+h.slice(i);
+  h=h.replace('<p><b>Everything else stays on your phone:</b>','<p><b>Masters (60+):</b> your coach only needs your age band (60–64, 65–69 or 70+) to check your weights. It isn’t published.</p><p><b>Everything else stays on your phone:</b>');
+  }catch(e){}return h;};})();
 </script></body></html>
