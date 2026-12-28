@@ -12627,4 +12627,31 @@ window.lpcAdd3=function(){var P=_lpcP();var g=function(id){return ((document.get
   P.teams.push(t);saveLGC();T('Added '+nm+' ('+M2.length+' athletes)');lpCoach();};
 (function(){var _c=window.lpCoach;window.lpCoach=function(){_c.apply(this,arguments);try{var a3=document.getElementById('lpc3A3');if(a3)a3.placeholder='Teammate 3 (optional)';var r3=document.getElementById('lpc3R3');if(r3)r3.placeholder='Rating';
   var add=document.querySelector('#lgOv .lpc-add');if(add){var p=add.querySelector('.lg-p');if(p&&p.textContent.indexOf('club of 2')<0)p.textContent='For a club of 2 or 3 that can’t send a sign-up themselves. The first name is the captain. Ratings fill in from the ratings list if they’ve sent one. Caps are checked.';}}catch(e){}};})();
+</script><style>.lpc-ren{margin-left:6px;padding:6px 10px;font-size:12px}
+#lgOv .lpc-add select.ath-in{margin:4px 0}
+</style><script>/* ===== v101 (28 Dec 2026, Ash): coach page — pick athletes from a dropdown when adding a team by hand, captain picker for clubs of 2,
+   rename a club (keeps its id, scores and history) ===== */
+function _lpcFreeNames(){var P=_lpcP();var inT={};(P.teams||[]).forEach(function(t){lpMembers(t).forEach(function(x){inT[_lpNameKey(x.n)]=1;});});
+  var seen={};return (LGC.list||[]).concat((typeof LEAGUE!=='undefined'&&LEAGUE&&LEAGUE.members)||[]).filter(function(m){var k=_lpNameKey(m.n);if(!m.n||inT[k]||seen[k])return false;seen[k]=1;return true;}).sort(function(a,b){return String(a.n).localeCompare(String(b.n));});}
+window.lpc3Pick=function(i){var s=document.getElementById('lpc3S'+i),a=document.getElementById('lpc3A'+i),r=document.getElementById('lpc3R'+i);if(!s||!a)return;
+  if(s.value==='__other'){a.style.display='';a.value='';a.focus();if(r)r.value='';return;}a.style.display='none';a.value=s.value;
+  var m=_lpcFreeNames().filter(function(x){return x.n===s.value;})[0];if(r)r.value=m?(m.o||''):'';};
+window.lpcRenameTeam=function(id){var P=_lpcP();var t=(P.teams||[]).filter(function(q){return q.id===id;})[0];if(!t)return;var T=function(x){try{showToast(x);}catch(e){}};
+  var nm=null;try{nm=window.prompt('New name for '+t.name,t.name);}catch(e){}if(nm==null)return;nm=String(nm).trim().replace(/\s+/g,' ');if(!nm||nm===t.name)return;if(nm.length>40)return T('Keep it under 40 characters');
+  if((P.teams||[]).some(function(q){return q!==t&&_lpNorm(q.name)===_lpNorm(nm);}))return T('Another club is already called '+nm);
+  var ko=_lpNorm(t.name),kn=_lpNorm(nm);['joins','capOut','signOut','looks'].forEach(function(f){var o=LGC[f];if(o&&o[ko]&&!o[kn]){o[kn]=o[ko];delete o[ko];if(o[kn]&&o[kn].tm)o[kn].tm=nm;}});
+  var old=t.name;t.name=nm;t.renamed=(t.renamed||[]).concat([{from:old,ts:Date.now()}]);saveLGC();T('Renamed '+old+' → '+nm+'. Publish so members see it.');lpCoach();};
+(function(){var _c=window.lpCoach;window.lpCoach=function(){_c.apply(this,arguments);try{if(typeof LP_PRAC!=='undefined'&&LP_PRAC)return;var b=document.querySelector('#lgOv .lg-box');if(!b)return;var P=_lpcP();
+  // team rows: captain picker for clubs of 2 + Rename
+  [].forEach.call(b.querySelectorAll('.lpc-t'),function(row){var del=row.querySelector('.lgc-x');if(!del)return;var id=(del.getAttribute('onclick')||'').replace(/^.*lpcDel\(['"]?([^'")]+).*$/,'$1');var t=(P.teams||[]).filter(function(q){return q.id===id;})[0];if(!t)return;
+    var dv=row.querySelector('div');if(!dv)return;
+    if(!row.querySelector('.lpc-cap')&&lpMembers(t).length===2){var cn=lpCapName(t);dv.insertAdjacentHTML('beforeend','<label class="lpc-cap">Captain <select class="ath-in" onchange="lpcCap(&#39;'+id+'&#39;,this.value)">'+lpMembers(t).map(function(x,i){return '<option value="'+i+'"'+(x.n===cn?' selected':'')+'>'+esc(x.n)+'</option>';}).join('')+'</select></label>');}
+    if(!row.querySelector('.lpc-ren'))dv.insertAdjacentHTML('beforeend','<button class="lg-sec lpc-ren" onclick="lpcRenameTeam(&#39;'+id+'&#39;)">Rename</button>');});
+  // add a team by hand: dropdowns from the ratings list (athletes not in a team yet)
+  var add=b.querySelector('.lpc-add');if(add&&!add.querySelector('#lpc3S1')){var free=_lpcFreeNames();
+    [1,2,3].forEach(function(i){var a=document.getElementById('lpc3A'+i);if(!a)return;var opts='<option value="">'+(i===1?'Captain: choose…':(i===3?'Teammate 3 (optional)…':'Teammate '+i+': choose…'))+'</option>'+free.map(function(m){return '<option value="'+escA(m.n)+'">'+esc(m.n)+' ('+(m.o||'–')+')</option>';}).join('')+'<option value="__other">Someone not on the list…</option>';
+      a.insertAdjacentHTML('beforebegin','<select id="lpc3S'+i+'" class="ath-in" onchange="lpc3Pick('+i+')">'+opts+'</select>');a.style.display='none';});}
+  }catch(e){}};})();
+// rulebook: club names
+(function(){var _r=lpRulebookHTML;lpRulebookHTML=function(){var h=_r.apply(this,arguments);try{h=h.replace('<p><b>Sign-ups close</b>','<p><b>Club name.</b> Want to change it? Ask your coach. The club keeps its points and history.</p><p><b>Sign-ups close</b>');}catch(e){}return h;};})();
 </script></body></html>
