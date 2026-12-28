@@ -12435,4 +12435,84 @@ window.wsFresh=async function(btn){var out=document.getElementById('wsFrOut');va
     document.getElementById('wsFr').innerHTML='';WS_FR=null;}
   catch(e){say('✗ '+e.message+(sw?'. Open the site to check it still loads, then tap Check what’s kept to see where it stands.':'. Nothing was changed.'),'bad');btn.disabled=false;}};
 
+</script><style>.ath-xh{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.tl-ath .ss-txt{line-height:1.5}
+.lp-club{margin:14px 0;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.02)}
+.lp-club summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;list-style:none}
+.lp-club summary::-webkit-details-marker{display:none}
+.lp-club summary span{font-size:12px;color:var(--dim)}
+.lp-cp{font-size:13px;line-height:1.45;color:var(--dim);margin:8px 0}
+.lp-ctab{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.lp-crow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.03)}
+.lp-crow.me{outline:1px solid var(--acc,#ff2d87)}
+.lp-crow.top{background:rgba(255,200,60,.08)}
+.lp-cpos{width:22px;text-align:center;font-weight:800}
+.lp-cnm{flex:1;min-width:0;display:flex;flex-direction:column}
+.lp-cnm em{font-style:normal;font-size:11px;color:var(--dim)}
+.lp-ctot{font-variant-numeric:tabular-nums;font-size:16px}
+.lp-cwin{margin:10px 0 2px;font-size:14px}
+</style><script>/* ===== v97 (28 Dec 2026, Ash): athlete programme in Your extras · league privacy note · club ranking + Club of the Year · 4-week transfer windows ===== */
+// ---------- Your extras: the day's athlete programme (day.xtra = piece ids) ----------
+(function(){var _x=_tdExtra;_tdExtra=function(day,ds){var h=_x.apply(this,arguments);try{var X=(day&&day.xtra)||[];if(!X.length)return h;
+  var rows=X.map(function(id,i){var p=null;try{p=piece(id);}catch(e){}if(!p)return '';var V=p.variants||{};var v=V.rx||V.intermediate||V.scaled||{};var txt=String(v.prescription||'');
+    var sid='ssx-ath'+i;return '<div class="ss-sec tl tl-extra tl-ath" id="'+sid+'"><button class="ss-sh" onclick="sessToggle(&#39;'+sid+'&#39;)"><span class="tl-dot"></span><span class="ss-smid"><span class="ss-slab">Athlete programme<span class="tl-min">optional</span></span><span class="ss-snm">'+esc(p.title||'')+'</span></span><span class="ss-chev">›</span></button><div class="ss-sb"><div class="ss-txt">'+txt.split('\n').map(esc).join('<br>')+'</div></div></div>';}).join('');
+  if(!rows)return h;
+  var hx=h.indexOf('<div class="ss-xh">');if(hx>=0)return h+rows;
+  return h+'<div class="tl-end"><span>End of class</span></div><div class="ss-xh">Your extras<span>optional</span></div>'+rows;}catch(e){return h;}};})();
+
+// ---------- 4-week transfer windows (Ash, 28 Dec): next season = start + (len + 4) weeks ----------
+var LP_GAP=4;
+_lpNextStart=function(P){var len=+P.len||LP_LEN||6;var d=new Date((P.start||LG_START)+'T00:00:00');d.setDate(d.getDate()+7*(len+LP_GAP));var now=Date.now();while(d.getTime()-now<7*864e5)d.setDate(d.getDate()+7);
+  return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);};
+
+// ---------- Club ranking (Club of the Year) ----------
+// After every season each club banks ladder points for its overall finish across the league:
+// Division 1 winner = 1, 2nd = 2 … then Division 2 carries on; clubs in a relegation zone share one value. Lowest total wins.
+// A club that misses a season scores last place + 1 for it. #1 at the end of the year's last season = Club of the Year.
+function lpLadderPts(A){var res={},off=0,ds=Object.keys(A.divs||{}).filter(function(d){return (A.divs[d]||[]).length;});
+  ds.sort(function(a,b){return LPORD.indexOf(a)-LPORD.indexOf(b);});
+  ds.forEach(function(d,di){var rows=A.divs[d],n=rows.length;var k=(A.down||[]).filter(function(x){return x.from===d;}).length;if(di===ds.length-1)k=0;
+    rows.forEach(function(r,i){var pos=i+1;if(k&&pos>n-k)pos=n-k+1;res[r.id]=off+pos;});off+=k?(n-k+1):n;});
+  return {pts:res,miss:off+1};}
+function lpClubRanking(P,year){var S=((P&&P.seasons)||[]).filter(function(A){return String(A.start||'').slice(0,4)===String(year);});
+  var clubs={},L=S.map(lpLadderPts);
+  S.forEach(function(A){Object.keys(A.divs||{}).forEach(function(d){(A.divs[d]||[]).forEach(function(r){clubs[r.id]={id:r.id,name:r.name,col:r.col,bdg:r.bdg,div:d};});});});
+  (P.teams||[]).forEach(function(t){if(clubs[t.id]){clubs[t.id].name=t.name;clubs[t.id].col=t.col||clubs[t.id].col;clubs[t.id].bdg=t.bdg||clubs[t.id].bdg;clubs[t.id].div=t.div;}});
+  var rows=Object.keys(clubs).map(function(id){var c=clubs[id],tot=0,played=0,best=null,per=[];L.forEach(function(l){var v=l.pts[id];if(v==null){v=l.miss;}else{played++;best=best==null?v:Math.min(best,v);}per.push(v);tot+=v;});
+    return {id:id,name:c.name,col:c.col,bdg:c.bdg,div:c.div,tot:tot,played:played,best:best,per:per};});
+  rows.sort(function(a,b){return (a.tot-b.tot)||(b.played-a.played)||((a.best||99)-(b.best||99))||String(a.name).localeCompare(String(b.name));});
+  return {year:year,seasons:S.length,rows:rows};}
+function lpClubHTML(P){try{if(!P||!(P.teams||[]).length&&!(P.seasons||[]).length)return '';
+  var yr=+String(P.start||LG_START).slice(0,4);var R=lpClubRanking(P,yr);var lastStart=(P.seasons||[]).length?P.seasons[P.seasons.length-1].start:null;
+  // the year is over once the latest finished season was this year's and the next one starts in a new year
+  if(!R.seasons&&(P.seasons||[]).length){var py=yr-1;var R2=lpClubRanking(P,py);if(R2.seasons){R=R2;yr=py;}}
+  var over=R.seasons&&String(P.start||'').slice(0,4)>String(yr);
+  var mine=null;try{var mt=lpMyTeam(P);mine=mt&&mt.id;}catch(e){}
+  var h='<details class="lp-club"'+(R.seasons?' open':'')+'><summary class="lp-ch"><b>🏆 Club of the Year '+yr+'</b><span>'+(R.seasons?(over?'final ranking':'after '+R.seasons+' season'+(R.seasons===1?'':'s')):'starts after Season 1')+'</span></summary>';
+  h+='<p class="lp-cp">Every season your club banks points for where it finishes in the whole league: <b>Division 1 winner = 1</b>, 2nd = 2 … then Division 2 carries on from there. Teams in the relegation zone share a number. <b>Lowest total wins.</b> Miss a season = last place + 1. Number 1 after the last season of the year is <b>Club of the Year</b>. Points belong to the club, so they stay when players transfer.</p>';
+  if(!R.seasons){var len=+P.len||LP_LEN||6;var end=null;try{end=_rbDates(P,len).due;}catch(e){}h+='<p class="lp-cp lp-cwait">The ranking appears when Season 1 ends'+(end?' ('+esc(_rbD(end,{weekday:'short',day:'numeric',month:'short'}))+')':'')+'.</p></details>';return h;}
+  h+='<div class="lp-ctab">'+R.rows.map(function(r,i){var me=r.id===mine;return '<div class="lp-crow'+(me?' me':'')+(i===0?' top':'')+'"><span class="lp-cpos">'+(i===0?(over?'🏆':'1'):(i+1))+'</span>'+(typeof lpBadge==='function'?lpBadge({id:r.id,col:r.col,bdg:r.bdg},20):'')+'<span class="lp-cnm">'+esc(r.name)+'<em>'+r.per.join(' · ')+(r.played<R.seasons?' · missed '+(R.seasons-r.played):'')+'</em></span><b class="lp-ctot">'+r.tot+'</b></div>';}).join('')+'</div>';
+  if(over&&R.rows[0])h+='<p class="lp-cwin">🏆 <b>'+esc(R.rows[0].name)+'</b> — Club of the Year '+yr+'</p>';
+  return h+'</details>';}catch(e){return '';}}
+(function(){var _ph=pairsHTML;pairsHTML=function(){var h=_ph.apply(this,arguments);try{if(h.indexOf('lp-club')>=0)return h;var P=lpP();var c=lpClubHTML(P);if(!c)return h;
+  var i=h.indexOf('<details class="lp-pool"');if(i>=0)return h.slice(0,i)+c+h.slice(i);var j=h.lastIndexOf('</div>');return j>0?h.slice(0,j)+c+h.slice(j):h+c;}catch(e){return h;}};})();
+
+// ---------- Rulebook: 4-week window, Club of the Year, your data ----------
+(function(){var _r=lpRulebookHTML;lpRulebookHTML=function(){var h=_r.apply(this,arguments);try{var P=_rbP(),len=+P.len||LP_LEN||6;
+  var nxt=new Date((P.start||LG_START)+'T00:00:00');nxt.setDate(nxt.getDate()+7*(len+LP_GAP));
+  h=h.replace(/The next season starts around [^.<]*?, after a 2-week break\./,'The next season starts around '+_rbD(nxt,{day:'numeric',month:'long'})+', after a 4-week transfer window.');
+  h=h.replace('<p>After the season ends, a <b>transfer window</b> opens until','<p>After the season ends, a <b>4-week transfer window</b> opens until');
+  var sec=function(id,t,body){return '<details class="rb-s" id="rb-'+id+'"><summary>'+t+'</summary><div class="rb-b">'+body+'</div></details>';};
+  var club=sec('club','11. Club of the Year',
+    '<p>The league runs about 5 seasons a year. Each season has its own winner in every division, then teams go up and down.</p>'
+   +'<p>Over the year your <b>club</b> (the team name) also builds a ranking. After every season it banks points for where it finished in the <b>whole league</b>: Division 1 winner = 1, 2nd = 2, and so on, then Division 2 carries on from there. Teams in a relegation zone share a number. <b>Lowest total wins.</b> Missing a season counts as last place + 1.</p>'
+   +'<p>Number 1 after the last season of the year is <b>Club of the Year</b>. The points belong to the club, like a football club: if a player transfers out, the points stay. Players keep their own cards and trophies. The ranking is on the Compete page.</p>');
+  var data=sec('data','12. Your data',
+    '<p><b>What the league shows:</b> your name, your rating and how many stats you’ve tested, your team, and your team’s weekly scores and challenges.</p>'
+   +'<p><b>Who can see it:</b> only people logged in to the app with the member password. The league file is locked, so it can’t be read from the public internet.</p>'
+   +'<p><b>How it gets there:</b> you send your rating, sign-up and scores to your coach on WhatsApp, and the coach publishes them. Sending your rating is you agreeing to be shown in the league.</p>'
+   +'<p><b>Everything else stays on your phone:</b> your logs, card, history and notes are never sent anywhere. Back them up from Settings.</p>'
+   +'<p><b>How long:</b> season results (team names and players) are kept as league history and for the Club of the Year ranking. Want to come off the league? Ask your coach: they can remove you at any time.</p>'
+   +'<p>The league is run by Urban Outlaws (My Fitness Local Ltd). Questions about your data: ask your coach.</p>');
+  var f=h.indexOf('<details class="rb-s" id="rb-faq"');if(f>=0)h=h.slice(0,f)+club+data+h.slice(f);else h+=club+data;}catch(e){}return h;};})();
 </script></body></html>
