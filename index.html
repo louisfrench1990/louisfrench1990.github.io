@@ -9634,7 +9634,7 @@ function _lpcResolve(){if(!LGC||!LGC.pairs)return 0;var P=_lpcP();P.teams=P.team
     if(!t){var id;do{id='t'+Math.random().toString(36).slice(2,8);}while(P.teams.some(function(q){return q.id===id;}));t={id:id,name:G.tm};t.cap=M[0].u||M[0].n;_lpSetTrio(t,M);t.div=auto;P.teams.push(t);ch++;}
     else if(!(+P.done>0)){var same=lpMembers(t).map(function(x){return x.n+':'+x.r;}).join('|')===M.map(function(x){return x.n+':'+x.r;}).join('|');if(!same){t.cap=M[0].u||M[0].n;_lpSetTrio(t,M);if(LPORD.indexOf(t.div)>LPORD.indexOf(auto))t.div=auto;ch++;}}});
   // before results start, teams pick up re-sent ratings from the list
-  if(!(+P.done>0)&&!_lpLocked(P))P.teams.forEach(function(t){var M=lpMembers(t);if(M.length<3)return;var dirty=false;
+  if(!(+P.done>0)&&!_lpLocked(P))P.teams.forEach(function(t){var M=lpMembers(t);if(M.length<2)return;var dirty=false;
     var M2=M.map(function(x){var L=_lpLadder(x.n,null);if(!L)return x;var y={n:x.n,r:x.r,u:x.u||L.u||''};if(L.r&&L.r!==+x.r){y.r=L.r;dirty=true;}if(y.u!==(x.u||''))dirty=true;return y;});
     if(dirty){_lpSetTrio(t,M2);var auto=lpDivOf3(M2.map(function(x){return x.r;}));if(LPORD.indexOf(t.div)>LPORD.indexOf(auto))t.div=auto;ch++;}});
   if(ch)saveLGC();return ch;}
@@ -10763,7 +10763,7 @@ function _lpSig(t){return lpMembers(t).map(function(x){return _lpNameKey(x.n);})
 var _lpGateN=0;
 function _lpCapGate(before){try{var P=_lpcP();var C=lpCaps(P),s1=lpSeason(P)===1,open=false;try{open=_lpSignupsOpen(P);}catch(e){}LGC.capOut=LGC.capOut||{};var dirty=false;
     P.teams=(P.teams||[]).filter(function(t){var sig=_lpSig(t),was=before[t.id];if(was===sig)return true;var v=lpTeamVal(t),k=_lpNorm(t.name);dirty=true;
-      if(lpMembers(t).length>=3&&_lpCapWhy(P,lpMembers(t),'rx')){LGC.capOut[k]={why:_lpCapWhy(P,lpMembers(t),'rx'),tm:t.name,v:v,cap:C.rx,ts:Date.now(),m:lpMembers(t).map(function(x){return x.n;})};return false;}
+      if(lpMembers(t).length>=2&&_lpCapWhy(P,lpMembers(t),'rx')){LGC.capOut[k]={why:_lpCapWhy(P,lpMembers(t),'rx'),tm:t.name,v:v,cap:C.rx,ts:Date.now(),m:lpMembers(t).map(function(x){return x.n;})};return false;}
       delete LGC.capOut[k];if(!t.dm&&(!s1||!open)&&!(+P.done>0)){t.div=_lpFitDiv2(P,t)||'rx';t.sd=1;}return true;});
     // formed teams: their sign-up is done — later transfers must not be undone by it
     if(P.tw)P.teams.forEach(function(t){var k=_lpNorm(t.name);var G=LGC.joins&&LGC.joins[k];if(G&&G.cp&&!(G.wait||[]).length&&lpMembers(t).length>=3){delete LGC.joins[k];dirty=true;}});
@@ -12556,4 +12556,75 @@ function _rxSwap(h){return String(h).replace(/<div class="ss-txt">([\s\S]*?)<\/d
   var i=h.indexOf('<details class="rb-s" id="rb-club"');if(i>=0)h=h.slice(0,i)+sec+h.slice(i);
   h=h.replace('<p><b>Everything else stays on your phone:</b>','<p><b>Masters (60+):</b> your coach only needs your age band (60–64, 65–69 or 70+) to check your weights. It isn’t published.</p><p><b>Everything else stays on your phone:</b>');
   }catch(e){}return h;};})();
+</script><style>.lp-open{margin:10px 0;padding:10px 12px;border:1px dashed var(--line,#2a2a33);border-radius:12px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.lp-open b{font-size:14px}.lp-open span{color:var(--dim,#9a9aa8);line-height:1.4}.lp-open .lg-sec{align-self:flex-start}
+.lp-slot{font-style:normal;font-size:11px;color:var(--dim,#9a9aa8)}
+.lpc-signout p{margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(255,180,0,.08);font-size:13px}
+</style><script>/* ===== v100 (28 Dec 2026, Ash): clubs of 2 or 3 (open slot fillable any time in the season), caps 155 best two / 225 squad
+   in both divisions (divisions are split by team value), no participation penalty in Season 1, privacy line names the five stats ===== */
+LP_PCAPD={rx:155,int:155,sc:155};LP_CAPD={rx:225,int:225,sc:225};LP_PEN=0;
+// captain sign-up: teammate 2 can be left empty (a club of 2)
+(function(){var _j=window.lpJoin;window.lpJoin=lpJoin=function(){var r=_j.apply(this,arguments);try{var o=document.getElementById('lgOv');if(!o)return r;
+  var p=o.querySelector('.lg-p');if(p)p.innerHTML='One person signs up the whole club: the <b>captain</b>. Pick <b>one or two</b> teammates. They don’t need to send anything. A club of 2 can add a third athlete later in the season.';
+  var s2=document.getElementById('lpJS2')||document.getElementById('lpJO2');var lab=s2&&s2.closest('label');if(lab&&lab.firstChild&&lab.firstChild.nodeType===3)lab.firstChild.textContent='Teammate 2 (leave empty for a club of 2) ';
+  var opt=document.querySelector('#lpJS2 option[value=""]');if(opt)opt.textContent='None: we’re a club of 2';}catch(e){}return r;};})();
+(function(){var _g=window.lpJoinGo;window.lpJoinGo=function(){try{var m2=_lpMateVal(2);if(m2)return _g.apply(this,arguments);
+  var P=lpP()||{};var t=((document.getElementById('lpJT')||{}).value||'').trim();var m1=_lpMateVal(1);var me=(athleteName||'').trim();var T=function(x){try{showToast(x);}catch(e){}};
+  if(!t)return T('Add a team name');if(!m1)return T('Pick at least one teammate');if(_lpNameKey(m1)===_lpNameKey(me))return T('Pick a teammate (not you)');
+  var m=[m1];var p=m1;var R=lgMine();var o={v:1,k:'j',cp:1,tm:t,p:p,mm:m,n:R.n||me||'Me',s:R.s,o:R.o,a:R.a,t:R.t,ts:Date.now()};window._lpJ={tm:t,p:p,ts:o.ts,cp:1};
+  var h=_lpSendBox(P,'Send your team','🏆 League club\nTeam: '+t+'\nCaptain: '+o.n+' (Hero '+(R.o||'–')+')\nTeammate: '+p+' (club of 2)',_lpCode(o));lgOverlay(h.replace('onclick="lpSent()"','onclick="lpJoinSent()"'));}catch(e){return _g.apply(this,arguments);}};})();
+// coach: a club of 2 signs a third athlete at any point in the season (cap check at signing; their rating is fixed from then on)
+(function(){var _r=_lpcResolve;_lpcResolve=function(){var n=_r.apply(this,arguments);try{if(!LGC||!LGC.pairs)return n;var P=_lpcP(),ch=0;
+  Object.keys(LGC.joins||{}).forEach(function(k){var G=LGC.joins[k];if(!G||!G.cp)return;var t=(P.teams||[]).filter(function(q){return _lpNorm(q.name)===k;})[0];if(!t)return;
+    var cur=lpMembers(t);if(cur.length!==2)return;var mm=G.cp.mm||[];if(mm.length<2)return;var ck=cur.map(function(x){return _lpNameKey(x.n);});
+    var nw=mm.filter(function(x){return ck.indexOf(_lpNameKey(x))<0;});if(nw.length!==1)return;
+    var add=_lpLadder(nw[0],G);if(!add){G.wait=[nw[0]];return;}var o=_lpTeamOf(P,add.n);if(o&&o.id!==t.id)return;
+    var M=cur.concat([{n:add.n,r:add.r,u:add.u||''}]);var why=_lpCapWhy(P,M,t.div||'rx');LGC.capOut=LGC.capOut||{};
+    LGC.signOut=LGC.signOut||{};
+    if(why){var msg=t.name+': can’t sign '+add.n+' — '+why;if(!LGC.signOut[k]||LGC.signOut[k].msg!==msg){LGC.signOut[k]={msg:msg,ts:Date.now()};ch++;try{showToast(msg);}catch(e){}}return;}
+    delete LGC.signOut[k];_lpSetTrio(t,M);t.j3=Date.now();ch++;try{showToast(t.name+' signed '+add.n);}catch(e){}});
+  if(ch)saveLGC();return (n||0)+ch;}catch(e){return n;}};})();
+// coach page: a signing that didn't fit the caps shows under the teams
+(function(){var _c=window.lpCoach;window.lpCoach=function(){_c.apply(this,arguments);try{var S=LGC&&LGC.signOut||{};var ks=Object.keys(S);if(!ks.length)return;var box=document.querySelector('#lgOv .lpc-new');if(!box||box.querySelector('.lpc-signout'))return;
+  var html='<div class="lpc-signout">'+ks.map(function(k){return '<p>⚠ '+esc(S[k].msg)+'. Nothing changed: they can sign someone else, or ask you to raise the caps.</p>';}).join('')+'</div>';
+  var tsec=[].filter.call(box.querySelectorAll('.lpc-sec'),function(x){return /Teams/i.test((x.querySelector('summary,b')||{}).textContent||'');})[0];if(tsec)tsec.insertAdjacentHTML('afterend',html);else box.insertAdjacentHTML('afterbegin',html);}catch(e){}};})();
+// member: open slot on Compete
+window.lpSignThird=function(){try{var P=lpP(),t=lpMyTeam(P);if(!t)return;var me=_lpNameKey(athleteName);var mate=lpMembers(t).filter(function(x){return _lpNameKey(x.n)!==me;})[0];
+  LPS.join={tm:t.name,p:mate?mate.n:''};saveLPS();lpJoin();}catch(e){}};
+(function(){var _ph=pairsHTML;pairsHTML=function(){var h=_ph.apply(this,arguments);try{var P=lpP()||{teams:[]};var t=lpMyTeam(P);
+  h=h.replace(/(<em class="lp-who">)([^<,]*?&amp;[^<,]*?)(<\/em>)/g,'$1$2 · <i class="lp-slot">slot open</i>$3');
+  h=h.replace(/Everyone needs at least \d+ of the \d+ weeks — or the team loses \d+ points for each one missing\./,'Season 1 has no points penalty: your appearances are counted here.');
+  h=h.replace(/teams of 3, /gi,'clubs of 2 or 3, ').replace(/Teams of 3\. Any 2 of you do each week’s workout; everyone does at least \d+ of the \d+\./,'Clubs of 2 or 3. Two of you do each week’s workout.');
+  if(t&&lpMembers(t).length===2&&h.indexOf('lp-open')<0){var cap=false;try{cap=lpIsCap(t);}catch(e){}
+    var box='<div class="lp-open"><b>1 slot open · recruiting</b><span>Your club can add a third athlete from the pool at any point in the season. They need a full 5/5 rating and the club must fit the caps.</span>'+(cap?'<button class="lg-sec" onclick="lpSignThird()">Sign a third athlete</button>':'<span>Your captain signs them.</span>')+'</div>';
+    var k=h.indexOf('<div class="lp-tm">');if(k<0)k=h.indexOf('<div class="lp-team">');if(k>=0){var depth=0,i=k,re=/<\/?div\b[^>]*>/g;re.lastIndex=k;var m;while((m=re.exec(h))){if(m[0].charAt(1)==='/')depth--;else depth++;if(depth===0){i=m.index+m[0].length;break;}}h=h.slice(0,i)+box+h.slice(i);}}
+  }catch(e){}return h;};})();
+// rulebook
+(function(){var _r=lpRulebookHTML;lpRulebookHTML=function(){var h=_r.apply(this,arguments);try{var R=function(a,b){if(h.indexOf(a)>=0)h=h.split(a).join(b);};
+  R('<b>Teams of 3. One workout a week.','<b>Clubs of 2 or 3. One workout a week.');
+  R('A captain picks 2 teammates from the athlete pool and signs the team up.','A captain picks 1 or 2 teammates from the athlete pool and signs the club up.');
+  R('<p><b>Teams of 3.</b> You play the whole season with the same team (unless you change it in the transfer window between seasons).</p>','<p><b>Clubs of 2 or 3.</b> Two of you do each week’s workout. A club of 3 picks its best two each week; a club of 2 plays with both every week. You keep the same club for the season, apart from filling an open slot (below) and the transfer window between seasons.</p>');
+  R('chooses 2 teammates from the pool. That one message signs up all three.','chooses 1 or 2 teammates from the pool. That one message signs up the whole club.');
+  R('<p><b>Sign-ups close</b>','<p><b>Open slot.</b> A club of 2 shows <b>1 slot open</b>. Its captain can sign a third athlete from the pool at any point in the season (Compete › <b>Sign a third athlete</b>). The athlete needs a full 5/5 rating, the club must still fit the caps, and their rating is fixed from the day they join.</p><p><b>Sign-ups close</b>');
+  R('<p>Your coach sets the caps before each season','<p>For a club of 2, “all three” is just its two ratings. Both divisions use the same caps this season: teams are split into divisions by value. Your coach sets the caps before each season');
+  var i=h.indexOf('id="rb-part"'),j=i>=0?h.indexOf('</details>',i):-1;if(j>0){var a=h.indexOf('<div class="rb-b">',i);if(a>0&&a<j)h=h.slice(0,a)+'<div class="rb-b"><p>Any 2 of you do each week’s workout: you choose who.</p><p><b>Season 1 has no points penalty</b> for missing workouts. Your appearances are counted on Compete, and appearance cards (Squad player and Ever-present) are on the way.</p></div>'+h.slice(j);}
+  R('<summary>7. Everyone takes part</summary>','<summary>7. Taking part</summary>');
+  R(' (after any participation penalties)','');
+  R('ask two people from the pool and sign up your team.','ask one or two people from the pool and sign up your club.');
+  R('your name, your rating and how many stats you’ve tested','your name, your overall rating and your five stat ratings (Strength, Power, Engine, Weightlifting, Gymnastics), how many stats you’ve tested');
+  }catch(e){}return h;};})();
+// coach: "Add a team by hand" takes 2 or 3 athletes (teammate 3 optional), caps checked
+window.lpcAdd3=function(){var P=_lpcP();var g=function(id){return ((document.getElementById(id)||{}).value||'').trim();};var nm=g('lpc3N');var T=function(x){try{showToast(x);}catch(e){}};
+  var M=[1,2,3].map(function(i){return {n:g('lpc3A'+i),r:+g('lpc3R'+i)||0};}).filter(function(x){return x.n||x.r;});
+  if(!nm)return T('Add a team name');if(M.length<2||M.some(function(x){return !x.n||!(x.r>0);}))return T('2 or 3 names, each with a rating');
+  var ks=M.map(function(x){return _lpNameKey(x.n);});if(ks.some(function(k,i){return ks.indexOf(k)!==i;}))return T('Each name only once');
+  if((P.teams||[]).some(function(q){return _lpNorm(q.name)===_lpNorm(nm);}))return T('There’s already a team called '+nm);
+  var inT=M.filter(function(x){var o=_lpTeamOf(P,x.n);return !!o;});if(inT.length)return T(inT[0].n+' is already in a team');
+  var M2=M.map(function(x){var L=null;try{L=_lpLadder(x.n,null);}catch(e){}return {n:x.n,r:x.r,u:(L&&L.u)||''};});
+  var why=_lpCapWhy(P,M2,'rx');if(why)return T('Can’t add '+nm+': '+why);
+  var id;do{id='t'+Math.random().toString(36).slice(2,8);}while(P.teams.some(function(q){return q.id===id;}));
+  var t=_lpSetTrio({id:id,name:nm},M2);t.cap=M2[0].u||M2[0].n;t.div=_lpFitDiv2(P,t)||'rx';try{if(lpSeason(P)===1&&_lpSignupsOpen(P))t.div=lpDivOf3(M2.map(function(x){return x.r;}));}catch(e){}
+  P.teams.push(t);saveLGC();T('Added '+nm+' ('+M2.length+' athletes)');lpCoach();};
+(function(){var _c=window.lpCoach;window.lpCoach=function(){_c.apply(this,arguments);try{var a3=document.getElementById('lpc3A3');if(a3)a3.placeholder='Teammate 3 (optional)';var r3=document.getElementById('lpc3R3');if(r3)r3.placeholder='Rating';
+  var add=document.querySelector('#lgOv .lpc-add');if(add){var p=add.querySelector('.lg-p');if(p&&p.textContent.indexOf('club of 2')<0)p.textContent='For a club of 2 or 3 that can’t send a sign-up themselves. The first name is the captain. Ratings fill in from the ratings list if they’ve sent one. Caps are checked.';}}catch(e){}};})();
 </script></body></html>
