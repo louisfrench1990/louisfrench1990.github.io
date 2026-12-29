@@ -12778,4 +12778,64 @@ function _lpAddChips(h){try{if(h.indexOf('lp-stags')>=0)return h;var P=lpP();if(
   R('Promoted, Division Winner.</li>','Promoted, Division Winner, Squad Player (4+ league workouts in a season), Ever-present (every week of a season).</li><li><b>Credits</b> for the gym shop: for joining a team, each league workout, weekly wins, a coach-checked rating, and season finishes. Spend them on real rewards (Profile › Shop). Season 1 pays half rate while we find the right level.</li>');
   R('your team, and your team’s weekly scores and challenges.</p>','your team, your team’s weekly scores and challenges, each workout’s main and second stat, and the credits you’ve spent in the shop.</p>');
   }catch(e){}return h;};})();
+</script><style>.lpc-warn{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(255,90,90,.1);border:1px solid rgba(255,90,90,.35);color:#ff9a9a;font-size:12.5px;line-height:1.45}
+</style><script>/* ===== v104 (29 Dec 2026, Ash: "check there's no way for people to cheat to get credits"). Credits stay worked out from the
+   coach's published league, and the coach's Redeem box is the only way to spend them. This closes the gaps found in the audit:
+   1. "who did it" on a score is checked against the club (max 2 names, only club members);
+   2. each athlete counts once per league week, even if a name somehow sits in two clubs (the coach is warned);
+   3. a score sent by someone who isn't in that club is flagged to the coach;
+   4. a name change carries the athlete's credits, spending and appearances across (it used to reset what they'd spent);
+   5. the practice league never shows credits, appearances or league cards from practice results. ===== */
+
+function _lpRealP(){var P=(typeof LEAGUE!=='undefined'&&LEAGUE&&LEAGUE.pairs)||null;try{if(P&&typeof _lpDecode==='function')P=_lpDecode(P);}catch(e){}return P;}
+function _lpPrac(){return typeof LP_PRAC!=='undefined'&&!!LP_PRAC;}
+
+// 1 + 2: one credit per athlete per week, only for club members, max 2 per club
+function _lpScoreNames(t,d){var ks=lpMembers(t).map(function(x){return _lpNameKey(x.n);}),seen={},out=[];
+  (Array.isArray(d)?d:[]).forEach(function(n){var k=_lpNameKey(n);if(!k||seen[k]||ks.indexOf(k)<0||out.length>=2)return;seen[k]=1;out.push(n);});return out;}
+_lcSeasonTally=function(P){var out={};try{var done=+P.done||0,seen={};
+  for(var w=1;w<=done;w++){var W=P.weeks&&P.weeks[w];if(!W||!W.sc)continue;var S=null;try{S=lpStand(P,w);}catch(e){}
+    (P.teams||[]).forEach(function(t){var sc=W.sc[t.id];if(!sc)return;var names=_lpScoreNames(t,sc.d);if(!names.length)return;
+      var first=false;try{var L=S&&S.T[t.id]&&S.T[t.id].last;first=!!(L&&L.w===w&&L.place===1);}catch(e){}
+      names.forEach(function(n){var k=_lcLow(n);if(!k||seen[w+'|'+k])return;seen[w+'|'+k]=1;out[k]=out[k]||{w:0,v:0};out[k].w++;if(first)out[k].v++;});});}
+  }catch(e){}return out;};
+
+// coach reading messages: clean "who did it", flag scores from outside the club
+(function(){var _r=window.lpcRead;if(typeof _r!=='function')return;window.lpcRead=function(){var el=document.getElementById('lpcIn');var text=el?el.value:'';var r=_r.apply(this,arguments);
+  try{var P=_lpcP(),warn=[],ch=false;lpParse(text).forEach(function(c){if(c.k!=='s')return;var t=(P.teams||[]).filter(function(q){return q.id===c.t;})[0];if(!t)return;
+      var W=P.weeks&&P.weeks[c.w];var sc=W&&W.sc&&W.sc[c.t];
+      if(sc&&sc.ts===c.ts&&Array.isArray(sc.d)){var ok=_lpScoreNames(t,sc.d);if(ok.length!==sc.d.length){warn.push(t.name+': '+(sc.d.length-ok.length)+' name'+(sc.d.length-ok.length===1?'':'s')+' on the score weren’t in the club, so they were left off');sc.d=ok;ch=true;}}
+      if(c.n&&!lpMembers(t).some(function(x){return _lpNameKey(x.n)===_lpNameKey(c.n);}))warn.push(t.name+'’s week '+c.w+' score was sent by '+c.n+', who isn’t in that club: check it’s genuine');});
+    if(ch)saveLGC();
+    if(warn.length){var b=document.querySelector('#lgOv .lpc-stat');var html='<div class="lpc-warn">⚠ '+warn.map(esc).join('<br>⚠ ')+'</div>';if(b)b.insertAdjacentHTML('beforeend',html);try{showToast('⚠ '+warn[0]);}catch(e){}}
+  }catch(e){}return r;};})();
+
+// coach page: anyone in two clubs
+(function(){var _c=window.lpCoach;window.lpCoach=function(){_c.apply(this,arguments);try{if(_lpPrac())return;var b=document.querySelector('#lgOv .lg-box');if(!b||b.querySelector('.lpc-dup'))return;var P=_lpcP(),seen={},dup=[];
+  (P.teams||[]).forEach(function(t){lpMembers(t).forEach(function(x){var k=_lpNameKey(x.n);if(!k)return;if(seen[k]&&seen[k]!==t.id&&dup.indexOf(x.n)<0)dup.push(x.n);seen[k]=seen[k]||t.id;});});
+  if(dup.length){var s=b.querySelector('.lpc-sec');var html='<div class="lpc-warn lpc-dup">⚠ In two clubs: '+dup.map(esc).join(', ')+'. Remove them from one. They only count once a week until you do.</div>';if(s)s.insertAdjacentHTML('beforebegin',html);else b.insertAdjacentHTML('afterbegin',html);}
+  }catch(e){}};})();
+
+// 4: a name change carries everything across
+(function(){if(typeof _lpRename!=='function')return;var _r=_lpRename;_lpRename=function(text){var ren=_r.apply(this,arguments);try{if(!ren||!ren.length)return ren;var P=_lpcP();
+  ren.forEach(function(s){var p=String(s).split(' → ');if(p.length!==2)return;var o=p[0],n=p[1],ok=_lpNameKey(o),ol=_lcLow(o),nl=_lcLow(n);
+    var fix=function(a){return Array.isArray(a)?a.map(function(x){return _lpNameKey(x)===ok?n:x;}):a;};
+    Object.keys(P.weeks||{}).forEach(function(w){var W=P.weeks[w];if(W&&W.sc)Object.keys(W.sc).forEach(function(id){if(W.sc[id]&&W.sc[id].d)W.sc[id].d=fix(W.sc[id].d);});});
+    if(P.crs&&P.crs[ol]!=null){P.crs[nl]=(+P.crs[nl]||0)+(+P.crs[ol]||0);delete P.crs[ol];}
+    (P.crlog||[]).forEach(function(x){if(_lpNameKey(x.n)===ok)x.n=n;});
+    (P.seasons||[]).forEach(function(A){Object.keys(A.divs||{}).forEach(function(d){(A.divs[d]||[]).forEach(function(x){x.m=fix(x.m);});});if(A.lc&&A.lc[ol]){A.lc[nl]=A.lc[ol];delete A.lc[ol];}});});
+  saveLGC();}catch(e){}return ren;};})();
+
+// 5: practice never counts
+lcCredits=function(){var pr=_lpPrac();var P=null;try{P=pr?_lpRealP():lpP();}catch(e){}return lcCreditsFor(athleteName,P,!pr);};
+(function(){var _m=milestones;var _lp=lpP;milestones=function(){if(!_lpPrac())return _m.apply(this,arguments);
+  // during practice: league cards and appearances come from the real league only
+  var keep=lpP;lpP=_lpRealP;var kf=_lpCardFacts;_lpCardFacts=function(){return {gk:null,jj:null,dw:null,pr:null};};
+  try{return _m.apply(this,arguments);}finally{lpP=keep;_lpCardFacts=kf;}};})();
+// cards earned in a practice league before this fix: take back any league card the real league can't have given yet
+var _lpMsClean=false;
+(function(){var _m=milestones;milestones=function(){if(!_lpMsClean){try{var P=_lpRealP();if(P){_lpMsClean=true;if(!(P.seasons||[]).length){var done=+P.done||0,len=+P.len||LP_LEN||6,drop=[];
+    if(done<len)drop.push('Promoted','Division Winner','Ever-present');if(done<1)drop.push('Giant-killer','Joker Jackpot');if(done<4)drop.push('Squad Player');
+    var ch=false;drop.forEach(function(n){if(MSDATE[n]){delete MSDATE[n];ch=true;}});if(ch){try{localStorage.setItem('unranked-msd',JSON.stringify(MSDATE));}catch(e){}}}}}catch(e){}}
+  return _m.apply(this,arguments);};})();
 </script></body></html>
