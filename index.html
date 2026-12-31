@@ -12838,4 +12838,35 @@ var _lpMsClean=false;
     if(done<len)drop.push('Promoted','Division Winner','Ever-present');if(done<1)drop.push('Giant-killer','Joker Jackpot');if(done<4)drop.push('Squad Player');
     var ch=false;drop.forEach(function(n){if(MSDATE[n]){delete MSDATE[n];ch=true;}});if(ch){try{localStorage.setItem('unranked-msd',JSON.stringify(MSDATE));}catch(e){}}}}}catch(e){}}
   return _m.apply(this,arguments);};})();
+</script><style>.lp-foot{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+</style><script>/* ===== v105 (31 Dec 2026, Ash): Compete — the rulebook and calendar buttons move to the bottom of the league page;
+   coach — a "teams code" (made by Claude from the clubs Ash sends) that Paste & read turns into clubs, with the same checks
+   as Add a team by hand (names on the ratings list, not already in a club, caps, no duplicate club names). ===== */
+
+// ---------- Compete: rulebook + reminders at the bottom ----------
+function _lpFoot(h){try{if(h.indexOf('lp-foot')>=0)return h;var rb=h.match(/<button class="rb-open"[\s\S]*?<\/button>/),ic=h.match(/<button class="lg-sec lp-ics"[^>]*>[\s\S]*?<\/button>/);if(!rb&&!ic)return h;
+  var foot='<div class="lp-foot">'+(rb?rb[0]:'')+(ic?ic[0]:'')+'</div>';if(rb)h=h.replace(rb[0],'');if(ic)h=h.replace(ic[0],'');
+  var k=h.indexOf('<div class="lp-wrap">');if(k>=0){var depth=0,re=/<\/?div\b[^>]*>/g,m;re.lastIndex=k;while((m=re.exec(h))){if(m[0].charAt(1)==='/')depth--;else depth++;if(depth===0){return h.slice(0,m.index)+foot+h.slice(m.index);}}}
+  return h+foot;}catch(e){return h;}}
+(function(){var _ph=pairsHTML;pairsHTML=function(){return _lpFoot(_ph.apply(this,arguments));};})();
+(function(){if(typeof leagueHTML!=='function')return;var _l=leagueHTML;leagueHTML=function(){return _lpFoot(_l.apply(this,arguments));};})();
+
+// ---------- coach: make clubs from a teams code ----------
+function _lpcMakeTeam(P,nm,names){nm=String(nm||'').trim();var M=(names||[]).map(function(n){return String(n||'').trim();}).filter(Boolean);
+  if(!nm)return 'no club name';if(M.length<2||M.length>3)return nm+': needs 2 or 3 athletes';
+  var ks=M.map(_lpNameKey);if(ks.some(function(k,i){return ks.indexOf(k)!==i;}))return nm+': the same name twice';
+  if((P.teams||[]).some(function(q){return _lpNorm(q.name)===_lpNorm(nm);}))return nm+': there’s already a club with that name';
+  var M2=[];for(var i=0;i<M.length;i++){var L=null;try{L=_lpLadder(M[i],null);}catch(e){}if(!L){var k0=_lpNameKey(M[i]);var mm=((typeof LEAGUE!=='undefined'&&LEAGUE&&LEAGUE.members)||[]).filter(function(x){return _lpNameKey(x.n)===k0;})[0];if(mm&&+mm.o>0)L={n:mm.n,r:+mm.o,u:mm.u||''};}if(!L||!(+L.r>0))return nm+': '+M[i]+' isn’t on the ratings list (check the spelling, or they need to send their rating)';
+    var o=_lpTeamOf(P,L.n);if(o)return nm+': '+L.n+' is already in '+o.name;M2.push({n:L.n,r:+L.r,u:L.u||''});}
+  var why=_lpCapWhy(P,M2,'rx');if(why)return nm+': '+why;
+  var id;do{id='t'+Math.random().toString(36).slice(2,8);}while((P.teams||[]).some(function(q){return q.id===id;}));
+  var t=_lpSetTrio({id:id,name:nm},M2);t.cap=M2[0].u||M2[0].n;t.div=_lpFitDiv2(P,t)||'rx';try{if(lpSeason(P)===1&&_lpSignupsOpen(P))t.div=lpDivOf3(M2.map(function(x){return x.r;}));}catch(e){}
+  P.teams=P.teams||[];P.teams.push(t);return '';}
+function _lpTeamCodes(text){var out=[],re=/UTM1\.([A-Za-z0-9_\-]+)\.([0-9a-z]{1,4})/g,m;while((m=re.exec(String(text||'')))){try{if(_lgHash(m[1])!==m[2])continue;var p=JSON.parse(_unb64u(m[1]));if(p&&p.v===1&&Array.isArray(p.c))out.push(p);}catch(e){}}return out;}
+(function(){var _r=window.lpcRead;if(typeof _r!=='function')return;window.lpcRead=function(){var el=document.getElementById('lpcIn');var text=el?el.value:'';var C=_lpTeamCodes(text);var r=_r.apply(this,arguments);
+  if(!C.length)return r;try{if(typeof LP_PRAC!=='undefined'&&LP_PRAC)return r;var P=_lpcP(),ok=[],bad=[];
+    C.forEach(function(p){p.c.forEach(function(c){var e=_lpcMakeTeam(P,c.n,c.m);if(e)bad.push(e);else ok.push(c.n+' ('+c.m.length+')');});});
+    saveLGC();try{lpCoach();}catch(e){}
+    _lpcStatus('<b>Teams code</b><ul>'+(ok.length?'<li>✓ Made '+ok.length+' club'+(ok.length===1?'':'s')+': '+ok.map(esc).join(', ')+'</li>':'')+bad.map(function(x){return '<li>⚠ '+esc(x)+'</li>';}).join('')+'</ul><span>The first name in each club is the captain. Check the Teams list, then tap <b>Publish</b>.</span>',!ok.length);
+  }catch(e){}return r;};})();
 </script></body></html>
