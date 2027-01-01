@@ -13922,4 +13922,109 @@ function _mnRow(m){var p=Math.round(m.got/m.all*100);return '<button class="bn-r
 (function(){var _s=_bnSetHTML;_bnSetHTML=function(id){var h=_s.apply(this,arguments);try{var L=mnList().filter(function(m){return m.X.S.id===id;});if(!L.length)return h;
   var strip='<div class="mn-strip">'+L.map(function(m){return '<span class="mn r-'+m.t+(m.done?' done':'')+'"><b>'+(m.done?'✓ ':'')+esc(m.short)+'</b>'+m.got+'/'+m.all+'</span>';}).join('')+'</div>';
   var k=h.indexOf('</div></div>',h.indexOf('bn-shead'));return k>=0?h.slice(0,k+12)+strip+h.slice(k+12):h;}catch(e){return h;}};})();
+</script><style>/* A. last year's numbers */
+.pc2-ly .pc2-st-v{opacity:.5}.pc2-ly .pc2-st-v small{font-size:.55em;margin-left:2px;opacity:.8}.pc2-ly .pc2-st-bar i{opacity:.35}
+.hx-chip.ly b{opacity:.55}.hx-chip.ly b small{font-size:.5em;margin-left:1px}
+.hx-ly{margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.05);font-size:13px;color:var(--dim,#c3c3cf)}.hx-ly b{color:#fff}
+/* B. starter cards */
+.st-row{grid-template-columns:auto 1fr auto}.st-row.done{opacity:.6}
+.st-tick{width:24px;height:24px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
+.tr-starter{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;margin-top:10px;padding:10px 14px;border-radius:14px;border:1px solid var(--line,#2a2a33);border-left:4px solid #3ecf8e;background:rgba(255,255,255,.03);text-align:left;cursor:pointer;color:#3ecf8e}
+.tr-starter .st-pills{display:flex;flex-wrap:wrap;gap:6px}.tr-starter .st-pills i{font-style:normal;font-size:12px;font-weight:700;padding:4px 8px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--txt,#fff)}.tr-starter .st-pills i.on{color:#3ecf8e;background:rgba(62,207,142,.12)}
+.tr-starter>b{font-size:20px;color:var(--dim,#9a9aa8)}
+/* C. 44px tap targets (the hit area grows, the layout doesn't) */
+.pv-lk,.bn-lk2,.cmp-link,.bn-back,.pv-back{position:relative;min-height:44px;display:inline-flex;align-items:center;padding-top:0;padding-bottom:0}
+.pv-sh,.bn-sh{min-height:44px;margin-top:8px!important;margin-bottom:2px!important;align-items:center!important}
+.bn-back,.pv-back{margin-bottom:0!important}
+.bn-nxt button,.bn-chase,#myLogMask .hx-all{min-height:44px}
+#myLogMask summary{min-height:44px;display:flex;align-items:center}
+/* C. small phones: a slimmer workout card so the class plan shows */
+@media (max-width:360px),(max-height:700px){
+ .tr-on .hx-in{padding:10px 12px 10px!important}.tr-on .hx-kick{display:none!important}
+ .tr-on .hx-ttl{font-size:23px!important;margin:2px 0 6px!important}.tr-on .hx-stats{display:none!important}
+ .tr-on .hx-ready{margin-top:6px!important;padding:6px 10px!important;min-height:36px}
+ .tr-on .hx-em{width:130px!important;top:8px!important;right:-20px!important}
+ .today-wrap .tr-tabs>button{font-size:19px!important}
+}
+/* E. rarity finishes on earned art cards */
+.bd-c.ca.ca-green .ca-shine{display:none}
+.bd-c.ca.ca-blue{background:repeating-linear-gradient(120deg,rgba(138,184,255,0) 0 7px,rgba(138,184,255,.22) 7px 8px,rgba(138,184,255,0) 8px 15px),linear-gradient(135deg,#111c2a,#1d3150 50%,#111c2a)!important;background-size:60px 60px,300% 300%!important;animation:caRev 9s linear infinite}
+.bd-c.ca.ca-blue .ca-shine{display:none}
+@keyframes caRev{0%{background-position:0 0,0% 50%}100%{background-position:60px 0,100% 50%}}
+.bd-c.ca.ca-purple .ca-shine{display:block!important;position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.9;mix-blend-mode:screen;
+ background:radial-gradient(circle at 22% 34%,#fff 0 1px,transparent 2.2px),radial-gradient(circle at 74% 30%,#e9d9ff 0 1.2px,transparent 2.6px),radial-gradient(circle at 63% 62%,#fff 0 1px,transparent 2.2px),radial-gradient(circle at 31% 66%,#d9c2ff 0 1px,transparent 2px),linear-gradient(115deg,transparent 35%,rgba(214,184,255,.35) 48%,rgba(255,255,255,.35) 50%,rgba(214,184,255,.35) 52%,transparent 65%);
+ background-size:100% 100%,100% 100%,100% 100%,100% 100%,260% 100%;animation:caSpark 5s ease-in-out infinite!important}
+@keyframes caSpark{0%{background-position:0 0,0 0,0 0,0 0,140% 0;opacity:.55}50%{opacity:1}100%{background-position:0 0,0 0,0 0,0 0,-40% 0;opacity:.55}}
+.bd-c.ca.ca-legendary{box-shadow:0 0 18px rgba(232,189,99,.28)}
+.bd-c.ca.ca-legendary .ca-shine{display:block!important;position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.8;
+ background:linear-gradient(115deg,transparent 40%,rgba(255,220,130,.0) 44%,rgba(255,226,150,.55) 49%,rgba(255,255,235,.75) 50%,rgba(255,226,150,.55) 51%,transparent 56%);background-size:300% 100%;animation:caGold 7s ease-in-out infinite!important}
+@keyframes caGold{0%,55%{background-position:120% 0}100%{background-position:-20% 0}}
+.bd-c.ca.ca-mythic{box-shadow:0 0 20px rgba(255,156,195,.3)}
+.bd-c.ca.ca-mythic .ca-shine{mix-blend-mode:overlay!important;opacity:var(--mf,.55)!important;background:linear-gradient(115deg,rgba(255,110,190,.0) 10%,rgba(255,110,190,.8) 30%,rgba(120,220,255,.8) 45%,rgba(255,240,140,.8) 60%,rgba(170,120,255,.8) 75%,rgba(255,110,190,0) 92%)!important;background-size:250% 250%!important;animation:caHolo 6s ease-in-out infinite!important}
+@media (prefers-reduced-motion:reduce){.bd-c.ca,.bd-c.ca .ca-shine{animation:none!important}}
+/* G. league table updated */
+.lt-upd{display:block;margin-top:4px;font-size:11px;color:var(--dim,#9a9aa8)}.lt-upd.off{color:#ff9a4d}
+.bn-wrap .bn-nxt button{min-height:40px!important;padding:8px 10px!important}
+</style><script>
+/* ===== v119 (2027-01-02, Ash picked from the audit): last year's numbers on the Athlete card until retested (display only);
+   a first-week trio of starter cards for new members; small-screen fixes (44px targets, slimmer Train card on small phones);
+   the strength log grid reads the new "N sets @ X%" prescriptions (real target, one row per set, last time as hints);
+   rarity finishes on Binder cards; the backup reminder also on Train and for members who only log sessions;
+   "Updated …" on the league table. ===== */
+
+// ---------- A. last year's numbers on the Athlete card (display only; scoring unchanged) ----------
+function _lyYr(){var y=seasonYear()-1;return "'"+String(y).slice(-2);}
+(function(){var _o=openMyLog;openMyLog=function(){var r=_o.apply(this,arguments);try{if(profilePage!=='home'||(profTab&&profTab!=='grid')||(typeof _bnT!=='undefined'&&_bnT!=='profile'))return r;
+  var b=document.querySelector('#myLogMask .mlbody');if(!b||b.querySelector('.pc2-ly,.hx-chip.ly,.hx-ly'))return r;var H=heroModel();var H0=(typeof _pvPrevModel==='function')?_pvPrevModel():null;if(!H0)return r;var yl=_lyYr();
+  var last=function(k){var m=H0.A.filter(function(x){return x.a.key===k;})[0];return m?m.rating:null;};
+  [].forEach.call(b.querySelectorAll('.pc2-st'),function(row,i){var m=H.A[i];if(!m||m.rating!=null)return;var r0=last(m.a.key);if(r0==null)return;var v=row.querySelector('.pc2-st-v');if(!v)return;
+    v.innerHTML=r0+'<small>'+yl+'</small>';row.classList.add('pc2-ly');var bar=row.querySelector('.pc2-st-bar i');if(bar)bar.style.width=r0+'%';});
+  [].forEach.call(b.querySelectorAll('.hx-chip'),function(ch){var mm=/setArch\('(\w+)'\)/.exec(ch.getAttribute('onclick')||'');if(!mm)return;var m=H.A.filter(function(x){return x.a.key===mm[1];})[0];if(!m||m.rating!=null)return;var r0=last(mm[1]);if(r0==null)return;
+    var bb=ch.querySelector('b');if(bb){bb.innerHTML=r0+'<small>'+yl+'</small>';ch.classList.add('ly');}});
+  var cur=H.A.filter(function(x){return x.a.key===VARCH;})[0]||H.A[0];if(cur&&cur.rating==null){var r0=last(cur.a.key);var ph=b.querySelector('.hx-panel .hx-ph');if(r0!=null&&ph)ph.insertAdjacentHTML('afterend','<div class="hx-ly">Last year <b>'+r0+'</b> · retest to update</div>');}
+  }catch(e){try{console.log('v119 ly',e);}catch(x){}}return r;};})();
+
+// ---------- B. first-week trio ----------
+var ST_TESTS=['First Broad Jump','First 400m','First Mile','First 2k Row','First 100m Row','First Cooper'];
+function stTrio(){var M=[];try{M=milestones();}catch(e){return null;}var by={};M.forEach(function(m){by[m.n]=m;});var got=M.filter(function(m){return m.got;}).length;
+  var t=ST_TESTS.filter(function(n){return by[n]&&by[n].got;})[0]||ST_TESTS.filter(function(n){return by[n];})[0];var L=['First Session',t,'10 Sessions'].map(function(n){return by[n];}).filter(Boolean);
+  if(!L.length||L.every(function(m){return m.got;})||got>=8)return null;return L;}
+function _stLabel(m){return m.n==='First Session'?'Log your first session':(m.n==='10 Sessions'?'Log 10 sessions':'Log one test ('+m.n.replace(/^First /,'')+' is quickest)');}
+(function(){var _h=_bnHomeHTML;_bnHomeHTML=function(){var h=_h.apply(this,arguments);try{var L=stTrio();if(!L)return h;var k=function(m){return _bnKeyByName(m.n);};
+  var sec='<div class="bn-sh"><b>Your first cards</b><span>'+L.filter(function(m){return m.got;}).length+' / '+L.length+'</span></div><div class="bn-list">'+L.map(function(m){var t=_bnTier(m.t);
+    return '<button class="bn-row st-row r-'+t+(m.got?' done':'')+'" onclick="bnOpen(&#39;'+esc(k(m))+'&#39;)"><span class="st-tick">'+(m.got?'✓':'')+'</span><span class="bn-rt"><b>'+esc(m.n)+'</b><em>'+esc(m.got?'Collected':_stLabel(m))+'</em></span><i>›</i></button>';}).join('')+'</div>';
+  var i=h.indexOf('<div class="bn-sh"><b>Your trophy shelf</b>');return i>=0?h.slice(0,i)+sec+h.slice(i):h;}catch(e){return h;}};})();
+(function(){var _b=buildTodayHTML;buildTodayHTML=function(){var h=_b.apply(this,arguments);try{if(typeof CHASES!=='undefined'&&CHASES.length)return h;var L=stTrio();if(!L)return h;var d=document.createElement('div');d.innerHTML=h;var pl=d.querySelector('.tr-pane[data-k="class"] .tr-plan');if(!pl)return h;
+  pl.insertAdjacentHTML('afterend','<button class="tr-starter" onclick="stOpen()"><span class="tr-ck">First cards</span><span class="st-pills">'+L.map(function(m){return '<i class="'+(m.got?'on':'')+'">'+(m.got?'✓ ':'')+esc(m.n)+'</i>';}).join('')+'</span><b>›</b></button>');return d.innerHTML;}catch(e){return h;}};})();
+window.stOpen=function(){try{goNav('home');}catch(e){}_bnT='binder';_bnCard='';_bnPin=0;try{if(profTab!=='grid')setProfTab('grid');else openMyLog();}catch(e){openMyLog();}};
+
+// ---------- D. strength log grid: read "5 sets @ 75–80%:" / "4 supersets: 5 Deadlifts @ 70%" / "6-min EMOM @ 50%: 6 …" ----------
+function _strRich(pres){var L=String(pres||'').split('\n').map(function(x){return x.replace(/\*\*/g,'').trim();}).filter(Boolean);if(!L.length)return null;
+  var hd=L[0];var m=/(\d+)\s*(?:sets?|supersets?|rounds?)\b/i.exec(hd)||/(\d+)-?\s*min(?:ute)?s?\s*EMOM/i.exec(hd);if(!m)return null;var n=+m[1];if(!(n>0&&n<=12))return null;
+  var pct=(/@\s*([\d.]+(?:\s*[–-]\s*[\d.]+)?\s*%|[\d.]+\s*kg)/i.exec(hd)||[])[1]||'';var mv=L.slice(1).filter(function(x){return !/^(rest|cap|then|part|score|scaled|int)/i.test(x);})[0]||'';
+  if(!pct)pct=(/@\s*([\d.]+(?:\s*[–-]\s*[\d.]+)?\s*%|[\d.]+\s*kg)/i.exec(mv)||[])[1]||'';var mvc=mv.replace(/\s*@.*$/,'').replace(/^complex:\s*/i,'').trim();
+  var nums=(mvc.match(/(^|\+\s*)(\d+)\s/g)||[]).map(function(x){return x.replace(/\D/g,'');});var reps=nums.length>1?nums.join('+'):(nums[0]||'');
+  var name=mvc.replace(/(^|\+\s*)\d+(?:\/side)?\s+/g,'$1').replace(/\s+/g,' ').trim();name=name.charAt(0).toUpperCase()+name.slice(1);
+  var kg='';try{if(pct&&/%/.test(pct)){var lo=pct.split(/[–-]/)[0].trim().replace('%','');var rr=applyRM(name+' @ '+lo+'%');var k2=/(\d+(?:\.\d+)?)\s*kg/i.exec(rr);if(k2)kg=k2[1];}else if(/kg/i.test(pct))kg=pct.replace(/\D+$/,'').trim();}catch(e){}
+  return {n:n,reps:reps,pct:pct.replace(/\s+/g,''),kg:kg,name:name||'Strength'};}
+(function(){var _g=strGridHTML;strGridHTML=function(p,band,e){try{var V=vb(p)||{};var pres=(V[band]||V.rx||V.intermediate||V.scaled||V.rxPlus||{}).prescription;var R=_strRich(pres);if(!R)return _g.apply(this,arguments);
+  var sets;if(e&&e.result){sets=_parseStoredSets(e.result);}else{sets=[];var last=[];try{var L=lastByKey(hkeyFor(p,{}),(typeof _tdSelDs==='function'?_tdSelDs():todayStr()));if(L&&L.e&&L.e.result)last=_parseStoredSets(L.e.result);}catch(x){}
+    for(var i=0;i<R.n;i++){var lk=last[i]||last[last.length-1];sets.push({reps:'',kg:'',hint:R.kg?(R.kg+' kg'):(lk&&lk.kg?('last '+lk.kg):(R.pct||'kg'))});}}
+  if(!sets.length)return _g.apply(this,arguments);var comp=sets.filter(function(s){return s.kg||s.reps;}).map(function(s){return (s.kg||'?')+'kg × '+(s.reps||'?');}).join(', ');
+  var tgt=R.n+' × '+(R.reps||'?')+(R.pct?' @ '+R.pct:'')+(R.kg?' (≈'+R.kg+' kg)':'');
+  return '<div class="lg-flab">'+esc(R.name)+' · '+esc(tgt)+'</div><div class="lg-grid" data-grid="str"><div class="lg-grow lg-ghead"><span>Set</span><span>Reps</span><span>Weight</span></div>'+_strRows(sets).split('placeholder="reps"').join('placeholder="'+esc(R.reps||'reps')+'"')
+    +'<button type="button" class="lg-gadd" onclick="lgGridAdd(this)">＋ add a set</button><input type="hidden" class="lg-res" value="'+esc(comp)+'"></div>';}catch(x){return _g.apply(this,arguments);}};})();
+
+// ---------- F. backup reminder: also on Train, also for members who only log sessions ----------
+function _bkDue(){try{var n=Object.keys(ATH.v||{}).length+Object.keys(CRD.v||{}).filter(function(k){return k[0]!=='_';}).length+logDates().length;if(n<5)return false;var td=todayStr();
+  var last=localStorage.getItem('unranked-lastbackup'),snz=localStorage.getItem('unranked-bk-snooze');if(snz&&snz>td)return false;if(last&&_bkDays(last,td)<30)return false;return true;}catch(e){return false;}}
+(function(){var _b=buildTodayHTML;buildTodayHTML=function(){var h=_b.apply(this,arguments);try{if(!_bkDue()||(typeof _tdSelDs==='function'&&_tdSelDs()!==todayStr()))return h;var last='';try{last=localStorage.getItem('unranked-lastbackup')||'';}catch(e){}
+  var box='<div class="bk-nudge tr-bk"><b>Back up your scores</b><span>'+(last?'Last backup '+last.split('-').reverse().join('/')+'.':'Your scores only live on this phone.')+' One tap saves a copy.</span><div class="bk-btns"><button class="btn-primary" onclick="exportLog();openMyLog()">Back up now</button><button class="lg-sec" onclick="bkLater()">Later</button></div></div>';
+  var d=document.createElement('div');d.innerHTML=h;var lg=d.querySelector('.tr-pane[data-k="class"] .today-log')||d.querySelector('.today-log');if(!lg)return h;lg.insertAdjacentHTML('afterend',box);return d.innerHTML;}catch(e){return h;}};})();
+
+// ---------- G. "Updated …" on the league table ----------
+(function(){try{var _f=window.fetch;window.fetch=function(u){var p=_f.apply(this,arguments);try{if(String(u&&u.url||u).indexOf('league.json')>=0)p.then(function(r){if(r&&r.ok)try{localStorage.setItem('unranked-lg-ts',String(Date.now()));}catch(e){}}).catch(function(){});}catch(e){}return p;};}catch(e){}})();
+function _lgUpd(){var t=0;try{t=+localStorage.getItem('unranked-lg-ts')||0;}catch(e){}if(!t)return navigator.onLine===false?'Offline':'';var d=new Date(t),n=new Date();
+  var hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);var day=d.toDateString()===n.toDateString()?'today '+hm:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+hm;return (navigator.onLine===false?'Offline · last updated ':'Updated ')+day;}
+(function(){var _o=openMyLog;openMyLog=function(){var r=_o.apply(this,arguments);try{if(profilePage!=='compete')return r;var tp=document.querySelector('#myLogMask .lt-top');if(tp&&!tp.querySelector('.lt-upd')){var u=_lgUpd();if(u)tp.insertAdjacentHTML('beforeend','<span class="lt-upd'+(navigator.onLine===false?' off':'')+'">'+esc(u)+'</span>');}}catch(e){}return r;};})();
 </script></body></html>
