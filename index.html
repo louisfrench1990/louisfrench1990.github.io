@@ -13859,4 +13859,38 @@ function _trTitle(s){return String(s||'').toLowerCase().replace(/(^|[\s+\-&(\/])
     var done=false;try{done=!!(LOG[ds]&&LOG[ds].pieces&&Object.keys(LOG[ds].pieces).length);}catch(e){}var isT=ds===todayStr();var on=isT?'todayLog()':'openLog(&#39;'+ds+'&#39;)';
     tw.insertAdjacentHTML('beforeend','<div class="today-log tr-freelog">'+(done?'<button class="btn-primary td-done" onclick="'+on+'">✓ Logged — view or edit</button>':'<button class="btn-primary" onclick="'+on+'">'+(isT?'Log your workout':'Log this day')+'</button>')+'<p>'+(closed?'Trained anyway? Log it here.':'Log what you did today, whatever it was.')+'</p></div>');ch=true;}
   return ch?d.innerHTML:h;}catch(e){return h;}};})();
+</script><style>/* one font: every button uses the app font unless it sets its own */
+button{font-family:inherit}
+/* headings: big page titles in the display face, section headers Inter 17/700 */
+.bn-h1,.pv-h1{font-family:var(--disp)!important;font-weight:400!important;font-size:38px!important;letter-spacing:.01em;text-transform:uppercase;line-height:1!important;margin:4px 0 10px!important}
+.bn-sh b,.pv-sh b,.tr-sh b{font-size:17px!important;font-weight:700!important}
+.bn-sh span,.pv-sh span,.tr-sh span,.bn-lk2,.pv-lk{font-size:12px}
+.bn-kick,.pv-k,.tr-xh span,.rc2-k,.bnr-meta{letter-spacing:.14em}
+/* nothing under 10px in our own UI */
+.bn-lk b,.bn-lk em,.bn-lt,.bn-nxt span,.bn-nxt small,.bn-req,.bn-tag,.bn-chip,.pv-bw span,.pv-day span{font-size:10px!important}
+.bn-nxt button{font-size:11px!important}
+/* buttons: one primary, one secondary */
+#myLogMask .btn-primary,.hx-panel .hx-upd,.bn-done,.bnr-go{min-height:52px;border-radius:14px!important;font-size:15px!important;font-weight:800!important}
+.pv-log,.bn-big-btn,.bn-sec,.pv-sharebtn,.bnr-pin,#myLogMask .sh-btn{min-height:48px;border-radius:14px!important;font-size:15px!important;font-weight:700!important}
+.lg-btns .btn-primary,.lg-btns .lg-sec{min-height:48px}
+.pv-nolg>.lg-btn{display:none!important}
+.tr-tabs,.cmp-tabs,.bn-tabs,.pv-tabs{display:flex!important;grid-template-columns:none!important;gap:22px;padding:6px 2px 0!important;margin:0 0 14px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.06)!important;background:var(--bg,#121118)!important;position:sticky;top:0;z-index:8}
+#myLogMask .mlbody>.bn-tabs,.pv-wrap>.pv-tabs{margin:0 14px 14px!important;padding-left:2px!important}
+.tr-tabs>button,.cmp-tabs>button,.bn-tabs>button,.pv-tabs>button{flex:0 0 auto;border:0!important;background:none!important;padding:6px 0 12px!important;margin:0!important;font-family:inherit!important;font-size:22px!important;font-weight:800!important;letter-spacing:-.01em!important;text-transform:none!important;color:#6f6c7a!important;position:relative;border-radius:0!important;box-shadow:none!important}
+.tr-tabs>button.on,.cmp-tabs>button.on,.bn-tabs>button.on,.pv-tabs>button.on{color:#fff!important}
+.tr-tabs>button.on:after,.cmp-tabs>button.on:after,.bn-tabs>button.on:after,.pv-tabs>button.on:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:#ff2d87}
+.tr-tabs>button small{font-size:12px!important;vertical-align:middle;background:rgba(255,45,135,.2)!important;color:#ff7fb0!important}
+#myLogMask .mlbody>.bn-tabs,.pv-wrap>.pv-tabs{margin:0 -14px 14px!important;padding:6px 16px 0!important}
+.pv-wrap>.pv-tabs{margin-top:-2px!important}
+.tr-tabs,.cmp-tabs,.bn-tabs,.pv-tabs{background:#15151d!important}
+.today-wrap .tr-tabs,.cmp-tabs{margin:0 -14px 14px!important;padding:6px 16px 0!important}
+#myLogMask .mlbody>.bn-tabs{margin:0 0 14px!important;padding:6px 16px 0!important}
+</style><script>/* ===== v117 (2027-01-02): polish after the audit. Progress no longer builds the old page's heavy blocks before replacing it. ===== */
+(function(){try{var _r=pgRecordsHTML,_d=pgDevHTML;pgRecordsHTML=function(){return profilePage==='vault'?'':_r.apply(this,arguments);};pgDevHTML=function(){return profilePage==='vault'?'':_d.apply(this,arguments);};}catch(e){}})();
+(function(){try{var _p=progressChartsHTML;progressChartsHTML=function(){if(profilePage==='vault'&&!_pvLogsNow)return '';return _p.apply(this,arguments);};}catch(e){}})();
+var _pvLogsNow=0;(function(){try{var _l=_pvLogsHTML;_pvLogsHTML=function(){_pvLogsNow=1;try{return _l.apply(this,arguments);}finally{_pvLogsNow=0;}};}catch(e){}})();
+(function(){try{var _l=_pvLogsHTML;_pvLogsHTML=function(){var h=_l.apply(this,arguments);try{var d=document.createElement('div');d.innerHTML=h;[].forEach.call(d.querySelectorAll('.pv-lg .xpp,.pv-lg .vlvl,.pv-lg .rc-open'),function(x){x.remove();});return d.innerHTML;}catch(e){return h;}};}catch(e){}})();
+(function(){var _o=openMyLog;openMyLog=function(){var r=_o.apply(this,arguments);try{var b=document.querySelector('#myLogMask .mlbody');if(b)b.classList.toggle('pv-nolg',profilePage==='vault'&&(_pvT!=='week'||!!_pvSub||!!_pvDet));}catch(e){}return r;};})();
+// Train: Class | Extras sits above the workout card, where you see it first
+(function(){var _b=buildTodayHTML;buildTodayHTML=function(){var h=_b.apply(this,arguments);try{if(h.indexOf('tr-tabs')<0)return h;var d=document.createElement('div');d.innerHTML=h;var t=d.querySelector('.tr-tabs'),hx=d.querySelector('.hx');if(t&&hx&&hx.parentNode){hx.parentNode.insertBefore(t,hx);return d.innerHTML;}}catch(e){}return h;};})();
 </script></body></html>
