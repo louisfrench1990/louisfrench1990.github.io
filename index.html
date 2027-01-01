@@ -12958,4 +12958,53 @@ function _lpDivLabels(P){var h=_lp3(P)||(typeof LGC!=='undefined'&&LGC&&_lp3(LGC
   try{var own={};(P.teams||[]).forEach(function(t){lpMembers(t).forEach(function(x){var k=_lpNameKey(x.n);(own[k]=own[k]||[]).push(t);});});
     Object.keys(own).forEach(function(k){var ts=own[k];if(ts.length<2)return;ts.forEach(function(t){var was=before[t.id];if(!was)return;if(was.some(function(x){return _lpNameKey(x.n)===k;}))return;_lpSetTrio(t,was);});});}catch(e){}
   return n;};})();
+</script><style>.lp-tmm i{color:var(--dim,#9a9aa8)!important;font-style:normal}
+.lp-tmm{border-color:var(--line,#2a2a33)!important;color:var(--txt,#fff)!important}
+.lp-opts{margin-top:10px}
+.lp-opts summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--dim,#9a9aa8);list-style:none;padding:6px 0}
+.lp-opts summary::-webkit-details-marker{display:none}
+.lp-opts summary:after{content:" ›"}
+.lp-opts[open] summary:after{content:" ⌄"}
+.lp-opts .lg-sec{width:100%;margin-top:8px}
+.lp-apps.lp-apps2{display:block;margin:10px 0 0;padding:0;border:0;background:none;font-size:13px;color:var(--txt,#fff)}
+.lp-apps.lp-apps2 span{display:inline;color:var(--dim,#9a9aa8);font-size:12px;border:0;padding:0;background:none}
+.lp-yours{margin-left:8px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ff3d8b}
+.lg-row .lp-slot{margin-left:6px;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--dim,#9a9aa8);border:1px solid var(--line,#2a2a33);border-radius:999px;padding:1px 6px;vertical-align:middle}
+.lp-pool.lp-pool-empty{padding-top:4px}
+.lp-tmms .lp-tmm:not(.ok){border-color:var(--line,#2a2a33)!important;color:var(--txt,#fff)!important}
+.lp-pool.lp-pool-empty{border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
+</style><script>/* ===== v109 (1 Jan 2027, Ash: "Compete looks a bit messy — Sunday night this has to look legit"). Compete polish:
+   banner says week 1 is live once it drops · the old "everyone needs 2 of 6 or −3" line and the 0/2 counters go (no penalty this season)
+   · rating re-send + captaincy move into a small "Club options" · appearances as one clean line · divisions in order 1, 2, 3 with
+   "your division" marked · pairs show "slot open" again · an empty athlete pool disappears (Club of the Year stays).
+   Also: if the app password changes, the login screen now shows straight away (it used to sit on a blank page until a reload). ===== */
+function _lpPolishDOM(h){try{var d=document.createElement('div');d.innerHTML=h;var P=null;try{P=lpP();}catch(e){}
+  // team card
+  [].forEach.call(d.querySelectorAll('.lp-tm em'),function(e){e.innerHTML=e.innerHTML.replace(/\s*Any 2 of you do each workout; everyone needs \d+ of the \d+ weeks or the team loses \d+ points each\.?/,' Any 2 of you do each workout.');});
+  [].forEach.call(d.querySelectorAll('.lp-tmm i'),function(i){var m=/^(\d+)\/\d+$/.exec(i.textContent.trim());if(m)i.textContent=m[1]+' played';});
+  var tm=d.querySelector('.lp-tm');if(tm&&!tm.querySelector('.lp-opts')){var bs=[].slice.call(tm.querySelectorAll('.lp-rerate,.lp-capgo'));if(bs.length){var o=document.createElement('details');o.className='lp-opts';o.innerHTML='<summary>Club options</summary>';bs.forEach(function(b){o.appendChild(b);});var jk=tm.querySelector('.lp-jkst');if(jk&&jk.nextSibling)tm.insertBefore(o,jk.nextSibling);else tm.appendChild(o);}}
+  var ap=d.querySelector('.lp-apps');if(ap&&!ap.classList.contains('lp-apps2')){var bb=ap.querySelector('b');var n=(/(\d+)/.exec(bb?bb.textContent:'')||[0,0])[1];ap.className='lp-apps lp-apps2';ap.innerHTML='Your appearances: <b>'+n+'</b><span> · 4 in a season = Squad Player card · every week = Ever-present</span>';}
+  // divisions in order, your division marked
+  var dv=d.querySelector('.lp-divs');if(dv){var blocks=[].slice.call(dv.querySelectorAll(':scope > .lg-div'));var num=function(b){var m=/Division\s+(\d)/.exec((b.querySelector('.lg-dh')||{}).textContent||'');return m?+m[1]:9;};
+    if(blocks.length>1){var anchor=blocks[0].previousSibling;blocks.slice().sort(function(a,b){return num(a)-num(b);}).forEach(function(b){dv.appendChild(b);});
+      var after=[].slice.call(dv.children).filter(function(c){return blocks.indexOf(c)<0&&c.compareDocumentPosition(blocks[0])&Node.DOCUMENT_POSITION_PRECEDING;});after.forEach(function(c){dv.appendChild(c);});}
+    blocks.forEach(function(b){if(b.querySelector('.lg-row.me')){var dh=b.querySelector('.lg-dh');if(dh&&!dh.querySelector('.lp-yours'))dh.insertAdjacentHTML('beforeend','<i class="lp-yours">your division</i>');}});
+    // pairs: slot open
+    [].forEach.call(dv.querySelectorAll('.lg-row'),function(r){var w=r.querySelector('.lp-who');if(!w||r.querySelector('.lp-slot'))return;if(w.querySelectorAll('.lp-mr').length===2){w.insertAdjacentHTML('beforeend','<i class="lp-slot">slot open</i>');}});}
+  // empty pool: hide the header + line, keep Club of the Year
+  var pl=d.querySelector('.lp-pool');if(pl){var ph=pl.querySelector('.lp-ph');if(ph&&/empty/i.test(ph.textContent)&&!pl.querySelector('.lp-pr,.lp-pa,.lp-prow,button.lp-pick')){var p=ph.nextElementSibling;ph.remove();if(p&&p.tagName==='P')p.remove();pl.classList.add('lp-pool-empty');}}
+  return d.innerHTML;}catch(e){return h;}}
+(function(){var _ph=pairsHTML;pairsHTML=function(){return _lpPolishDOM(_ph.apply(this,arguments));};})();
+(function(){if(typeof leagueHTML!=='function')return;var _l=leagueHTML;leagueHTML=function(){var h=_l.apply(this,arguments);try{var P=lpP();
+  if(P&&h.indexOf('lg-soon')>=0&&new Date()>=lpDates(P,1).rel)h=h.replace(/Week 1’s workout drops [^.<]*\./,'Week 1’s workout is live below. Captains: challenge picks close Monday 9pm.');}catch(e){}return _lpPolishDOM(h);};})();
+
+// password changed: show the login screen with a clear note (local data is never touched)
+(function(){var had=false;try{had=!!localStorage.getItem('unranked-pw');}catch(e){}var tries=0;var t=setInterval(function(){tries++;if(tries>60){clearInterval(t);return;}try{
+  if(typeof unlocked!=='undefined'&&unlocked){clearInterval(t);return;}var now=localStorage.getItem('unranked-pw');
+  if(now){had=true;return;}
+  var g=document.getElementById('betaGate');if(had&&g&&g.style.display==='none'){clearInterval(t);g.style.display='flex';try{betaGateInit();}catch(e){}
+    var er=document.getElementById('betaGateErr');if(er)er.textContent='The app password has changed. Ask your coach for the new one. Everything on this phone is safe.';}}catch(e){}},250);})();
+
+// banner text after the drop (the banner paragraph is rewritten by the text-fix pass, so the swap goes in there too)
+(function(){try{var e=[];Object.defineProperty(e,0,{get:function(){try{var P=lpP();if(P&&new Date()>=lpDates(P,1).rel)return 'Week 1’s workout drops Sunday 3 January, 7pm.';}catch(x){}return '\u0000never';}});e[1]='Week 1’s workout is live below. Captains: challenge picks close Monday 9pm.';TXT_FIX.push(e);}catch(e){}})();
 </script></body></html>
