@@ -13289,7 +13289,7 @@ function _trSplit(h){try{if(h.indexOf('tr-tabs')>=0)return h;var d=document.crea
   cls.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>Class plan</b><span>'+nv+' block'+(nv===1?'':'s')+' · tap for the work</span></div>');cls.appendChild(plan);
   var log=tw.querySelector('.today-log');if(log)cls.appendChild(log);
   if(rec.length||ath.length)cls.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>End of class</b><span>Optional training</span></div><button class="tr-go" onclick="trTab(&#39;extras&#39;)"><i>⚡</i><span><b>Your extras</b><em>'+[rec.length?'Stretch':'',ath.length?'athlete programme':''].filter(Boolean).join(' + ')+'</em></span><i>›</i></button>');
-  if(rc){var t=rc.querySelector('b'),e=rc.querySelector('em');cls.insertAdjacentHTML('beforeend','<button class="tr-rc" onclick="goNav(&#39;vault&#39;)"><i>📊</i><span><b>'+(t?esc(t.textContent.split(':')[0])+' recap':'Your month')+'</b><em>'+(t?esc((t.textContent.split(':')[1]||'').trim()):'')+(e?' · '+esc(e.textContent):'')+'</em></span><i>Progress ›</i></button>');}
+  if(rc){var t=rc.querySelector('b'),e=rc.querySelector('em');cls.insertAdjacentHTML('beforeend','<button class="tr-rc" onclick="goNav(&#39;vault&#39;);try{pvTab(&#39;month&#39;)}catch(e){}"><i>📊</i><span><b>'+(t?esc(t.textContent.split(':')[0])+' recap':'Your month')+'</b><em>'+(t?esc((t.textContent.split(':')[1]||'').trim()):'')+(e?' · '+esc(e.textContent):'')+'</em></span><i>Progress ›</i></button>');}
   // extras pane
   ext.insertAdjacentHTML('beforeend','<div class="tr-xh"><span>Optional training · '+esc(dl)+'</span><b>Your extras</b><em>Add these after class, or train them separately.</em></div>');
   if(rec.length){ext.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>Recovery</b><span>'+rec.length+' block'+(rec.length===1?'':'s')+'</span></div>');var g=document.createElement('div');g.className='tr-grp tr-rec v85-exbox';rec.forEach(function(r){g.appendChild(r);});ext.appendChild(g);}
@@ -13318,4 +13318,253 @@ window.closeRecover=function(){var m=document.getElementById('recMask');if(m)m.c
 (function(){try{var nav=document.getElementById('anav');if(!nav||nav.querySelector('[data-nav="recover"]'))return;var b=document.createElement('button');b.className='anav-b';b.setAttribute('data-nav','recover');b.setAttribute('onclick','openRecover()');
   b.innerHTML='<span class="ai"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M7 21l5-8 5 8M5 10l7 1 7-1"/></svg></span>Recover';
   var tr=nav.querySelector('[data-nav="today"]');if(tr&&tr.nextSibling)nav.insertBefore(b,tr.nextSibling);else nav.appendChild(b);}catch(e){}})();
+</script><style>.pv-wrap{padding:0 14px 28px;display:flex;flex-direction:column;gap:0}
+.pv-tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);margin:0 -14px 14px;background:var(--bg,#121118);border-bottom:1px solid var(--line,#2a2a33)}
+.pv-tab{background:none;border:0;border-bottom:3px solid transparent;padding:12px 4px 10px;font-size:16px;font-weight:700;color:var(--dim,#9a9aa8);cursor:pointer}
+.pv-tab.on{color:#ff3d8b;border-bottom-color:#ff3d8b}
+.pv-per{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin:0 0 12px;text-align:center}
+.pv-per div{display:flex;flex-direction:column;gap:2px}.pv-per b{font-size:19px;font-weight:800;color:var(--txt,#fff);letter-spacing:.01em}.pv-per span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim,#9a9aa8)}
+.pv-ser{grid-template-columns:1fr}
+.pv-nav{background:none;border:0;color:#ff3d8b;font-size:28px;line-height:1;padding:4px;cursor:pointer}.pv-nav:disabled{color:var(--dim,#9a9aa8);opacity:.35}
+.pv-hero{display:block;width:100%;text-align:left;padding:16px 16px 14px;border-radius:18px;border:1px solid rgba(255,61,139,.42);background:radial-gradient(120% 120% at 100% 0%,rgba(255,61,139,.14),transparent 60%),linear-gradient(160deg,#241826,#17141d);color:var(--txt,#fff);margin:0 0 6px}
+button.pv-hero{cursor:pointer}
+.pv-k{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ff5c9d;margin-bottom:6px}.pv-kg{color:#3ecf8e}.pv-kp{color:#c48cff}
+.pv-hrow,.pv-two>div{display:flex;align-items:center;gap:14px}
+.pv-big{font-family:var(--disp);font-size:64px;line-height:.9;color:#fff;font-weight:400}.pv-big small{font-size:.75em;color:#fff}.pv-gold{color:#ffc23b}.pv-ov{font-size:72px}
+.pv-hl{display:flex;flex-direction:column;gap:3px;font-size:18px;font-weight:700;line-height:1.15}.pv-hl em{font-style:normal;font-size:13px;font-weight:500;color:var(--dim,#9a9aa8)}
+.pv-hl strong{font-size:14px;font-weight:700}.up{color:#3ecf8e!important}.dn{color:#ff8a8a!important}
+.pv-two{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center}.pv-two>div:last-child .pv-big{font-size:48px}
+.pv-div{width:1px;align-self:stretch;background:rgba(255,61,139,.35)}
+.pv-segs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 12px}.pv-segs i{height:10px;border-radius:99px;background:rgba(255,255,255,.12)}.pv-segs i.on{background:#ff3d8b}
+.pv-msg{font-size:16px;font-weight:700}.pv-sub{font-size:13px;color:var(--dim,#9a9aa8);margin-top:6px;line-height:1.4}
+.pv-sh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 8px;gap:8px}.pv-sh b{font-size:17px;color:var(--txt,#fff)}.pv-sh span{font-size:12px;color:var(--dim,#9a9aa8)}
+.pv-lk{background:none;border:0;padding:0;color:var(--dim,#c3c3cf);font-size:13px;font-weight:600;cursor:pointer}
+.pv-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.pv-day{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 7px;border-radius:12px;border:1px solid var(--line,#2a2a33);background:rgba(255,255,255,.03);color:var(--txt,#fff);cursor:pointer}
+.pv-day span{font-size:10px;font-weight:700;color:var(--dim,#9a9aa8)}.pv-day b{font-size:16px}.pv-day i{width:6px;height:6px;border-radius:50%;background:transparent}
+.pv-day.has{border-color:rgba(255,61,139,.55);background:rgba(255,61,139,.12)}.pv-day.has i{background:#ff3d8b}.pv-day.today{box-shadow:inset 0 0 0 2px #ff3d8b}.pv-day.fut{opacity:.45}.pv-day.sel{background:rgba(255,61,139,.3)}
+.pv-hint{font-size:12px;color:var(--dim,#9a9aa8);margin:6px 2px 0}
+.pv-cal{margin-top:10px}
+.pv-card{border:1px solid var(--line,#2a2a33);border-radius:16px;background:rgba(255,255,255,.03);padding:12px 14px}
+.pv-empty{font-size:14px;color:var(--dim,#9a9aa8);line-height:1.45}
+.pv-bars{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.pv-bw{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pv-bw em{font-style:normal;font-size:12px;font-weight:700;color:var(--txt,#fff)}.pv-bx{position:relative;width:100%;height:88px;display:flex;align-items:flex-end;justify-content:center}.pv-bx:after{content:'';position:absolute;left:-3px;right:-3px;bottom:var(--t);border-top:1px dashed rgba(255,255,255,.28)}.pv-bx i{display:block;width:70%;border-radius:6px 6px 3px 3px;background:#8e5cff}
+.pv-bw.hit .pv-bx i{background:#b07bff}.pv-bw.cur .pv-bx i{background:#ff3d8b}.pv-bw span{font-size:10px;color:var(--dim,#9a9aa8);white-space:nowrap}
+
+.pv-fn{font-size:11px;color:var(--dim,#9a9aa8);margin-top:6px}
+.pv-list{display:flex;flex-direction:column;gap:10px}
+.pv-row{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;width:100%;padding:14px;border-radius:16px;border:1px solid var(--line,#2a2a33);background:rgba(255,255,255,.03);text-align:left;color:var(--txt,#fff);cursor:pointer}
+.pv-row.on{border-color:rgba(255,61,139,.5)}
+.pv-ic{width:26px;height:26px;color:#b07bff}.pv-ic svg{width:26px;height:26px}
+.pv-rt{display:flex;flex-direction:column;gap:3px;min-width:0}.pv-rt b{font-size:16px}.pv-rt em{font-style:normal;font-size:13px;color:var(--dim,#9a9aa8)}
+.pv-row>i,.pv-pr>i,.pv-dr>i,.pv-focus>i{font-style:normal;font-size:22px;color:var(--dim,#9a9aa8)}
+.pv-wrap .xpp{margin:0}
+
+.pv-rw{border-color:rgba(176,123,255,.4);background:linear-gradient(160deg,#211a2b,#17141d);margin-top:18px}.pv-rwb{display:block;font-size:22px;font-weight:800;margin-bottom:2px}.pv-rw em{font-style:normal;font-size:13px;color:var(--dim,#9a9aa8)}
+.pv-btns{display:flex;gap:12px;align-items:center;margin-top:12px}.pv-sharebtn{flex:1;padding:11px;border-radius:12px;border:1px solid rgba(255,61,139,.5);background:rgba(255,61,139,.12);color:#ff5c9d;font-weight:700;font-size:15px;cursor:pointer}
+.pv-stats{padding:4px 14px}
+.pv-st{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line,#2a2a33)}.pv-st:first-child{border-top:0}
+.pv-stl{display:flex;flex-direction:column;gap:6px;min-width:0}.pv-stl b{font-size:16px}.pv-stl em{font-style:normal;font-size:12px;color:var(--dim,#9a9aa8)}
+.pv-stb{display:block;height:9px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;max-width:230px}.pv-stb i{display:block;height:100%;border-radius:99px}
+.pv-str{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:64px}.pv-str b{font-size:17px;font-variant-numeric:tabular-nums}.pv-str em{font-style:normal;font-size:13px;font-weight:700;color:var(--dim,#9a9aa8)}.pv-na{color:var(--dim,#9a9aa8)}
+.pv-focus{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid rgba(62,207,142,.45);background:linear-gradient(160deg,#15241d,#141a17);color:var(--txt,#fff);cursor:pointer;margin-bottom:10px}
+.pv-focus .pv-k{grid-column:1/-1;margin-bottom:2px}.pv-focus b{font-size:20px}.pv-focus em{grid-column:1;font-style:normal;font-size:13px;color:var(--dim,#9a9aa8);margin-top:3px}.pv-focus>i{grid-row:2/4;grid-column:2}
+.pv-f0{cursor:default}
+.pv-due{margin-bottom:10px;padding:6px 14px}.pv-dh{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffc23b;padding:8px 0 4px}.pv-dh span{letter-spacing:0;text-transform:none;font-weight:600;color:var(--dim,#9a9aa8)}
+.pv-dr{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line,#2a2a33);padding:10px 0;color:var(--txt,#fff);cursor:pointer}.pv-dr:first-of-type{border-top:0}.pv-dr b{font-size:15px}.pv-dr em{grid-column:1;font-style:normal;font-size:12px;color:var(--dim,#9a9aa8)}.pv-dr i{grid-row:1/3;grid-column:2;align-self:center}
+.pv-more{margin-top:12px;border:1px solid var(--line,#2a2a33);border-radius:16px;padding:10px 14px}.pv-more summary{cursor:pointer;font-weight:700;font-size:15px}
+.pv-back{background:none;border:0;padding:0;margin:0 0 4px;color:#ff5c9d;font-size:17px;font-weight:700;cursor:pointer;text-align:left}
+.pv-h1{font-size:34px;font-weight:800;margin:2px 0 2px;color:var(--txt,#fff);line-height:1.05}.pv-p{font-size:14px;color:var(--dim,#9a9aa8);margin:0 0 12px}
+.pv-prs{padding:2px 14px}
+.pv-pr{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:10px;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--line,#2a2a33);padding:12px 0;text-align:left;color:var(--txt,#fff);cursor:pointer}
+.pv-pr:first-child{border-top:0}.pv-d{font-size:12px;color:var(--dim,#9a9aa8);min-width:44px}.pv-n{font-size:15px;font-weight:600;display:flex;flex-direction:column;gap:2px;min-width:0}.pv-n small{font-size:12px;font-weight:500;color:var(--dim,#9a9aa8)}
+.pv-pr b{font-size:16px;font-variant-numeric:tabular-nums}.pv-pr em{font-style:normal;font-size:12px;font-weight:700;color:var(--dim,#9a9aa8)}
+.pv-pr span.pv-n:first-child{grid-column:1/3}
+.pv-pb{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px}.pv-pb .pv-big{display:block;font-size:66px;margin:2px 0 6px}.pv-pb strong{font-size:16px}
+.pv-pbr{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;padding-bottom:6px}.pv-pbr span{font-size:13px;color:var(--dim,#9a9aa8)}.pv-pbr b{font-size:17px}.pv-pbr em{font-style:normal;font-size:12px;color:var(--dim,#9a9aa8)}
+.pv-chart svg{width:100%;height:auto;display:block}.pv-chart polyline{fill:none;stroke:#ff3d8b;stroke-width:2.5;stroke-linejoin:round}.pv-chart circle{fill:#ff3d8b}
+.pv-gr line{stroke:rgba(255,255,255,.1)}.pv-gr text,.pv-xl text{fill:var(--dim,#9a9aa8);font-size:10px}
+.pv-hist{padding:2px 14px}.pv-hr{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line,#2a2a33)}.pv-hr:first-child{border-top:0}
+.pv-hr span{font-size:15px;color:var(--dim,#c3c3cf);display:flex;flex-direction:column;gap:1px}.pv-hr small{font-size:11px;color:var(--dim,#9a9aa8)}.pv-hr em{font-style:normal;font-size:12px;font-weight:800;color:#3ecf8e}.pv-hr b{font-size:17px;min-width:70px;text-align:right;font-variant-numeric:tabular-nums}
+.pv-log{width:100%;margin-top:16px;padding:14px;border-radius:14px;border:1px solid rgba(255,61,139,.5);background:rgba(255,61,139,.1);color:#ff5c9d;font-size:17px;font-weight:700;cursor:pointer}
+.pv-lg .pgc-wrap{display:grid;gap:10px}
+.pv-old .pv-stb i{opacity:.3}.pv-old .pv-stl b{color:var(--dim,#c3c3cf)}
+.pv-fm{margin:0 0 12px;border:1px solid var(--line,#2a2a33);border-radius:16px;background:rgba(255,255,255,.03)}.pv-fm summary{list-style:none;display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 14px;cursor:pointer}.pv-fm summary::-webkit-details-marker{display:none}.pv-fm summary b{font-size:15px}.pv-fm summary span{font-size:13px;color:#3ecf8e;font-weight:700}.pv-fm summary i{font-style:normal;color:var(--dim,#9a9aa8);font-size:20px;transition:transform .15s}.pv-fm[open] summary i{transform:rotate(90deg)}.pv-fm .fm-wrap{padding:0 10px 10px}
+.pv-two{grid-template-columns:1fr auto 1fr}
+</style><script>
+/* ===== v114 (2027-01-02): Progress rebuilt around three questions (Ash, from his mock-ups + Claude review).
+   Tabs Week · Month · Season. Week = consistency (3-day target, week strip that opens the calendar, 8-week trend, latest gains).
+   Month = training days + PRs + benchmark history + calendar + recap/share; in the first week of a month with nothing logged it opens on last month.
+   Season = five stats, change shown ONLY for stats retested this season (start-of-season rating worked out with today's scoring),
+   retests due, a suggested focus from recently tested stats, test history. Tap any result for its own page (best, chart, history).
+   Never compares an unfinished week/month as a drop; missing data = "not logged". ===== */
+var _pvT='week',_pvW=0,_pvM=null,_pvSub='',_pvDet='',_pvCal=0,_pvFrom='';
+function _pvDs(d){return dstr(d);}
+function _pvShort(ds){try{return new Date(ds+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});}catch(e){return ds;}}
+function _pvLong(ds){try{return new Date(ds+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}catch(e){return ds;}}
+function _pvDays(){var o={};try{logDates().forEach(function(d){o[d]=1;});}catch(e){}return o;}
+function _pvWkDays(mon,L){var n=0;for(var i=0;i<7;i++){var d=new Date(mon);d.setDate(d.getDate()+i);if(L[_pvDs(d)])n++;}return n;}
+function _pvMonDefault(){var t=new Date(todayStr()+'T12:00:00');var y=t.getFullYear(),m=t.getMonth();var R={sessions:0};try{R=recapData(y,m);}catch(e){}
+  if(t.getDate()<=7){var p=new Date(y,m-1,1);var P={sessions:0};try{P=recapData(p.getFullYear(),p.getMonth());}catch(e){}if(P.sessions)return {y:p.getFullYear(),m:p.getMonth(),last:1};}return {y:y,m:m};}
+function _pvStatIds(m){var ids=(m.rows||[]).map(function(r){return r.id;}).filter(function(id){return id&&id!=='total'&&id!=='foils';});return ids;}
+function _pvStatHas(m,id){if(m.a.key==='gymnast')return /^(gy_|sl_|ex_)/.test(id);return _pvStatIds(m).indexOf(id)>=0;}
+function _pvHist(){var o=[];[ATH,CRD].forEach(function(S){(S.h||[]).forEach(function(e){if(e&&e.id&&e.d&&e.v!=null&&e.v!=='')o.push(e);});});return o;}
+function _pvStatOf(id){try{var A=heroModel().A;for(var i=0;i<A.length;i++)if(_pvStatHas(A[i],id))return A[i].a;}catch(e){}return null;}
+// last season's ratings, worked out with TODAY's scoring (a season card only counts that season's tests)
+function _pvPrevModel(){var Y=seasonYear();try{if(typeof withSeason!=='function')return null;return withSeason(Y-1,function(){_noSeason=true;try{return heroModel();}finally{_noSeason=false;}});}catch(e){return null;}}
+function _pvSeason(){var ss=_v85SeasonStart();var H=heroModel();var H0=_pvPrevModel();var h=_pvHist();
+  var A=H.A.map(function(m,i){var mine=h.filter(function(e){return _pvStatHas(m,e.id);});var last='';mine.forEach(function(e){if(e.d>last)last=e.d;});var re=mine.some(function(e){return e.d>=ss;});
+    var m0=H0&&H0.A[i]?H0.A[i]:null;var r0=m0?m0.rating:null;var cnt=function(x){return x?(x.rows||[]).filter(function(r){return r.id!=='total'&&r.id!=='foils'&&r.sc!=null;}).length:0;};var n1=cnt(m),n0=cnt(m0);var part=m.rating!=null&&r0!=null&&n1<n0;return {m:m,key:m.a.key,name:m.a.name,r:m.rating,r0:r0,re:re,last:last,age:last?_daysSince(last):9999,part:part,n1:n1,n0:n0};});
+  return {ss:ss,H:H,H0:H0,A:A};}
+function _pvNm(id){var n=id;try{n=_pgName(id);}catch(e){}if(n===id){try{GF.forEach(function(F){F.r.forEach(function(r){if(r[0]===id)n=r[1];});});}catch(e){}}if(n===id&&/^gy_/.test(id))n=id.slice(3).replace(/_/g,' ');return n;}
+function _pvRecs(){try{return pgRecords();}catch(e){return [];}}
+function _pvGain(x){if(x.first)return '<em>first result</em>';var u=_pgUnit(x.id);var g=Math.round(x.gain*10)/10;return '<em class="up">'+(x.low?'−'+g+'s':'+'+g+(u==='kg'?' kg':(u==='cm'?' cm':(u==='m'?' m':(u==='reps'?(g===1?' rep':' reps'):'')))))+'</em>';}
+function _pvRow(ic,t,sub,on,cls){return '<button class="pv-row'+(cls?' '+cls:'')+'" onclick="'+on+'"><span class="pv-ic">'+ic+'</span><span class="pv-rt"><b>'+t+'</b><em>'+sub+'</em></span><i>›</i></button>';}
+var PV_IC={tro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',
+  bar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+  dbl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M6 8v8M9 9v6M15 9v6M18 8v8"/></svg>',
+  tgt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>'};
+window.pvTab=function(k){_pvT=k;_pvSub='';_pvDet='';_pvCal=0;_pvRender(1);};
+window.pvWk=function(d){_pvW=Math.max(0,_pvW+d);_pvCal=0;_pvRender();};
+window.pvMo=function(d){var c=_pvM||_pvMonDefault();var n=new Date(c.y,c.m+d,1);var t=new Date(todayStr()+'T12:00:00');if(n>new Date(t.getFullYear(),t.getMonth(),1))return;_pvM={y:n.getFullYear(),m:n.getMonth()};_pvCal=0;_pvRender();};
+window.pvSub=function(k){_pvFrom=_pvSub;_pvSub=k;_pvDet='';_pvRender(1);};
+window.pvDet=function(id){_pvDet=id;_pvRender(1);};
+window.pvBack=function(){if(_pvDet){_pvDet='';}else{_pvSub='';}_pvRender(1);};
+window.pvCal=function(ds,y,m){var t=new Date(todayStr()+'T12:00:00');if(ds){var d=new Date(ds+'T12:00:00');y=d.getFullYear();m=d.getMonth();calSel=ds;_pvCal=1;}else{_pvCal=_pvCal?0:1;calSel='';}
+  if(y!=null)calOffset=(t.getFullYear()-y)*12+(t.getMonth()-m);else calOffset=0;_pvRender();};
+window.pvTest=function(id){var a=_pvStatOf(id);var pg='athlete';try{var r=null;heroModel().A.forEach(function(m){(m.rows||[]).forEach(function(x){if(x.id===id)r=x;});});if(r&&r.page)pg=r.page;else if(a&&a.key==='gymnast')pg='skills';}catch(e){}
+  try{goNav('home');setProfTab(pg);}catch(e){try{goNav('home');}catch(x){}}};
+function _pvRender(top){try{var b=document.querySelector('#myLogMask .mlbody');if(!b||profilePage!=='vault')return;b.innerHTML=pvHTML();if(top)b.scrollTop=0;if(top)window.scrollTo(0,0);}catch(e){try{console.log('v114',e);}catch(x){}}}
+
+function pvHTML(){var tabs='<div class="pv-tabs">'+[['week','Week'],['month','Month'],['season','Season']].map(function(t){return '<button class="pv-tab'+(_pvT===t[0]?' on':'')+'" onclick="pvTab(&#39;'+t[0]+'&#39;)">'+t[1]+'</button>';}).join('')+'</div>';
+  var body='';try{if(_pvDet)body=_pvDetHTML(_pvDet);else if(_pvSub==='prs')body=_pvPrsHTML();else if(_pvSub==='bench')body=_pvBenchHTML();else if(_pvSub==='logs')body=_pvLogsHTML();
+    else if(_pvT==='month')body=_pvMonthHTML();else if(_pvT==='season')body=_pvSeasonHTML();else body=_pvWeekHTML();}catch(e){body='<p class="pg-empty">Something went wrong loading this page.</p>';try{console.log('v114',e);}catch(x){}}
+  return '<div class="pv-wrap">'+tabs+body+'</div>';}
+
+// ---------- WEEK ----------
+function _pvWeekHTML(){var L=_pvDays();var mon=_wkMon(todayStr());mon.setDate(mon.getDate()-7*_pvW);var sun=new Date(mon);sun.setDate(sun.getDate()+6);var cur=_pvW===0;
+  var n=_pvWkDays(mon,L);var pm=new Date(mon);pm.setDate(pm.getDate()-7);var prev=_pvWkDays(pm,L);var st={run:0};try{st=streakInfo();}catch(e){}
+  var head='<div class="pv-per"><button class="pv-nav" onclick="pvWk(1)" aria-label="Previous week">‹</button><div><b>'+_pvShort(_pvDs(mon))+' – '+_pvShort(_pvDs(sun))+'</b><span>'+(cur?'This week · in progress':'Completed week')+'</span></div><button class="pv-nav" onclick="pvWk(-1)"'+(cur?' disabled':'')+' aria-label="Next week">›</button></div>';
+  var fm='';if(cur){try{if(typeof _fmFull==='function'&&localStorage.getItem('unranked-fm-hide')!=='1'){var q=_fmFull();if(q){var mm=/(\d+)\/(\d+) done/.exec(q.replace(/<[^>]+>/g,''));fm='<details class="pv-fm"><summary><b>Your first month</b><span>'+(mm?mm[1]+' of '+mm[2]+' done':'')+'</span><i>›</i></summary><div class="fm-wrap fm-hist">'+q+'</div></details>';}}}catch(e){}}
+  var segs='';for(var i=0;i<3;i++)segs+='<i class="'+(i<n?'on':'')+'"></i>';
+  var msg=n>=3?('Streak week ✓'+(cur&&st.run?' · streak '+st.run+' week'+(st.run===1?'':'s'):'')):(cur?((3-n)+' more training day'+(3-n===1?'':'s')+' for a streak week'):(n?n+' training day'+(n===1?'':'s')+' this week':'Nothing logged this week'));
+  var sub=cur?('Last week: '+prev+' day'+(prev===1?'':'s')+' · week still in progress'):'Week complete';
+  var hero='<button class="pv-hero" onclick="stkExplain()"><span class="pv-k">Consistency</span><div class="pv-hrow"><b class="pv-big">'+Math.min(n,7)+'<small> / 3</small></b><span class="pv-hl">training days<em>towards your streak</em></span></div><div class="pv-segs">'+segs+'</div><div class="pv-msg">'+msg+'</div><div class="pv-sub">'+sub+'</div></button>';
+  // week strip → calendar
+  var WD=['M','T','W','T','F','S','S'],t=todayStr(),strip='';for(var j=0;j<7;j++){var d=new Date(mon);d.setDate(d.getDate()+j);var ds=_pvDs(d);
+    strip+='<button class="pv-day'+(L[ds]?' has':'')+(ds===t?' today':'')+(ds>t?' fut':'')+(_pvCal&&calSel===ds?' sel':'')+'" onclick="pvCal(&#39;'+ds+'&#39;)"><span>'+WD[j]+'</span><b>'+d.getDate()+'</b><i></i></button>';}
+  var cal='<div class="pv-sh"><b>Your week</b><button class="pv-lk" onclick="pvCal(null,'+mon.getFullYear()+','+mon.getMonth()+')">'+(_pvCal?'Hide calendar':'Calendar ›')+'</button></div><div class="pv-strip">'+strip+'</div>'
+    +(_pvCal?'<div class="pv-cal">'+buildCalendarHTML()+'</div>':'<div class="pv-hint">Tap a day to see what you did</div>');
+  // 8-week trend
+  var W=[],mx=3;for(var k=7;k>=0;k--){var m2=new Date(mon);m2.setDate(m2.getDate()-7*k);var c=_pvWkDays(m2,L);if(c>mx)mx=c;W.push({d:_pvDs(m2),n:c,cur:cur&&k===0});}
+  var first='';try{first=logDates().sort()[0]||'';}catch(e){}
+  var trend='<div class="pv-sh"><b>Training days</b><span>last 8 weeks · dashed line = 3</span></div>'+(first?'<div class="pv-card pv-trend"><div class="pv-bars">'
+    +W.map(function(w){var pre=w.d<_pvDs(_wkMon(first));return '<div class="pv-bw'+(w.cur?' cur':'')+(w.n>=3?' hit':'')+'"><em>'+(pre?'':w.n)+'</em><div class="pv-bx" style="--t:'+(3/mx*100)+'%"><i style="height:'+(pre?0:(w.n?Math.max(6,w.n/mx*100):2))+'%"></i></div><span>'+_pvShort(w.d)+'</span></div>';}).join('')+'</div>'
+    +(cur?'<div class="pv-fn">The pink bar is this week, still in progress</div>':'')+'</div>':'<div class="pv-card pv-empty">Your first logged day starts this chart. <button class="pv-lk" onclick="goNav(&#39;today&#39;)">Go to Train ›</button></div>');
+  // latest progress
+  var R=_pvRecs().filter(function(x){return !x.first;});var wkR=R.filter(function(x){return x.d>=_pvDs(mon)&&x.d<=_pvDs(sun);});var lp='';
+  if(wkR.length)lp+=_pvRow(PV_IC.tro,wkR.length+' PR'+(wkR.length===1?'':'s')+' this week',wkR.slice(0,2).map(function(x){return esc(_pvNm(x.id))+' '+esc(_pgFmt(x.id,x.v));}).join(' · '),'pvSub(&#39;prs&#39;)');
+  else if(R.length){var x=R[0];lp+=_pvRow(PV_IC.tro,'Latest PR: '+esc(_pvNm(x.id)),esc(_pgFmt(x.id,x.v))+' · '+_pvShort(x.d),'pvDet(&#39;'+x.id+'&#39;)');}
+  var wv={sets:0,total:0,sess:0};try{wv=weekVol(mon);}catch(e){}
+  lp+=_pvRow(PV_IC.dbl,'Strength & volume',(wv.sets?wv.sets+' strength set'+(wv.sets===1?'':'s')+' logged':'No strength sets logged')+' · details','openWeek('+_pvW+')');
+  var rw='';try{rw='<div class="pv-sh"><b>Rewards</b><button class="pv-lk" onclick="openShop()">Shop ›</button></div>'+xpPanelHTML();}catch(e){}
+  return head+fm+hero+cal+trend+'<div class="pv-sh"><b>Your latest progress</b></div><div class="pv-list">'+lp+'</div>'+rw;}
+
+// ---------- MONTH ----------
+function _pvMonthHTML(){var c=_pvM||_pvMonDefault();var D=recapData(c.y,c.m);var t=new Date(todayStr()+'T12:00:00');var cur=(c.y===t.getFullYear()&&c.m===t.getMonth());
+  var nd=new Date(c.y,c.m+1,0).getDate();var weeks=cur?Math.max(1,t.getDate()/7):nd/7;var per=D.sessions?Math.round(D.sessions/weeks*10)/10:0;
+  var ym=c.y+'-'+String(c.m+1).padStart(2,'0');var R=_pvRecs();var mR=R.filter(function(x){return x.d.slice(0,7)===ym&&!x.first;});var prs=mR.length+(D.prs||0);
+  var tag=cur?'This month · in progress':((!_pvM&&c.last)?'Last completed month':'Completed month');
+  var head='<div class="pv-per"><button class="pv-nav" onclick="pvMo(-1)" aria-label="Previous month">‹</button><div><b>'+esc(D.label)+'</b><span>'+tag+'</span></div><button class="pv-nav" onclick="pvMo(1)"'+(cur?' disabled':'')+' aria-label="Next month">›</button></div>';
+  var pm=recapData(new Date(c.y,c.m-1,1).getFullYear(),new Date(c.y,c.m-1,1).getMonth());
+  var note=!D.sessions?(cur?'Nothing logged yet this month. Your first session starts it.':'Nothing logged this month.'):(!cur&&pm.sessions&&D.sessions>pm.sessions?('Up from '+pm.sessions+' training days in '+MON[(c.m+11)%12]+'.'):(D.full?D.full+' streak week'+(D.full===1?'':'s')+' this month.':'Every session counts. Build from here.'));
+  var hero='<div class="pv-hero pv-mh"><span class="pv-k">'+(cur?'Your month so far':'Your month in review')+'</span><div class="pv-two"><div><b class="pv-big">'+D.sessions+'</b><span class="pv-hl">training day'+(D.sessions===1?'':'s')+'<em>'+(D.sessions?'≈'+per+' per week':'–')+'</em></span></div><div class="pv-div"></div><div><b class="pv-big pv-gold">'+prs+'</b><span class="pv-hl">personal record'+(prs===1?'':'s')+'<em>'+(mR.length?mR.length+' tested':'')+(mR.length&&D.prs?' · ':'')+(D.prs?D.prs+' in class':'')+'</em></span></div></div><div class="pv-sub">'+note+'</div></div>';
+  var perf='<div class="pv-sh"><b>Performance</b></div><div class="pv-list">'
+    +_pvRow(PV_IC.tro,'Personal records',(mR.length?mR.length+' tested PR'+(mR.length===1?'':'s')+' this month':'None tested this month')+' · view all','pvSub(&#39;prs&#39;)')
+    +_pvRow(PV_IC.bar,'Benchmark history','Compare like-for-like tests over time','pvSub(&#39;bench&#39;)')+'</div>';
+  var cons='<div class="pv-sh"><b>Consistency</b></div><div class="pv-list">'
+    +_pvRow(PV_IC.cal,'Training calendar',D.sessions+' logged day'+(D.sessions===1?'':'s')+' · open individual workouts','pvCal(null,'+c.y+','+c.m+')',_pvCal?'on':'')
+    +(_pvCal?'<div class="pv-cal">'+buildCalendarHTML()+'</div>':'')
+    +_pvRow(PV_IC.dbl,'Training breakdown','Strength sets, WODs and movement history','pvSub(&#39;logs&#39;)')+'</div>';
+  var rw='<div class="pv-hero pv-rw"><span class="pv-k pv-kp">Rewards</span><b class="pv-rwb">'+D.cards.length+' card'+(D.cards.length===1?'':'s')+' awarded</b><em>Collection progress, separate from fitness gains</em>'
+    +'<div class="pv-btns"><button class="pv-sharebtn" onclick="shareRecap('+c.y+','+c.m+')">Share '+MON[c.m]+' recap ›</button><button class="pv-lk" onclick="openRecap('+c.y+','+c.m+')">Full recap</button></div></div>';
+  return head+hero+perf+cons+rw;}
+
+// ---------- SEASON ----------
+function _pvSeasonHTML(){var S=_pvSeason();var H=S.H;var y=seasonYear();var L=_pvDays();var days=Object.keys(L).filter(function(d){return d>=S.ss;}).length;
+  var anyRe=S.A.some(function(a){return a.re;});var full=H.n===H.A.length;var ov0=S.H0&&S.H0.n===S.H0.A.length?S.H0.overall:null;
+  var head='<div class="pv-per pv-ser"><div><b>Season '+y+'</b><span>'+_pvLong(S.ss).toUpperCase()+' – present</span></div></div>';
+  var dOv=(full&&ov0!=null&&!S.A.some(function(a){return a.part;}))?H.overall-ov0:null;
+  var hero='<div class="pv-hero pv-sh2"><span class="pv-k">Athlete rating</span><div class="pv-two"><div class="pv-ovw"><b class="pv-big pv-ov">'+(full?H.overall:'–')+'</b><span class="pv-hl">Overall<em>'+(!full?H.n+' of '+H.A.length+' stats rated':(ov0!=null?'Last season: '+ov0:'No full card last season'))+'</em>'+(dOv?'<strong class="'+(dOv>0?'up':'dn')+'">'+(dOv>0?'+':'')+dOv+' rating point'+(Math.abs(dOv)===1?'':'s')+'</strong>':'')+'</span></div><div class="pv-div"></div><div><b class="pv-big">'+days+'</b><span class="pv-hl">training days<em>this season</em></span></div></div>'
+    +'<div class="pv-sub">'+S.A.filter(function(a){return a.re;}).length+' of '+S.A.length+' stats tested this season · each stat is compared with last season once you retest it</div></div>';
+  var rows=S.A.map(function(a){var col=(typeof PG_COL!=='undefined'&&PG_COL[a.key])||'#ff3d8b';var pct=a.r==null?0:Math.min(100,a.r/99*100);var right,sub;
+    if(a.r==null&&a.re){right=a.r0!=null?'<b class="pv-na">'+a.r0+'</b><em>last season</em>':'<b class="pv-na">–</b>';sub='Tested this season · not enough yet for a rating';}
+    else if(a.part){right='<b>'+a.r+'</b><em>so far</em>';sub='Partly retested ('+a.n1+' of '+a.n0+' tests) · last season '+a.r0;}
+    else if(a.r==null){right=a.r0!=null?'<b class="pv-na">'+a.r0+'</b><em>last season</em>':'<b class="pv-na">–</b>';sub=a.last?('Not retested this season · last '+_pvShort(a.last)):'Not tested yet';pct=a.r0!=null?Math.min(100,a.r0/99*100):0;}
+    else if(a.re&&a.r0!=null&&a.r0!==a.r){var d=a.r-a.r0;right='<b>'+a.r0+' → '+a.r+'</b><em class="'+(d>0?'up':'dn')+'">'+(d>0?'+':'')+d+'</em>';sub='Last season '+a.r0+' · retested '+_pvShort(a.last);}
+    else if(a.re){right='<b>'+a.r+'</b><em>—</em>';sub=(a.r0==null?'New this season · tested '+_pvShort(a.last):'Retested '+_pvShort(a.last)+' · same as last season');}
+    else {right='<b>'+a.r+'</b>';sub=a.last?('Not retested this season · last '+_pvShort(a.last)):'Not retested this season';}
+    return '<div class="pv-st'+(a.r==null?' pv-old':'')+'"><div class="pv-stl"><b>'+esc(a.name)+'</b><span class="pv-stb"><i style="width:'+pct+'%;background:'+col+'"></i></span><em>'+sub+'</em></div><div class="pv-str">'+right+'</div></div>';}).join('');
+  var stats='<div class="pv-sh"><b>Your five stats</b><span>'+(y-1)+' → '+y+'</span></div><div class="pv-card pv-stats">'+rows+'</div>';
+  // what next
+  var due=S.A.filter(function(a){return !a.re||a.age>=120||a.part;}).sort(function(a,b){return b.age-a.age;});
+  var recent=S.A.filter(function(a){return a.r!=null&&!a.part&&(a.re||a.age<120);}).sort(function(a,b){return a.r-b.r;});var f=recent[0];
+  var nx='<div class="pv-sh"><b>What next</b></div>';
+  if(f&&recent.length>=2)nx+='<button class="pv-focus" onclick="pvSub(&#39;bench&#39;)"><span class="pv-k pv-kg">Suggested focus</span><b>'+esc(f.name)+' · '+f.r+'</b><em>Your lowest recently tested stat'+(f.re?'':' · last tested '+_pvShort(f.last))+'.</em><i>›</i></button>';
+  else nx+='<div class="pv-focus pv-f0"><span class="pv-k pv-kg">Suggested focus</span><b>Retest first</b><em>Once two or more stats are fully tested this season, your focus shows here.</em></div>';
+  if(due.length)nx+='<div class="pv-card pv-due"><div class="pv-dh">'+(due.every(function(a){return !a.last;})?'Tests to do':'Retest due')+' <span>'+due.length+' stat'+(due.length===1?'':'s')+'</span></div>'+due.map(function(a){var id=(_pvStatIds(a.m)[0])||'';return '<button class="pv-dr" onclick="pvTest(&#39;'+esc(id)+'&#39;)"><b>'+esc(a.name)+'</b><em>'+(a.part?'Partly retested · '+a.n1+' of '+a.n0+' tests this season':(a.last?'Last tested '+_pvLong(a.last):'Never tested'))+'</em><i>›</i></button>';}).join('')+'</div>';
+  var ex=_pvRow(PV_IC.bar,'Explore test history','Raw scores, last tested and personal bests','pvSub(&#39;bench&#39;)');
+  var ch='';try{ch='<details class="pv-more"><summary>Your stats through the season</summary>'+pgChartHTML()+'</details>';}catch(e){}
+  return head+hero+stats+nx+'<div class="pv-list">'+ex+'</div>'+ch;}
+
+// ---------- sub pages ----------
+function _pvBack(lbl){return '<button class="pv-back" onclick="pvBack()">‹ '+lbl+'</button>';}
+function _pvPrsHTML(){var R=_pvRecs();var P=R.filter(function(x){return !x.first;});var F=R.filter(function(x){return x.first;});
+  var row=function(x){return '<button class="pv-pr" onclick="pvDet(&#39;'+x.id+'&#39;)"><span class="pv-d">'+_pvShort(x.d)+'</span><span class="pv-n">'+esc(_pvNm(x.id))+'</span><b>'+esc(_pgFmt(x.id,x.v))+'</b>'+_pvGain(x)+'<i>›</i></button>';};
+  var by={};P.forEach(function(x){var k=x.d.slice(0,7);(by[k]=by[k]||[]).push(x);});
+  var h=_pvBack(_pvT==='week'?'Week':(_pvT==='month'?'Month':'Season'))+'<h2 class="pv-h1">Personal records</h2><p class="pv-p">Tested results only. Class-log sets are in Training breakdown.</p>';
+  if(!R.length)return h+'<div class="pv-card pv-empty">Your bests appear here as you log tests on the Athlete page.</div>';
+  h+=Object.keys(by).sort().reverse().map(function(k){var d=new Date(k+'-15T12:00:00');return '<div class="pv-sh"><b>'+MON[d.getMonth()]+' '+d.getFullYear()+'</b><span>'+by[k].length+' PR'+(by[k].length===1?'':'s')+'</span></div><div class="pv-card pv-prs">'+by[k].map(row).join('')+'</div>';}).join('');
+  if(F.length)h+='<details class="pv-more"><summary>First results ('+F.length+')</summary><div class="pv-prs">'+F.map(row).join('')+'</div></details>';
+  return h;}
+function _pvBenchHTML(){var h=_pvHist();var by={};h.forEach(function(e){if(/^(sl_|ex_)/.test(e.id))return;if(!(+e.v>0))return;(by[e.id]=by[e.id]||[]).push(e);});
+  var out=_pvBack(_pvT==='week'?'Week':(_pvT==='month'?'Month':'Season'))+'<h2 class="pv-h1">Test history</h2><p class="pv-p">Every tested result, like for like. Tap one for its chart.</p>';
+  var ids=Object.keys(by);if(!ids.length)return out+'<div class="pv-card pv-empty">No tests logged yet. Log one on the Athlete page. <button class="pv-lk" onclick="goNav(&#39;home&#39;)">Athlete ›</button></div>';
+  var A=[];try{A=heroModel().A;}catch(e){}var groups=A.map(function(m){return {n:m.a.name,ids:ids.filter(function(id){return _pvStatHas(m,id);})};});var used={};groups.forEach(function(g){g.ids.forEach(function(i){used[i]=1;});});
+  var other=ids.filter(function(i){return !used[i];});if(other.length)groups.push({n:'Other tests',ids:other});
+  return out+groups.filter(function(g){return g.ids.length;}).map(function(g){return '<div class="pv-sh"><b>'+esc(g.n)+'</b></div><div class="pv-card pv-prs">'+g.ids.map(function(id){var L=by[id].slice().sort(function(a,b){return a.d<b.d?-1:1;});var low=_pgLow(id);var best=L.reduce(function(b,e){return b==null?+e.v:(low?Math.min(b,+e.v):Math.max(b,+e.v));},null);var last=L[L.length-1];
+    return '<button class="pv-pr" onclick="pvDet(&#39;'+id+'&#39;)"><span class="pv-n">'+esc(_pvNm(id))+'<small>'+L.length+' result'+(L.length===1?'':'s')+' · last '+_pvShort(last.d)+'</small></span><b>'+esc(_pgFmt(id,best))+'</b><em>best</em><i>›</i></button>';}).join('')+'</div>';}).join('');}
+function _pvLogsHTML(){var out=_pvBack('Month')+'<h2 class="pv-h1">Training breakdown</h2><p class="pv-p">From your class logs. These are working sets and WOD scores, not tested maxes.</p>';
+  var c=_pvM||_pvMonDefault();var mon=_wkMon(c.y+'-'+String(c.m+1).padStart(2,'0')+'-01');var end=new Date(c.y,c.m+1,0);var wk='';var i=0;
+  var tnow=new Date(todayStr()+'T12:00:00');while(mon<=end&&mon<=tnow&&i<6){var wv={sets:0,total:0,sess:0};try{wv=weekVol(mon);}catch(e){}var off=Math.round((_wkMon(todayStr())-mon)/6048e5);
+    wk+='<button class="pv-pr" onclick="openWeek('+off+')"><span class="pv-n">Week of '+_pvShort(_pvDs(mon))+'<small>'+(wv.sess||0)+' session'+(wv.sess===1?'':'s')+'</small></span><b>'+(wv.sets||0)+'</b><em>sets'+(wv.total?' · '+_kgFmt(wv.total)+' kg':'')+'</em><i>›</i></button>';mon=new Date(mon);mon.setDate(mon.getDate()+7);i++;}
+  var pc='';try{pc=progressChartsHTML();}catch(e){}
+  return out+'<div class="pv-sh"><b>Week by week</b><span>tap for sets and loads</span></div><div class="pv-card pv-prs">'+wk+'</div>'+(pc?'<div class="pv-sh"><b>Movement history</b><span>best logged sets</span></div><div class="pv-lg">'+pc.replace('<div class="rmhdr">Progress</div>','')+'</div>':'<div class="pv-card pv-empty">Log weights in class (e.g. “80kg x 5”) and your movement history builds here.</div>');}
+
+// ---------- one result ----------
+function _pvChart(L,low,id){if(L.length<2)return '<div class="pv-card pv-empty">One result so far. Your next test starts the chart.</div>';
+  var W=320,Hh=150,pl=34,pr=12,pt=12,pb=26;var vs=L.map(function(e){return +e.v;});var mn=Math.min.apply(null,vs),mx=Math.max.apply(null,vs);var sp=mx-mn||Math.max(1,mx*0.1);
+  var st=Math.pow(10,Math.floor(Math.log10(sp/2)));[1,2,2.5,5,10].some(function(f){if(sp/(st*f)<=4){st=st*f;return true;}return false;});var lo=Math.floor((mn-sp*0.15)/st)*st,hi=Math.ceil((mx+sp*0.15)/st)*st;if(lo<0&&mn>=0)lo=0;
+  var t0=new Date(L[0].d+'T12:00:00').getTime(),t1=new Date(L[L.length-1].d+'T12:00:00').getTime();var X=function(d){var t=new Date(d+'T12:00:00').getTime();return pl+(t1===t0?0.5:(t-t0)/(t1-t0))*(W-pl-pr);};
+  var Y=function(v){return low?pt+(v-lo)/(hi-lo)*(Hh-pt-pb):Hh-pb-(v-lo)/(hi-lo)*(Hh-pt-pb);};var g='';for(var v=lo;v<=hi+1e-9;v+=st){var yy=Y(v);g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'"/><text x="'+(pl-6)+'" y="'+(yy+3.5)+'" text-anchor="end">'+esc(_pgLow(id)?_pgFmt(id,v).replace(/s$/,''):String(Math.round(v*10)/10))+'</text>';}
+  var pts=L.map(function(e){return X(e.d).toFixed(1)+','+Y(+e.v).toFixed(1);}).join(' ');var idx=L.length>4?[0,Math.round((L.length-1)/2),L.length-1]:L.map(function(_,i){return i;});
+  var xl=idx.map(function(i){var x=X(L[i].d);var a=i===0?'start':(i===L.length-1?'end':'middle');return '<text x="'+x+'" y="'+(Hh-6)+'" text-anchor="'+a+'">'+_pvShort(L[i].d)+'</text>';}).join('');
+  return '<div class="pv-card pv-chart"><svg viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Results over time"><g class="pv-gr">'+g+'</g><polyline points="'+pts+'"/>'+L.map(function(e){return '<circle cx="'+X(e.d).toFixed(1)+'" cy="'+Y(+e.v).toFixed(1)+'" r="4"/>';}).join('')+'<g class="pv-xl">'+xl+'</g></svg>'+(low?'<div class="pv-fn">Lower is better · chart runs upward as you get faster</div>':'')+'</div>';}
+function _pvDetHTML(id){var L=_pvHist().filter(function(e){return e.id===id&&+e.v>0;}).sort(function(a,b){return a.d<b.d?-1:(a.d>b.d?1:0);});var low=_pgLow(id);var a=_pvStatOf(id);
+  var back=_pvBack(_pvSub==='bench'?'Test history':(_pvSub==='prs'?'Personal records':(_pvT==='week'?'Week':(_pvT==='month'?'Month':'Season'))));
+  var h=back+'<h2 class="pv-h1">'+esc(_pvNm(id))+'</h2><p class="pv-p">'+(a?esc(a.name)+' · ':'')+'tested result'+(_pgUnit(id)==='kg'&&!/^gy_/.test(id)?' (actual lift, not an estimate)':'')+'</p>';
+  if(!L.length)return h+'<div class="pv-card pv-empty">Nothing logged for this test yet.</div>';
+  var best=L[0],prIdx={};var b=+L[0].v;prIdx[0]=1;L.forEach(function(e,i){if(low?+e.v<+best.v:+e.v>+best.v)best=e;if(i&&(low?+e.v<b:+e.v>b)){b=+e.v;prIdx[i]=1;}});
+  var gain=low?(+L[0].v-+best.v):(+best.v-+L[0].v);var u=_pgUnit(id);var gt=gain>0?(low?'−'+(Math.round(gain*10)/10)+'s since first test':'+'+(Math.round(gain*10)/10)+(u==='kg'?' kg':(u==='cm'?' cm':(u==='m'?' m':(u==='reps'?' reps':''))))+' since first test'):(L.length>1?'Matches your first result':'Your first result');
+  var last=L[L.length-1];
+  h+='<div class="pv-hero pv-pb"><div><span class="pv-k">Personal best</span><b class="pv-big">'+esc(_pgFmt(id,+best.v))+'</b><strong class="'+(gain>0?'up':'')+'">'+gt+'</strong></div><div class="pv-pbr"><span>Last tested</span><b>'+_pvLong(last.d)+'</b>'+(last!==best?'<em>Latest: '+esc(_pgFmt(id,+last.v))+'</em>':'')+'</div></div>';
+  var span=_daysSince(L[0].d);h+='<div class="pv-sh"><b>Progress over time</b><span>'+(span>=60?Math.round(span/30.4)+' months':span+' days')+'</span></div>'+_pvChart(L,low,id);
+  h+='<div class="pv-sh"><b>Results history</b><span>latest first</span></div><div class="pv-card pv-hist">'+L.map(function(e,i){return {e:e,i:i};}).reverse().map(function(o){return '<div class="pv-hr"><span>'+_pvLong(o.e.d)+(o.e.src==='link'?'<small>from a class log</small>':'')+'</span>'+(prIdx[o.i]&&o.i?'<em>PR</em>':'')+'<b>'+esc(_pgFmt(id,+o.e.v))+'</b></div>';}).join('')+'</div>';
+  h+='<button class="pv-log" onclick="pvTest(&#39;'+esc(id)+'&#39;)">Log a new result ›</button>';return h;}
+
+// ---------- wire in: Progress renders this page (outermost wrapper, so earlier layout patches don't touch it) ----------
+(function(){var _o=openMyLog;openMyLog=function(){var r=_o.apply(this,arguments);try{if(profilePage==='vault'){var b=document.querySelector('#myLogMask .mlbody');if(b){b.innerHTML=pvHTML();}}}catch(e){try{console.log('v114',e);}catch(x){}}return r;};})();
+(function(){var _g=goNav;goNav=function(p){if(p==='vault'&&profilePage!=='vault'){_pvSub='';_pvDet='';_pvCal=0;_pvW=0;_pvM=null;_pvT='week';}return _g.apply(this,arguments);};})();
 </script></body></html>
