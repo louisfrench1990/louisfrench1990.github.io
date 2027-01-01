@@ -12941,4 +12941,21 @@ function _lpDivLabels(P){var h=_lp3(P)||(typeof LGC!=='undefined'&&LGC&&_lp3(LGC
 // member's own workout card: Division 2 clubs do the Intermediate version
 (function(){var _ph=pairsHTML;pairsHTML=function(){var h=_ph.apply(this,arguments);try{var P=lpP();if(!_lp3(P))return h;var t=lpMyTeam(P);if(!t||t.div!=='int')return h;
   h=h.split('Division 2 · Scaled workout').join('Division 2 · Intermediate workout').split('posted the Scaled version').join('posted the Intermediate version');}catch(e){}return h;};})();
+</script><style></style><script>/* ===== v108 (1 Jan 2027): a club the coach changes by code (athlete taken out / added) stops following its original sign-up message.
+   Before week 1 the app re-syncs every club to its captain's sign-up, which put Sam Graham back into Kippin it Real after the code
+   took him out (so he sat in two clubs). Now rm/add (and keep: [club names]) forget that club's sign-up, and the resolver never puts an athlete into a club
+   while they're already in another one. ===== */
+(function(){var _r=window.lpcRead;if(typeof _r!=='function')return;window.lpcRead=function(){try{var el=document.getElementById('lpcIn');var C=_lpTeamCodes(el?el.value:'');
+  if(C.length&&LGC){var P=_lpcP();C.forEach(function(p){(p.rm||[]).concat(p.add||[]).concat((p.keep||[]).map(function(n){return [n];})).forEach(function(a){var t=_lpcClubByName(P,a[0]);if(!t)return;var k=_lpNorm(t.name);if(LGC.joins&&LGC.joins[k])delete LGC.joins[k];t.man=Date.now();});});}}catch(e){}
+  var r=_r.apply(this,arguments);try{var ul=document.querySelector('#lgOv .lpc-stat ul');var P2=_lpcP();var L=(P2.teams||[]).filter(function(t){return t.man;}).map(function(t){return t.name;});
+    if(ul&&L.length)ul.insertAdjacentHTML('afterbegin','<li>✓ Line-ups fixed (they won’t reset to the sign-up): '+L.map(esc).join(', ')+'</li>');}catch(e){}return r;};})();
+(function(){var _s=_lpcResolve;_lpcResolve=function(){var P=null,keep={};try{P=_lpcP();
+    // clubs changed by the coach keep their line-up; a captain's NEW message (after the change) still counts, e.g. signing a third
+    (P.teams||[]).forEach(function(t){if(!t.man)return;var k=_lpNorm(t.name);var G=LGC.joins&&LGC.joins[k];if(G&&!(G.cp&&(+G.cp.ts||0)>t.man)){keep[k]=G;delete LGC.joins[k];}});}catch(e){}
+  var before={};try{(P.teams||[]).forEach(function(t){before[t.id]=lpMembers(t).map(function(x){return x;});});}catch(e){}
+  var n;try{n=_s.apply(this,arguments);}finally{try{Object.keys(keep).forEach(function(k){LGC.joins[k]=keep[k];});}catch(e){}}
+  // never leave an athlete in two clubs because of a re-sync: undo that club's re-sync
+  try{var own={};(P.teams||[]).forEach(function(t){lpMembers(t).forEach(function(x){var k=_lpNameKey(x.n);(own[k]=own[k]||[]).push(t);});});
+    Object.keys(own).forEach(function(k){var ts=own[k];if(ts.length<2)return;ts.forEach(function(t){var was=before[t.id];if(!was)return;if(was.some(function(x){return _lpNameKey(x.n)===k;}))return;_lpSetTrio(t,was);});});}catch(e){}
+  return n;};})();
 </script></body></html>
