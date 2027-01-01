@@ -13288,8 +13288,8 @@ function _trSplit(h){try{if(h.indexOf('tr-tabs')>=0)return h;var d=document.crea
   var plan=document.createElement('div');plan.className='tr-plan ss-sess tl-list';var nv=0;classRows.forEach(function(r){var sh=r.querySelector('.ss-sh');if(sh&&!r.classList.contains('tl-flush')){nv++;sh.setAttribute('data-n',String(nv).padStart(2,'0'));}plan.appendChild(r);});
   cls.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>Class plan</b><span>'+nv+' block'+(nv===1?'':'s')+' · tap for the work</span></div>');cls.appendChild(plan);
   var log=tw.querySelector('.today-log');if(log)cls.appendChild(log);
-  if(rec.length||ath.length)cls.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>End of class</b><span>Optional training</span></div><button class="tr-go" onclick="trTab(&#39;extras&#39;)"><i>⚡</i><span><b>Your extras</b><em>'+[rec.length?'Stretch':'',ath.length?'athlete programme':''].filter(Boolean).join(' + ')+'</em></span><i>›</i></button>');
-  if(rc){var t=rc.querySelector('b'),e=rc.querySelector('em');cls.insertAdjacentHTML('beforeend','<button class="tr-rc" onclick="goNav(&#39;vault&#39;);try{pvTab(&#39;month&#39;)}catch(e){}"><i>📊</i><span><b>'+(t?esc(t.textContent.split(':')[0])+' recap':'Your month')+'</b><em>'+(t?esc((t.textContent.split(':')[1]||'').trim()):'')+(e?' · '+esc(e.textContent):'')+'</em></span><i>Progress ›</i></button>');}
+
+
   // extras pane
   ext.insertAdjacentHTML('beforeend','<div class="tr-xh"><span>Optional training · '+esc(dl)+'</span><b>Your extras</b><em>Add these after class, or train them separately.</em></div>');
   if(rec.length){ext.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>Recovery</b><span>'+rec.length+' block'+(rec.length===1?'':'s')+'</span></div>');var g=document.createElement('div');g.className='tr-grp tr-rec v85-exbox';rec.forEach(function(r){g.appendChild(r);});ext.appendChild(g);}
@@ -13316,8 +13316,8 @@ window.openRecover=function(){var m=document.getElementById('recMask');if(!m){m=
 window.closeRecover=function(){var m=document.getElementById('recMask');if(m)m.classList.remove('on');try{document.body.classList.remove('rec-open');}catch(e){}};
 (function(){var _g=window.goNav;goNav=window.goNav=function(){try{closeRecover();}catch(e){}return _g.apply(this,arguments);};})();
 (function(){try{var nav=document.getElementById('anav');if(!nav||nav.querySelector('[data-nav="recover"]'))return;var b=document.createElement('button');b.className='anav-b';b.setAttribute('data-nav','recover');b.setAttribute('onclick','openRecover()');
-  b.innerHTML='<span class="ai"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M7 21l5-8 5 8M5 10l7 1 7-1"/></svg></span>Recover';
-  var tr=nav.querySelector('[data-nav="today"]');if(tr&&tr.nextSibling)nav.insertBefore(b,tr.nextSibling);else nav.appendChild(b);}catch(e){}})();
+  b.innerHTML='<span class="ai"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="17" height="10" rx="2.5"/><path d="M22 11v2"/><path d="M12 8.8l-2.6 3.6h3.4l-2.6 3.6"/></svg></span>Recover';
+  nav.appendChild(b);['today','compete','home','vault','recover'].forEach(function(k){var x=nav.querySelector('[data-nav="'+k+'"]');if(x)nav.appendChild(x);});}catch(e){}})();
 </script><style>.pv-wrap{padding:0 14px 28px;display:flex;flex-direction:column;gap:0}
 .pv-tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);margin:0 -14px 14px;background:var(--bg,#121118);border-bottom:1px solid var(--line,#2a2a33)}
 .pv-tab{background:none;border:0;border-bottom:3px solid transparent;padding:12px 4px 10px;font-size:16px;font-weight:700;color:var(--dim,#9a9aa8);cursor:pointer}
@@ -13837,4 +13837,26 @@ showReveal=function(){var g=_revQ.shift();var m=document.getElementById('revMask
   if(rm){card.classList.add('shown','calm');m.querySelector('.bnr-in').classList.add('lit');return;}
   var wait={green:450,blue:550,purple:750,legendary:1000,mythic:1300}[t]||600;card.classList.add('build');
   setTimeout(function(){card.classList.add('flip');setTimeout(function(){card.classList.add('shown');m.querySelector('.bnr-in').classList.add('lit');},260);},wait);};
+</script><style>.tr-xk .ss-slab{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.tr-freelog{margin-top:14px}.tr-freelog p{margin:6px 2px 0;font-size:12px;color:var(--dim,#9a9aa8);text-align:center}
+</style><script>/* ===== v116 (2027-01-02, Ash): Train tidy. Extras rows labelled like class blocks (type on top, name underneath);
+   a Log button on every day that didn't have one (Coach's Choice, open days), today and past only.
+   (v113 source also changed: End of class / recap rows gone from Class; nav order Train · Compete · Athlete · Progress · Recover; battery icon.) ===== */
+var TR_KIND=[[/snatch|clean|jerk|weightlift/i,'Weightlifting','#b77bff'],[/muscle|handstand|gymnast|pull-?up|hspu|toes|rope|ring/i,'Gymnastics','#4aa8ff'],[/core|abs|trunk/i,'Core','#2fd4c8'],[/accessor/i,'Accessories','#2fd4c8'],
+  [/zone ?2|run|row|bike|erg|ski|condition|engine|odd object|aerobic|interval/i,'Conditioning','#4cd47b'],[/squat|deadlift|bench|press|strength|lunge|hinge/i,'Strength','#ff9a3c']];
+function _trKind(t){for(var i=0;i<TR_KIND.length;i++)if(TR_KIND[i][0].test(t))return TR_KIND[i];return [null,'Extra','#c3c3cf'];}
+function _trMoves(p){try{var V=p.variants||{},v=V.rx||V.intermediate||V.scaled||{};var L=String(v.prescription||'').split(/\n/).map(function(x){return x.replace(/\*\*/g,'').trim();}).filter(function(x){return x&&!/:$/.test(x)&&!/^(min |rest|for |then|warm|part |do this|easy|\d+ sets|\d+–\d+ min\b)/i.test(x);});
+  var out=[];L.forEach(function(x){var n=x.replace(/^[\d\/\-–.:x×@%°s ]*(cal|m|min|secs?|reps?|side)?\b\s*/i,'').replace(/^°\s*/,'').replace(/\s*\(.*?\)\s*/g,' ').replace(/\s*@.*$/,'').trim();if(n&&out.length<2&&out.indexOf(n)<0&&n.length<40)out.push(n.charAt(0).toUpperCase()+n.slice(1));});return out.join(' + ');}catch(e){return '';}}
+function _trModes(p){try{var V=p.variants||{},v=V.rx||V.intermediate||V.scaled||{};var t=String(v.prescription||'');var M=[[/row\b|rower/i,'Row'],[/bike ?erg/i,'Bike Erg'],[/assault|air ?bike|echo/i,'Air Bike'],[/ski/i,'Ski'],[/\brun\b|running/i,'Run'],[/burpee/i,'Burpees'],[/sled/i,'Sled']];var o=[];M.forEach(function(m){if(m[0].test(t)&&o.indexOf(m[1])<0)o.push(m[1]);});return o.length?o.slice(0,3).join(' + ')+(/interval|emom|sets|×|x /i.test(t)?' intervals':''):'';}catch(e){return '';}}
+function _trTitle(s){return String(s||'').toLowerCase().replace(/(^|[\s+\-&(\/])([a-z])/g,function(_,a,b){return a+b.toUpperCase();});}
+(function(){var _b=buildTodayHTML;buildTodayHTML=function(){var h=_b.apply(this,arguments);try{var ds=_tdSelDs();var I=_tdInfo(ds);var day=I&&I.day;var d=document.createElement('div');d.innerHTML=h;var ch=false;
+  // extras rows: type label + real name
+  var X=(day&&day.xtra)||[];[].forEach.call(d.querySelectorAll('.ss-sec[id^="ssx-ath"]'),function(sec){var n=+sec.id.slice(7);var p=null;try{p=piece(X[n]);}catch(e){}if(!p)return;var K=_trKind(p.title||'');
+    var lab=sec.querySelector('.ss-slab'),nm=sec.querySelector('.ss-snm');if(!lab||!nm)return;var rest=String(p.title||'').toLowerCase().replace(new RegExp(K[1].toLowerCase(),'g'),'').replace(/\b(skill|skills|work|conditioning|accessories|core|extra|session)\b/g,'').replace(/[^a-z]/g,'');var gen=!rest;
+    var mv=gen?(K[1]==='Conditioning'?(_trModes(p)||_trMoves(p)):_trMoves(p)):'';lab.innerHTML=esc(K[1]);lab.style.color=K[2];if(mv){nm.textContent=mv;}else nm.textContent=_trTitle(p.title);sec.classList.add('tr-xk');ch=true;});
+  // a Log button on days without one (today and past only)
+  var tw=d.querySelector('.today-wrap')||d;if(!d.querySelector('.today-log')&&ds<=todayStr()){var closed=false;try{closed=!!(day&&(day.focus==='closed'));}catch(e){}
+    var done=false;try{done=!!(LOG[ds]&&LOG[ds].pieces&&Object.keys(LOG[ds].pieces).length);}catch(e){}var isT=ds===todayStr();var on=isT?'todayLog()':'openLog(&#39;'+ds+'&#39;)';
+    tw.insertAdjacentHTML('beforeend','<div class="today-log tr-freelog">'+(done?'<button class="btn-primary td-done" onclick="'+on+'">✓ Logged — view or edit</button>':'<button class="btn-primary" onclick="'+on+'">'+(isT?'Log your workout':'Log this day')+'</button>')+'<p>'+(closed?'Trained anyway? Log it here.':'Log what you did today, whatever it was.')+'</p></div>');ch=true;}
+  return ch?d.innerHTML:h;}catch(e){return h;}};})();
 </script></body></html>
