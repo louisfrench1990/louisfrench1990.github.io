@@ -13055,15 +13055,21 @@ function _lpPolishDOM(h){try{var d=document.createElement('div');d.innerHTML=h;v
 .lt-form{justify-content:flex-start}
 .lt-crest .lp-bdg{box-shadow:none!important;outline:0!important;margin:0!important}
 .lt-crest{display:flex;align-items:center;justify-content:center}
+.lt-fd{background:#8a8aa0;color:#111}
 </style><script>/* ===== v110 (1 Jan 2027, Ash's concept): the league table becomes a proper LEAGUE TABLE — division tabs (your division first open),
-   #, movement arrow, club crest, club name (+ YOUR CLUB), form = place in each of the last 3 weeks, P (weeks played), W (weekly wins),
+   #, movement arrow, club crest, club name (+ YOUR CLUB), form = challenge results (W / L / D) over the last 3 weeks, P (weeks played), W (weekly wins),
    PTS; leader in gold, your club highlighted, up/down zones, tap a club for its athletes and ratings; a Matchday card links to the
    week's workout. ===== */
 var _lpTab=null;
-function _lpFormChips(P,id,done){var out=[];for(var w=Math.max(1,done-2);w<=done;w++){var S=null;try{S=_lpS(P,w);}catch(e){}var T=S&&S.T[id];var L=T&&T.last;
-    if(!L||L.w!==w||!(+L.place>0)){out.push('<i class="lt-f lt-fm" title="Week '+w+': no score">–</i>');continue;}
-    var n=0;try{var t=(P.teams||[]).filter(function(q){return q.id===id;})[0];n=(S.order[t.div]||[]).length;}catch(e){}
-    var c=L.place===1?'lt-fw':(n&&L.place===n?'lt-fl':'lt-fn');out.push('<i class="lt-f '+c+'" title="Week '+w+': '+ordinal(L.place)+'">'+L.place+'</i>');}
+// one result per club per week, from that club's side: its own challenge (W beat them / L lost / D same score);
+// if it didn't challenge but was challenged: W = held them off, D = same score, nothing if beaten (being challenged never costs you)
+function _lpMatch(P,w,id){var S=null;try{S=_lpS(P,w);}catch(e){}if(!S)return '';var T=S.T[id],L=T&&T.last;
+  if(L&&L.w===w&&L.x&&L.res!=null)return L.res>0?'W':(L.res<0?'L':'D');
+  var r='';Object.keys(S.T).forEach(function(k){var X=S.T[k].last;if(X&&X.w===w&&X.x===id&&X.res!=null){r=X.res<0?'W':(X.res===0?'D':'');}});return r;}
+function _lpMatchWins(P,id,done){var n=0;for(var w=1;w<=done;w++)if(_lpMatch(P,w,id)==='W')n++;return n;}
+function _lpFormChips(P,id,done){var out=[];for(var w=Math.max(1,done-2);w<=done;w++){var r=_lpMatch(P,w,id);
+    if(!r){out.push('<i class="lt-f lt-fm" title="Week '+w+': no challenge">–</i>');continue;}
+    out.push('<i class="lt-f '+(r==='W'?'lt-fw':(r==='L'?'lt-fl':'lt-fd'))+'" title="Week '+w+'">'+r+'</i>');}
   return out.join('');}
 function lpTableHTML(P){var done=+P.done||0,len=+P.len||LP_LEN||6;var S=_lpS(P,done);var prev=null;try{prev=_lpPrevPos(P,done);}catch(e){}
   var me=null;try{me=lpMyTeam(P);}catch(e){}var ds=_lpDivsUsed(P);if(!ds.length)return '';
@@ -13078,7 +13084,7 @@ function lpTableHTML(P){var done=+P.done||0,len=+P.len||LP_LEN||6;var S=_lpS(P,d
         +'<span class="lt-pos">'+(i+1)+(i===0&&done>0?'<em class="lt-crown">♛</em>':'')+'</span>'+mv
         +'<span class="lt-crest">'+lpBadge(t,34)+'</span>'
         +'<span class="lt-club"><b>'+esc(t.name)+'</b><span class="lt-sub">'+(done?'<span class="lt-form">'+_lpFormChips(P,id,done)+'</span>':'')+(mine?'<em class="lt-you">Your club</em>':'')+(M.length===2?'<em class="lt-slot">Slot open</em>':'')+'</span></span>'
-        +'<span class="lt-n">'+(+T.pl||0)+'</span><span class="lt-n">'+(+T.wins||0)+'</span><span class="lt-pts">'+(+T.pts||0)+'</span>'
+        +'<span class="lt-n">'+(+T.pl||0)+'</span><span class="lt-n">'+_lpMatchWins(P,id,done)+'</span><span class="lt-pts">'+(+T.pts||0)+'</span>'
         +'<div class="lt-more">'+who+' · team value <b>'+lpTeamVal(t)+'</b></div></div>';}).join('');
     var zu=_lpZoneK(P,d,'up'),zd=_lpZoneK(P,d,'dn');
     var zl=(zu?'<span><i class="lt-zk lt-zkup"></i>Top '+zu+' go up</span>':'')+(zd?'<span><i class="lt-zk lt-zkdn"></i>Bottom '+zd+' go down</span>':'');
@@ -13089,7 +13095,7 @@ function lpTableHTML(P){var done=+P.done||0,len=+P.len||LP_LEN||6;var S=_lpS(P,d
     if(wk&&done<len)md='<button class="lt-md" onclick="lpMatchday()"><b>Week '+wk+' · Matchday</b><span>'+line+'</span><i>→</i></button>';}catch(e){}
   return '<div class="lt-wrap"><div class="lt-top"><span class="lt-k">Season '+String(+P.season||1).padStart(2,'0')+'</span><b>League table</b><em>'+sub+'</em></div>'
     +'<div class="lt-tabs">'+tabs+'</div>'+tables+md
-    +(done?'<div class="lt-leg"><span>Form = your place in each of the last 3 weeks</span><span><i class="lt-f lt-fw">1</i> won the week</span><span><i class="lt-f lt-fl">5</i> last</span><span><i class="lt-f lt-fm">–</i> no score</span></div>':'')+'</div>';}
+    +(done?'<div class="lt-leg"><span>Form (last 3 weeks):</span><span><i class="lt-f lt-fw">W</i> won a challenge or held one off</span><span><i class="lt-f lt-fl">L</i> lost your challenge</span><span><i class="lt-f lt-fd">D</i> same score</span><span><i class="lt-f lt-fm">–</i> no challenge</span><span>W = challenges won</span></div>':'')+'</div>';}
 window.lpTabGo=function(d){_lpTab=d;[].forEach.call(document.querySelectorAll('.lt-tab'),function(b){b.classList.toggle('on',(b.getAttribute('onclick')||'').indexOf("'"+d+"'")>=0);});
   [].forEach.call(document.querySelectorAll('.lt-tbl'),function(t){t.classList.toggle('on',t.getAttribute('data-d')===d);});};
 window.lpMatchday=function(){try{var el=document.querySelector('.lp-wk');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}};
