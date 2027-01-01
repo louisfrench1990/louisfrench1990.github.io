@@ -12869,4 +12869,26 @@ function _lpTeamCodes(text){var out=[],re=/UTM1\.([A-Za-z0-9_\-]+)\.([0-9a-z]{1,
     saveLGC();try{lpCoach();}catch(e){}
     _lpcStatus('<b>Teams code</b><ul>'+(ok.length?'<li>✓ Made '+ok.length+' club'+(ok.length===1?'':'s')+': '+ok.map(esc).join(', ')+'</li>':'')+bad.map(function(x){return '<li>⚠ '+esc(x)+'</li>';}).join('')+'</ul><span>The first name in each club is the captain. Check the Teams list, then tap <b>Publish</b>.</span>',!ok.length);
   }catch(e){}return r;};})();
+</script><style></style><script>/* ===== v106 (1 Jan 2027, Ash): the teams code can also rename clubs, add a third athlete to a club of 2, and take
+   old duplicate names off the ratings list (same checks as by hand: rated, not already in a club, caps). ===== */
+function _lpcClubByName(P,nm){var k=_lpNorm(nm);return (P.teams||[]).filter(function(q){return _lpNorm(q.name)===k;})[0]||null;}
+function _lpcDoRename(P,t,nm){nm=String(nm||'').trim().replace(/\s+/g,' ');if(!nm)return 'no new name';if(nm.length>40)return nm+': keep it under 40 characters';
+  if((P.teams||[]).some(function(q){return q!==t&&_lpNorm(q.name)===_lpNorm(nm);}))return 'another club is already called '+nm;
+  var ko=_lpNorm(t.name),kn=_lpNorm(nm);['joins','capOut','signOut','looks'].forEach(function(f){var o=LGC[f];if(o&&o[ko]&&!o[kn]){o[kn]=o[ko];delete o[ko];if(o[kn]&&o[kn].tm)o[kn].tm=nm;}});
+  var old=t.name;t.name=nm;t.renamed=(t.renamed||[]).concat([{from:old,ts:Date.now()}]);return '';}
+function _lpcRated(n){var L=null;try{L=_lpLadder(n,null);}catch(e){}if(!L){var k0=_lpNameKey(n);var mm=((typeof LEAGUE!=='undefined'&&LEAGUE&&LEAGUE.members)||[]).filter(function(x){return _lpNameKey(x.n)===k0;})[0];if(mm&&+mm.o>0)L={n:mm.n,r:+mm.o,u:mm.u||''};}return L&&+L.r>0?L:null;}
+function _lpcAddThird(P,t,n){var cur=lpMembers(t);if(cur.length>=3)return t.name+' already has 3';var L=_lpcRated(n);if(!L)return n+' isn’t on the ratings list';
+  var o=_lpTeamOf(P,L.n);if(o)return L.n+' is already in '+o.name;var M=cur.concat([{n:L.n,r:+L.r,u:L.u||''}]);var why=_lpCapWhy(P,M,t.div||'rx');if(why)return t.name+': '+why;
+  _lpSetTrio(t,M);t.j3=Date.now();return '';}
+(function(){var _r=window.lpcRead;if(typeof _r!=='function')return;window.lpcRead=function(){var el=document.getElementById('lpcIn');var text=el?el.value:'';var C=_lpTeamCodes(text);var r=_r.apply(this,arguments);
+  var has=C.some(function(p){return (p.rn&&p.rn.length)||(p.add&&p.add.length)||(p.del&&p.del.length);});if(!has)return r;
+  try{if(typeof LP_PRAC!=='undefined'&&LP_PRAC)return r;var P=_lpcP(),ok=[],bad=[];
+    C.forEach(function(p){
+      (p.del||[]).forEach(function(n){var k=_lpNameKey(n);if(_lpTeamOf(P,n)){bad.push(n+' is in a club, so stays on the list');return;}var L=LGC.list||[];var before=L.length;LGC.list=L.filter(function(m){return _lpNameKey(m.n)!==k;});
+        if(LGC.list.length<before)ok.push('Took '+n+' off the ratings list');else bad.push(n+' wasn’t on your ratings list');});
+      (p.add||[]).forEach(function(a){var t=_lpcClubByName(P,a[0]);if(!t){bad.push('No club called '+a[0]);return;}var e=_lpcAddThird(P,t,a[1]);if(e)bad.push(e);else ok.push('Added '+a[1]+' to '+t.name);});
+      (p.rn||[]).forEach(function(a){var t=_lpcClubByName(P,a[0]);if(!t){bad.push('No club called '+a[0]);return;}var e=_lpcDoRename(P,t,a[1]);if(e)bad.push(a[0]+': '+e);else ok.push('Renamed '+a[0]+' → '+a[1]);});});
+    saveLGC();try{lpCoach();}catch(e){}
+    _lpcStatus('<b>Teams code</b><ul>'+ok.map(function(x){return '<li>✓ '+esc(x)+'</li>';}).join('')+bad.map(function(x){return '<li>⚠ '+esc(x)+'</li>';}).join('')+'</ul><span>Check the Teams list, then tap <b>Publish</b>.</span>',!ok.length);
+  }catch(e){}return r;};})();
 </script></body></html>
