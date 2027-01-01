@@ -14065,4 +14065,102 @@ function _bnRarHTML(t){var SM=setsModel();var got=[],left=[];SM.forEach(function
    500m Row (Common, Uncommon), Marathon (Common, Uncommon; Uncommon also Local Class Marathon),
    Half Marathon (Common, Uncommon; Uncommon also Local Class Half), First 10k (Common). Files art-<key>.webp next to index.html. ===== */
 ['hyrox-green','hyrox-blue','5k-row-green','5k-row-blue','500m-row-green','500m-row-blue','marathon-green','marathon-blue','half-marathon-green','half-marathon-blue','10k-run-green'].forEach(function(k){try{if(CARD_ART_KEYS.indexOf(k)<0)CARD_ART_KEYS.push(k);}catch(e){}});
+</script><style>/* v123: card art aimed so heads / bars stay in the landscape inset (Common–Rare show the middle band only) */
+.bd-c.ca .ca-img[src^="art-annie-green."]{object-position:50% 29%}
+.bd-c.ca .ca-img[src^="art-diane-green."]{object-position:50% 29%}
+.bd-c.ca .ca-img[src^="art-karen-green."]{object-position:50% 28%}
+.bd-c.ca .ca-img[src^="art-murph-green."]{object-position:50% 31%}
+.bd-c.ca .ca-img[src^="art-helen-green."]{object-position:50% 38%}
+.bd-c.ca .ca-img[src^="art-grace-green."]{object-position:50% 27%}
+.bd-c.ca .ca-img[src^="art-dt-green."]{object-position:50% 45%}
+/* league versions */
+.lp-ver3 label{display:block;margin:6px 0;line-height:1.35}.lp-ver3 em{color:var(--mut,#9a9aa8);font-style:normal;font-size:13px}.lp-ver3 p{margin:8px 0 0;font-size:13px;color:var(--mut,#9a9aa8)}
+.lp-vbox{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line,#2a2a36);font-size:13px;line-height:1.45}
+.lp-vbox>b{display:block;font-size:13px;margin-bottom:4px}.lp-vbox ul{margin:0;padding-left:18px}.lp-vbox li{margin:2px 0}
+.lpc-std{margin:10px 0;padding:10px;border-radius:10px;border:1px solid var(--line,#2a2a36)}.lpc-std label{display:block;margin-top:8px}
+.lp-vbox summary{cursor:pointer;list-style:none}.lp-vbox summary::-webkit-details-marker{display:none}.lp-vbox summary::after{content:' ›';color:var(--mut,#9a9aa8)}.lp-vtx{margin:6px 0 4px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.25)}.lp-vbox>i{display:block;margin-top:6px;font-style:normal;color:var(--mut,#9a9aa8);font-size:12px}
+</style><script>/* ===== v123 (2027-01-02, Ash): league versions, all three divisions, from week 1.
+   Home version: Division 1 Rx, Division 2 Intermediate, Division 3 Scaled.
+   Play down (D1 → Int or Scaled, D2 → Scaled): ranks below every home score (D1: Int above Scaled).
+   Play up (D2 → Rx, D3 → Int): the coach sets a standard each week. Hit it → above every home score; miss it → below every home score
+   (but above anyone who played down). Pair on different versions = the easier one. Challenges use the same order.
+   A score with no version (older app) = the division's home version. Week 1 of Season 1 (Tag Team): standard 3 rounds each = Rx 240, Int 336 team reps. ===== */
+var LP_HOMEV={rx:'rx',int:'int',sc:'sc'},_lpVRP=null,LP_STD1={rx:'240',int:'336'};
+var LPVNAME={rx:'Rx',int:'Intermediate',sc:'Scaled'};
+function _lpPs(){var a=[];try{if(_lpVRP)a.push(_lpVRP);}catch(e){}try{if(typeof LP_PRAC!=='undefined'&&LP_PRAC&&LP_PRAC.pairs)a.push(LP_PRAC.pairs);}catch(e){}try{if(typeof LGC!=='undefined'&&LGC&&LGC.pairs)a.push(LGC.pairs);}catch(e){}try{var p=lpP();if(p)a.push(p);}catch(e){}return a;}
+function _lpDivOf(id){var P=_lpPs();for(var i=0;i<P.length;i++){var t=(P[i].teams||[]).filter(function(q){return q.id===id;})[0];if(t)return t.div;}return null;}
+function _lpWkP(W){var P=_lpPs();for(var i=0;i<P.length;i++){var ws=P[i].weeks||{};for(var k in ws)if(ws[k]===W)return {P:P[i],w:+k};}return null;}
+// the week's play-up standard for a version (rx or int), as a raw string, or '' when none
+function _lpStdRaw(W,v){if(!W)return '';if(W.std)return String(W.std[v]||'').trim();try{var x=_lpWkP(W);if(x&&x.w===1&&lpSeason(x.P)===1&&W.type!=='time')return LP_STD1[v]||'';}catch(e){}return '';}
+function _lpStdMet(W,v,raw){var st=lpVal(W.type,_lpStdRaw(W,v)),x=lpVal(W.type,raw);if(st==null||x==null)return false;return W.type==='time'?x<=st:x>=st;}
+function _lpStdTxt(W,v){var r=_lpStdRaw(W,v);if(!r)return '';return W.type==='time'?'finish by '+_lpFmt('time',r):(_lpFmt(W.type,r)+(W.type==='load'?'':' reps'));}
+function _lpVerOf(W,id,div){var s=W&&W.sc&&W.sc[id];var v=s&&s.vr;return (v&&LPVNAME[v])?v:(LP_HOMEV[div]||'rx');}
+// 0 = played up and hit the standard · 1 = home · 2 = played up, missed · 3 = played down one · 4 = played down two
+function _lpTierOf(div,v,met){div=div||'rx';if(v===LP_HOMEV[div])return 1;var o=LPORD.indexOf(v)-LPORD.indexOf(div);if(o<0)return met?0:2;return 2+o;}
+_lpVR=function(W,id){try{var d=_lpDivOf(id)||'rx';var v=_lpVerOf(W,id,d);var s=W&&W.sc&&W.sc[id];return _lpTierOf(d,v,v!==LP_HOMEV[d]&&LPORD.indexOf(v)<LPORD.indexOf(d)&&_lpStdMet(W,v,s&&s.v));}catch(e){return 1;}};
+// versions a division may log this week (home first)
+function _lpAllowed(d,W){var i=LPORD.indexOf(d),o=[LP_HOMEV[d]];if(i>0&&_lpStdRaw(W,LPORD[i-1]))o.push(LPORD[i-1]);for(var k=i+1;k<LPORD.length;k++)o.push(LPORD[k]);return o;}
+function _lpVerNote(d,v,W){if(v===LP_HOMEV[d])return 'your division’s version';var hv=LPVNAME[LP_HOMEV[d]];
+  if(LPORD.indexOf(v)<LPORD.indexOf(d))return 'play up — hit '+_lpStdTxt(W,v)+' to rank above every '+hv+' score; below them if not';
+  var ab=LPORD.slice(LPORD.indexOf(d),LPORD.indexOf(v)).map(function(k){return LPVNAME[k];});return 'play down — ranks below every '+ab.join(' and ')+' score';}
+function _lpVerLbl(d,v,W,raw){if(!v||v===LP_HOMEV[d])return '';var up=LPORD.indexOf(v)<LPORD.indexOf(d);return LPVNAME[v]+(up?(_lpStdMet(W,v,raw)?' · played up ✓ standard':' · played up ✗ standard missed'):' · played down');}
+(function(){var _s=lpStand;lpStand=function(P){_lpVRP=P;return _s.apply(this,arguments);};})();
+try{if(typeof _lpS==='function'){var _lpS0=_lpS;_lpS=function(P){_lpVRP=P;return _lpS0.apply(this,arguments);};}}catch(e){}
+function _lpSCclear(){try{Object.keys(_lpSC).forEach(function(k){delete _lpSC[k];});}catch(e){}}
+
+// ---------- member: version picker on "Log team score" ----------
+var _lpV3='';
+window.lpScore=(function(_f){return function(){_lpV3='';var r=_f.apply(this,arguments);try{var P=lpP(),t=lpMyTeam(P),w=P&&lpCurWeek(P);if(!t||!w)return r;var W=P.weeks[w]||{};
+  var box=document.querySelector('#lgOv .lg-box');if(!box)return r;var old=box.querySelector('.lp-ver');if(old)old.remove();var bt=box.querySelector('.lg-btns');if(!bt)return r;
+  var A=_lpAllowed(t.div,W);bt.insertAdjacentHTML('beforebegin','<div class="lp-ver lp-ver3"><b>Which version?</b>'+A.map(function(v,i){return '<label><input type="radio" name="lpV3" value="'+v+'"'+(i===0?' checked':'')+'> '+LPVNAME[v]+' <em>— '+esc(_lpVerNote(t.div,v,W))+'</em></label>';}).join('')
+    +'<p>Did you do different versions? Log the easier one.</p></div>');}catch(e){}return r;};})(window.lpScore);
+(function(){var _g=window.lpScoreGo;window.lpScoreGo=function(){var r=document.querySelector('#lgOv input[name="lpV3"]:checked');_lpV3=r?r.value:'';
+  try{return _g.apply(this,arguments);}finally{try{if(_lpV3&&_lpPending&&_lpPending.k==='s')_lpPending.o.vr=_lpV3;}catch(e){}_lpV3='';}};})();
+(function(){var _c=_lpCode;_lpCode=function(o){if(_lpV3&&o&&o.k==='s')o.vr=_lpV3;return _c.apply(this,arguments);};})();
+(function(){var _b=_lpSendBox;_lpSendBox=function(P,title,msg,code){try{if(_lpV3&&/score/i.test(title)){var t=lpMyTeam(P);var d=t?t.div:'rx';msg+='\nVersion: '+LPVNAME[_lpV3]+(_lpV3===LP_HOMEV[d]?'':(LPORD.indexOf(_lpV3)<LPORD.indexOf(d)?' (played up)':' (played down)'));}}catch(e){}return _b.call(this,P,title,msg,code);};})();
+
+// ---------- member: versions box on the workout card + the version next to your score ----------
+(function(){var _ph=pairsHTML;pairsHTML=function(){var h=_ph.apply(this,arguments);try{var P=lpP();if(!P)return h;var t=lpMyTeam(P),w=lpCurWeek(P);if(!t||!w)return h;var W=P.weeks[w]||{};
+  var d=document.createElement('div');d.innerHTML=h;var iv=d.querySelector('.lp-intv');if(iv)iv.remove();
+  var wod=d.querySelector('.lp-wk .lp-wod');var A=_lpAllowed(t.div,W);
+  if(wod&&!d.querySelector('.lp-vbox')){var rows=A.slice(1).map(function(v){var tx=(W.wod&&W.wod[v]&&!W.wod.z)?W.wod[v]:'';return '<li>'+(tx?'<details><summary><b>'+LPVNAME[v]+'</b> '+esc(_lpVerNote(t.div,v,W))+'</summary><div class="lp-vtx">'+esc(tx).replace(/\n/g,'<br>')+'</div></details>':'<b>'+LPVNAME[v]+'</b> '+esc(_lpVerNote(t.div,v,W)))+'</li>';});
+    var i=LPORD.indexOf(t.div);if(i>0&&!_lpStdRaw(W,LPORD[i-1]))rows.unshift('<li><b>'+LPVNAME[LPORD[i-1]]+'</b> no play-up standard set this week</li>');
+    wod.insertAdjacentHTML('afterend','<div class="lp-vbox"><b>Versions · '+esc(LPDIV[t.div]||'')+' does '+LPVNAME[LP_HOMEV[t.div]]+'</b><ul>'+rows.join('')+'</ul>'+(rows.length?'<i>Tap a version to see it. Did different versions? Log the easier one.</i>':'')+'</div>');}
+  var st=d.querySelectorAll('.lp-wk .lp-st')[1];var s=W.sc&&W.sc[t.id],ss=(LPS['w'+w]||{}).s;var vr=(s&&s.vr)||(ss&&ss.vr),raw=(s&&s.v)||(ss&&ss.v);
+  if(st){var bb=st.querySelector('div > b');if(bb&&/Score:/.test(bb.textContent)){bb.textContent=bb.textContent.replace(' · Intermediate','');var l=_lpVerLbl(t.div,vr,W,raw);if(l)bb.textContent+=' · '+l;}}
+  return d.innerHTML;}catch(e){return h;}};})();
+
+// ---------- coach: standard boxes in the week editor ----------
+(function(){var _c=window.lpCoach;window.lpCoach=function(){_c.apply(this,arguments);try{var b=document.querySelector('#lgOv .lg-box');if(!b||b.querySelector('.lpc-std'))return;var fill=b.querySelector('.lpc-fill');if(!fill)return;
+  var P=_lpcP(),W=(P.weeks&&P.weeks[_lpcW])||{};var ph=W.type==='time'?'finish by, e.g. 12:00':(W.type==='load'?'kg, e.g. 100':'reps, e.g. 240');
+  var row=function(v,lab){return '<label>'+lab+'<input id="lpcStd_'+v+'" class="ath-in" placeholder="'+ph+'" value="'+esc(_lpStdRaw(W,v))+'"></label>';};
+  fill.insertAdjacentHTML('beforebegin','<div class="lpc-std"><b>Play-up standards</b><p class="lg-p">A club that plays up ranks above its own division only if it hits this. Blank = playing up isn’t offered this week. Shown to everyone on Matchday.</p>'
+    +row('rx','Rx — for Division 2 clubs playing up')+row('int','Intermediate — for Division 3 clubs playing up')+'</div>');}catch(e){}};})();
+(function(){var _s=window.lpcSaveW;window.lpcSaveW=function(){try{var P=_lpcP(),w=_lpcW;var a=document.getElementById('lpcStd_rx'),c=document.getElementById('lpcStd_int');
+  if(a||c){var W=P.weeks[w]=P.weeks[w]||{};W.std={rx:a?a.value.trim():'',int:c?c.value.trim():''};_lpSCclear();}}catch(e){}return _s.apply(this,arguments);};})();
+// coach: relabel the version boxes
+(function(){var _c=window.lpCoach;window.lpCoach=function(){_c.apply(this,arguments);try{var b=document.querySelector('#lgOv .lg-box');if(!b)return;
+  var lab={rx:'Division 1 — Rx (Division 2 can play up to it)',int:'Division 2 — Intermediate (Division 1 can drop to it; Division 3 can play up to it)',sc:'Division 3 — Scaled (Divisions 1 and 2 can drop to it)'};
+  ['rx','int','sc'].forEach(function(k){var ta=b.querySelector('#lpcW_'+k);if(!ta)return;var tn=[].filter.call(ta.parentNode.childNodes,function(n){return n.nodeType===3&&n.nodeValue.trim();})[0];if(tn)tn.nodeValue=lab[k];});}catch(e){}};})();
+
+// ---------- coach: Paste & read says which version each score was ----------
+(function(){var _s=_lpcSummary;_lpcSummary=function(text){var b=_s.apply(this,arguments);try{b=b.map(function(x){return typeof x==='string'?x.replace(' · <b>Intermediate</b> (ranks below Rx)',''):x;});
+  var P=_lpcP(),k=0;lpParse(text).forEach(function(c){if(c.k!=='s')return;while(k<b.length&&!/^Score from/.test(b[k]))k++;if(k>=b.length)return;
+    var t=(P.teams||[]).filter(function(q){return q.id===c.t;})[0];if(t){var W=(P.weeks&&P.weeks[c.w])||{};var v=(c.vr&&LPVNAME[c.vr])?c.vr:LP_HOMEV[t.div];var l=_lpVerLbl(t.div,v,W,c.s);b[k]+=' · <b>'+LPVNAME[v]+'</b>'+(l?' ('+esc(l.replace(LPVNAME[v]+' · ',''))+')':'');}k++;});}catch(e){}return b;};})();
+
+// ---------- rulebook ----------
+(function(){var _r=lpRulebookHTML;lpRulebookHTML=function(){var h=_r.apply(this,arguments);try{
+  h=h.replace(/<tr><td>Division 1<\/td><td>Rx — or drop to Intermediate[\s\S]*?<\/td>/,'<tr><td>Division 1</td><td>Rx. Can drop to Intermediate or Scaled</td>')
+   .replace('<tr><td>Division 2</td><td>Intermediate</td>','<tr><td>Division 2</td><td>Intermediate. Can play up to Rx or drop to Scaled</td>')
+   .replace('<tr><td>Division 3</td><td>Scaled</td>','<tr><td>Division 3</td><td>Scaled. Can play up to Intermediate</td>');
+  var rules='<p><b>Versions.</b> Each division has its own version (above). Within a division, scores rank by version first, then by score:</p><ol class="lp-ol">'
+    +'<li>Played up <b>and hit the standard</b></li><li>Your division’s own version</li><li>Played up but missed the standard</li><li>Played down (Intermediate above Scaled)</li></ol>'
+    +'<p>The <b>standard</b> is set by the coach each week and shown on Matchday (e.g. week 1: 3 full rounds each). No standard = no playing up that week. If the two athletes did different versions, log the <b>easier</b> one. Challenges are decided the same way.</p>';
+  h=h.replace(/(<p>There are <b>three divisions<\/b>[\s\S]*?<\/table><\/div>)/,'$1'+rules);
+  h=h.split('Division 1: when should we drop to Intermediate?').join('When should we play down or up?')
+   .split('When a movement or load isn’t safe or possible for you. You still score, but below every Rx score that week.').join('Play down when a movement or load isn’t safe or possible: you still score, but below every score in your division’s own version. Play up only if you can hit the week’s standard: then you rank above your division’s own version, otherwise below it.');
+  }catch(e){}return h;};})();
+
+// ---------- art: CrossFit set Commons (Ash, 2 Jan) ----------
+['jackie-green','annie-green','dt-green','diane-green','karen-green','murph-green','cindy-green','helen-green','grace-green','fran-green'].forEach(function(k){try{if(CARD_ART_KEYS.indexOf(k)<0)CARD_ART_KEYS.push(k);}catch(e){}});
 </script></body></html>
