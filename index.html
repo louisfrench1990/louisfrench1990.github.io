@@ -13822,7 +13822,7 @@ showReveal=function(){var g=_revQ.shift();var m=document.getElementById('revMask
   else face='<div class="bnr-setf"><span class="bn-em">'+_embImg(g.emb)+'</span><b>'+esc(g.n)+'</b></div>';
   var B=[];try{if(c)B=cardBig(c.n)||[];}catch(e){}var title=isMini?g.n:isSet?(g.set+' set complete'):(B[0]&&c?(B[0]+(/KG/.test(B[1]||'')?' kg ':' ')+_bnSerName(c.s||'')):g.n);
   var kick=isMini?'Collection complete':isSet?'Set complete':({green:'Card unlocked',blue:'Card unlocked',purple:'Rare card unlocked',legendary:'Legendary card',mythic:'Mythic card',limited:'Limited card'}[t]||'Card unlocked');
-  var meta=isMini?(esc(g.set)+' set · mini-collection'):isSet?'Foil finish · 250 XP · 150 credits':(_bnRar(t)+' · '+esc(g.set)+' set'+(c?' · '+(c.no<10?'0':'')+c.no+'/'+X.all:'')+(c&&c.agx?' · age-graded':''));
+  var meta=isMini?(esc(g.set)+' set · +100 XP'):isSet?'Foil finish · 250 XP · 150 credits':(_bnRar(t)+' · '+esc(g.set)+' set'+(c?' · '+(c.no<10?'0':'')+c.no+'/'+X.all:'')+(c&&c.agx?' · age-graded':''));
   var prog='';if(c){var L=_bnSeries(X).by[c.s||X.S.name]||[];var gg=L.filter(function(x){return x.got;}).length;prog='<div class="bnr-prog"><div><b>'+esc(_bnSerName(c.s||X.S.name))+' collection</b><span>'+gg+' / '+L.length+'</span></div><span class="bn-bar"><i style="width:'+(L.length?Math.round(gg/L.length*100):0)+'%"></i></span></div>';}
   var key=c?_bnKey(X,c):'';var canPin=c&&_bnShelf().length<3&&_bnShelf().indexOf(key)<0;
   var spark='';for(var i=0;i<(t==='mythic'?8:(t==='legendary'?6:(t==='purple'?4:0)));i++)spark+='<i class="bnr-sp s'+i+'">✦</i>';
@@ -13905,13 +13905,13 @@ var _pvLogsNow=0;(function(){try{var _l=_pvLogsHTML;_pvLogsHTML=function(){_pvLo
 .bnr-mini{border-color:currentColor!important;color:currentColor!important;background:linear-gradient(160deg,rgba(255,255,255,.07),#17131d)!important}
 .bn-wrap .mn.r-green,.bn-wrap .mn-row.r-green{color:#3ecf8e}.bn-wrap .mn.r-blue,.bn-wrap .mn-row.r-blue{color:#5fb4ff}
 </style><script>/* ===== v118 (2027-01-02, Ash): mini-collections in the Binder — attainable sub-sets inside each set (all its Commons, all its
-   Uncommons), so members who'll never reach Mythic still complete things. Reward for now = the completion reveal + a ✓ stamp
-   (no XP or credits until Ash decides). Existing completions are marked seen on first load so nobody gets a burst of reveals. ===== */
+   Uncommons), so members who'll never reach Mythic still complete things. Reward = the completion reveal + a ✓ stamp + 100 XP
+   (Ash, 2 Jan; XP only moves the level, it never turns into real-prize credits). Existing completions are marked seen on first load so nobody gets a burst of reveals. ===== */
 var MN_T=[['green','Commons'],['blue','Uncommons']];
 function mnList(SM){var out=[];try{(SM||setsModel()).forEach(function(X){if(X.S.season)return;MN_T.forEach(function(T){var C=X.cards.filter(function(c){return _bnTier(c.t)===T[0];});if(C.length<2)return;var g=C.filter(function(c){return c.got;}).length;
   out.push({id:X.S.id+':'+T[0],X:X,t:T[0],name:X.S.name+' '+T[1],short:T[1],got:g,all:C.length,done:g===C.length});});});}catch(e){}return out;}
 (function(){var _g=_gotKeys;_gotKeys=function(){var o=_g.apply(this,arguments);try{mnList().forEach(function(m){if(m.done)o.push({k:'mini:'+m.id,n:m.name+' complete',mn:m.short,mt:m.t,t:'mini',set:m.X.S.name,emb:m.X.S.emb});});}catch(e){}return o;};})();
-(function(){var _c=checkReveal;checkReveal=window.checkReveal=function(){try{if(!localStorage.getItem('unranked-mini-init')){var seen=JSON.parse(localStorage.getItem('unranked-seen')||'null');if(seen){mnList().forEach(function(m){if(m.done)seen['mini:'+m.id]=1;});localStorage.setItem('unranked-seen',JSON.stringify(seen));}localStorage.setItem('unranked-mini-init','1');}}catch(e){}return _c.apply(this,arguments);};})();
+(function(){var _c=checkReveal;checkReveal=window.checkReveal=function(){try{if(!localStorage.getItem('unranked-mini-init')){var seen=JSON.parse(localStorage.getItem('unranked-seen')||'null');if(seen){mnList().forEach(function(m){if(m.done)seen['mini:'+m.id]=1;});localStorage.setItem('unranked-seen',JSON.stringify(seen));}localStorage.setItem('unranked-mini-init','1');}}catch(e){}try{mnList().forEach(function(m){if(m.done)grantXP('mini',m.id,100,false);});}catch(e){}return _c.apply(this,arguments);};})();
 function _mnRow(m){var p=Math.round(m.got/m.all*100);return '<button class="bn-row mn-row r-'+m.t+(m.done?' done':'')+'" onclick="bnSet(&#39;'+m.X.S.id+'&#39;)"><span class="bn-dot"></span><span class="bn-rt"><b>'+esc(m.name)+(m.done?' ✓':'')+'</b><em>'+m.got+' / '+m.all+'</em><span class="bn-bar"><i style="width:'+p+'%"></i></span></span><i>›</i></button>';}
 // Binder home: a Mini-collections section after "Closest next cards"
 (function(){var _h=_bnHomeHTML;_bnHomeHTML=function(){var h=_h.apply(this,arguments);try{var L=mnList();if(!L.length)return h;var done=L.filter(function(m){return m.done;});
