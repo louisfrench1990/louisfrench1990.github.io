@@ -13266,6 +13266,10 @@ html body .tr-rec.v85-exbox>.ss-sec{border-left:4px solid #27c26b!important}
 html body .tr-ath.v85-exbox>.ss-sec{border-left:4px solid #a86bff!important}
 .tr-on .hx-ttl{font-size:27px!important}
 .tr-tab.tr-off{font-size:13px;font-weight:600;opacity:.55;cursor:default}
+.rc2-top{display:flex;flex-direction:column;gap:2px;margin:4px 2px 2px}.rc2-top span{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#3ecf8e}.rc2-top b{font-family:var(--disp);font-size:40px;line-height:1;text-transform:uppercase;color:var(--txt,#fff);font-weight:400}
+.rc2-card{border-left:4px solid #3ecf8e}.rc2-card .ss-txt{font-size:15px;line-height:1.5;color:var(--txt,#fff)}
+.rc2-none b{display:block;font-size:16px;margin-bottom:4px}.rc2-none span{font-size:14px;color:var(--dim,#9a9aa8)}
+.rc2-soon{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;border:1px dashed var(--line,#2a2a33)}.rc2-soon div{font-size:14px;color:var(--dim,#9a9aa8)}
 </style><script>/* ===== v113 (1 Jan 2027, Ash): Train makes the coached class vs optional extras crystal clear.
    CLASS tab: week picker, a compact hero (artwork as a faint accent), the class plan as a numbered list of blocks (each opens for
    detail, with its minutes), Log this session, then an "End of class → Your extras" card. EXTRAS tab: "Optional training" with
@@ -13282,7 +13286,7 @@ function _trSplit(h){try{if(h.indexOf('tr-tabs')>=0)return h;var d=document.crea
   var classRows=(endAt<0?rows:rows.slice(0,endAt)).filter(function(r){return r.classList.contains('ss-sec');});
   var extraRows=[];(endAt<0?[]:rows.slice(endAt)).forEach(function(r){if(r.classList.contains('v85-exbox'))[].slice.call(r.children).forEach(function(c){extraRows.push(c);});else if(r.classList.contains('ss-sec'))extraRows.push(r);});
   var rc=null;extraRows=extraRows.filter(function(r){if(r.classList.contains('tl-rc')){rc=r;return false;}return true;});
-  var rec=extraRows.filter(function(r){return r.classList.contains('tl-stretch');}),ath=extraRows.filter(function(r){return !r.classList.contains('tl-stretch');});
+  var rec=[],ath=extraRows.filter(function(r){return !r.classList.contains('tl-stretch');});   // the stretch lives on the Recover tab now (Ash, 2 Jan)
   // class pane
   var plan=document.createElement('div');plan.className='tr-plan ss-sess tl-list';var nv=0;classRows.forEach(function(r){var sh=r.querySelector('.ss-sh');if(sh&&!r.classList.contains('tl-flush')){nv++;sh.setAttribute('data-n',String(nv).padStart(2,'0'));}plan.appendChild(r);});
   cls.appendChild(plan);
@@ -13292,7 +13296,7 @@ function _trSplit(h){try{if(h.indexOf('tr-tabs')>=0)return h;var d=document.crea
   // extras pane
   
   if(rec.length){ext.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>Recovery</b></div>');var g=document.createElement('div');g.className='tr-grp tr-rec v85-exbox';rec.forEach(function(r){g.appendChild(r);});ext.appendChild(g);}
-  if(ath.length){ext.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>Athlete programme</b></div>');var g2=document.createElement('div');g2.className='tr-grp tr-ath v85-exbox';ath.forEach(function(r){g2.appendChild(r);});ext.appendChild(g2);}
+  if(ath.length){var g2=document.createElement('div');g2.className='tr-grp tr-ath v85-exbox';ath.forEach(function(r){g2.appendChild(r);});ext.appendChild(g2);}
   if(!rec.length&&!ath.length)ext.insertAdjacentHTML('beforeend','<p class="tr-none">No extras for this day. Rest well.</p>');
   // assemble: everything above the session list stays (picker, nudges, hero)
   var sec=tw.querySelector('.td-sec');if(sec)sec.remove();ss.remove();
@@ -13305,13 +13309,17 @@ function _trSplit(h){try{if(h.indexOf('tr-tabs')>=0)return h;var d=document.crea
 (function(){var _p=window.tdPick;if(typeof _p!=='function')return;window.tdPick=function(){_trT='class';return _p.apply(this,arguments);};})();
 
 // ---------- RECOVER tab (coming soon, with today's stretch) ----------
-function _recStretch(){try{var I=_tdInfo(todayStr()),day=I&&I.day;var ids=(day&&day.tracks&&day.tracks.class)||[];var cd=null;ids.forEach(function(id){var q=piece(id);if(q&&q.type==='cooldown')cd=q;});
+function _recDay(){try{return (typeof TD_SEL!=='undefined'&&TD_SEL)||todayStr();}catch(e){return todayStr();}}
+function _recStretch(ds){try{var I=_tdInfo(ds),day=I&&I.day;var ids=(day&&day.tracks&&day.tracks.class)||[];var cd=null,cid='';ids.forEach(function(id){var q=piece(id);if(q&&q.type==='cooldown'){cd=q;cid=id;}});
   if(!cd)return '';var V=cd.variants||{};var raw=String((V.rx||V.scaled||{}).prescription||'');var body=cd.fmt==='rich'&&typeof rxFmt==='function'?rxFmt(esc(raw)):esc(raw).replace(/\n/g,'<br>');
-  return '<div class="rc2-card"><span class="rc2-k">Today’s stretch</span><b>'+esc((function(x){x=String(x||'Stretch').replace(/^[A-Z ]+—\s*/,'');return x.charAt(0).toUpperCase()+x.slice(1);})(cd.title))+'</b><div class="ss-txt rxf">'+body+'</div></div>';}catch(e){return '';}}
+  var mins='';try{var mm=day.mins&&day.mins[cid];if(mm>0)mins=mm+'′';}catch(e){}
+  return '<div class="rc2-card"><span class="rc2-k">Stretch'+(mins?' · '+mins:'')+'</span><b>'+esc((function(x){x=String(x||'Stretch').replace(/^[A-Z ]+—\s*/,'');return x.charAt(0).toUpperCase()+x.slice(1);})(cd.title))+'</b><div class="ss-txt rxf">'+body+'</div></div>';}catch(e){return '';}}
 window.openRecover=function(){var m=document.getElementById('recMask');if(!m){m=document.createElement('div');m.id='recMask';document.body.appendChild(m);}
-  m.innerHTML='<div class="rc2-in"><div class="rc2-hd"><span>Recover</span><b>Coming soon</b><em>Stretch routines by body area, rest-day sessions and help with niggles, with short videos from the coaches.</em></div>'+_recStretch()
-    +'<div class="rc2-list"><div>🧘 Routines by area: hips, back, shoulders, ankles, wrists</div><div>🛌 Rest-day flows (10–20 min)</div><div>🩹 Niggles: general mobility, and when to see a physio</div></div></div>';
-  m.classList.add('on');try{updateNav('recover');}catch(e){}try{document.body.classList.add('rec-open');}catch(e){}};
+  var ds=_recDay();var dl='';try{dl=new Date(ds+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}catch(e){}var st=_recStretch(ds);
+  m.innerHTML='<div class="rc2-in"><div class="rc2-top"><span>'+(ds===todayStr()?'Today':'')+(dl?(ds===todayStr()?' · ':'')+esc(dl):'')+'</span><b>Recover</b></div>'
+    +(st||'<div class="rc2-card rc2-none"><b>No stretch programmed for this day</b><span>Easy walk, 20–30 minutes, and plenty of water.</span></div>')
+    +'<div class="rc2-soon"><span class="rc2-k">Coming soon</span><div>Routines by area: hips, back, shoulders, ankles, wrists</div><div>Rest-day flows, 10–20 min</div><div>Niggles: general mobility, and when to see a physio</div></div></div>';
+  m.classList.add('on');try{updateNav('recover');}catch(e){}try{document.body.classList.add('rec-open');}catch(e){}try{m.scrollTop=0;}catch(e){}};
 window.closeRecover=function(){var m=document.getElementById('recMask');if(m)m.classList.remove('on');try{document.body.classList.remove('rec-open');}catch(e){}};
 (function(){var _g=window.goNav;goNav=window.goNav=function(){try{closeRecover();}catch(e){}return _g.apply(this,arguments);};})();
 (function(){try{var nav=document.getElementById('anav');if(!nav||nav.querySelector('[data-nav="recover"]'))return;var b=document.createElement('button');b.className='anav-b';b.setAttribute('data-nav','recover');b.setAttribute('onclick','openRecover()');
@@ -14027,4 +14035,27 @@ function _bkDue(){try{var n=Object.keys(ATH.v||{}).length+Object.keys(CRD.v||{})
 function _lgUpd(){var t=0;try{t=+localStorage.getItem('unranked-lg-ts')||0;}catch(e){}if(!t)return navigator.onLine===false?'Offline':'';var d=new Date(t),n=new Date();
   var hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);var day=d.toDateString()===n.toDateString()?'today '+hm:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+hm;return (navigator.onLine===false?'Offline · last updated ':'Updated ')+day;}
 (function(){var _o=openMyLog;openMyLog=function(){var r=_o.apply(this,arguments);try{if(profilePage!=='compete')return r;var tp=document.querySelector('#myLogMask .lt-top');if(tp&&!tp.querySelector('.lt-upd')){var u=_lgUpd();if(u)tp.insertAdjacentHTML('beforeend','<span class="lt-upd'+(navigator.onLine===false?' off':'')+'">'+esc(u)+'</span>');}}catch(e){}return r;};})();
+</script><style>button.bn-chip{background:rgba(255,255,255,.03);cursor:pointer;font-family:inherit;min-height:48px}
+.bn-chips2{grid-column:auto;margin:0 0 12px}
+.bn-wrap .bn-h1.r-mythic{color:#ff6fb5!important}.bn-wrap .bn-h1.r-legendary{color:#ffc23b!important}.bn-wrap .bn-h1.r-purple{color:#c48cff!important}.bn-wrap .bn-h1.r-blue{color:#5fb4ff!important}.bn-wrap .bn-h1.r-green{color:#3ecf8e!important}
+.bn-wrap button.bn-chip.on.r-mythic{background:#ff6fb5!important;color:#15151d!important;border-color:#ff6fb5}
+.bn-wrap button.bn-chip.on.r-legendary{background:#ffc23b!important;color:#15151d!important;border-color:#ffc23b}
+.bn-wrap button.bn-chip.on.r-purple{background:#c48cff!important;color:#15151d!important;border-color:#c48cff}
+.bn-wrap button.bn-chip.on.r-blue{background:#5fb4ff!important;color:#15151d!important;border-color:#5fb4ff}
+.bn-wrap button.bn-chip.on.r-green{background:#3ecf8e!important;color:#15151d!important;border-color:#3ecf8e}
+</style><script>/* ===== v120 (2027-01-02, Ash): Binder rarity chips are tappable — tap Mythic / Legendary / Rare / Uncommon / Common to see
+   all your cards of that rarity (tap again or "‹ Your binder" to go back). Recover tab now carries the day's stretch
+   (moved out of Train › Extras, in v113). ===== */
+var _bnRf='';var BN_R=[['mythic','Mythic'],['legendary','Legendary'],['purple','Rare'],['blue','Uncommon'],['green','Common']];
+window.bnRar=function(t){_bnRf=(_bnRf===t)?'':t;_bnCard='';_bnPin=0;_bnT='binder';try{if(profTab&&profTab!=='grid')setProfTab('grid');else openMyLog();}catch(e){openMyLog();}_bnTop();};
+function _bnRarHTML(t){var SM=setsModel();var got=[],left=[];SM.forEach(function(X){X.cards.forEach(function(c){if(_bnTier(c.t)!==t)return;(c.got?got:left).push({X:X,c:c});});});
+  var lab=(BN_R.filter(function(r){return r[0]===t;})[0]||['',''])[1];
+  var chips='<div class="bn-chips bn-chips2">'+BN_R.map(function(r){var n=0;SM.forEach(function(X){X.cards.forEach(function(c){if(c.got&&_bnTier(c.t)===r[0])n++;});});return '<button class="bn-chip r-'+r[0]+(r[0]===t?' on':'')+'" onclick="bnRar(&#39;'+r[0]+'&#39;)"><b>'+n+'</b>'+r[1]+'</button>';}).join('')+'</div>';
+  var body;if(got.length){body='<div class="bn-grid">'+got.map(function(f){var k=_bnKey(f.X,f.c);return '<button class="bn-slot" onclick="bnOpen(&#39;'+esc(k)+'&#39;)">'+_bnFace(f.X,f.c)+'</button>';}).join('')+'</div>';}
+  else{left.sort(function(a,b){return (b.c.p||0)-(a.c.p||0);});var cl=left[0];body='<div class="bn-card bn-emp">No '+esc(lab)+' cards yet.'+(cl?' Closest: <button class="bn-lk2" onclick="bnOpen(&#39;'+esc(_bnKey(cl.X,cl.c))+'&#39;)">'+esc(cl.c.n)+(cl.c.p>0?' · '+Math.round(cl.c.p*100)+'%':'')+' ›</button>':'')+'</div>';}
+  return '<div class="bn-wrap"><button class="bn-back" onclick="bnRar(&#39;&#39;)">‹ Your binder</button><h2 class="bn-h1 r-'+t+'">'+esc(lab)+' cards</h2><p class="bn-p">'+got.length+' collected · '+left.length+' to find</p>'+chips+body+'</div>';}
+(function(){var _h=_bnHomeHTML;_bnHomeHTML=function(){if(_bnRf)return _bnRarHTML(_bnRf);var h=_h.apply(this,arguments);
+  return h.replace(/<span class="bn-chip r-(\w+)">([\s\S]*?)<\/span>/g,function(_,t,inner){return '<button class="bn-chip r-'+t+'" onclick="bnRar(&#39;'+t+'&#39;)">'+inner+'</button>';});};})();
+(function(){var _t=window.bnTab;window.bnTab=function(k){_bnRf='';return _t.apply(this,arguments);};})();
+(function(){var _g=goNav;goNav=function(p){if(p==='home'&&profilePage!=='home')_bnRf='';return _g.apply(this,arguments);};})();
 </script></body></html>
