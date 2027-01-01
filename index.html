@@ -13567,4 +13567,274 @@ function _pvDetHTML(id){var L=_pvHist().filter(function(e){return e.id===id&&+e.
 // ---------- wire in: Progress renders this page (outermost wrapper, so earlier layout patches don't touch it) ----------
 (function(){var _o=openMyLog;openMyLog=function(){var r=_o.apply(this,arguments);try{if(profilePage==='vault'){var b=document.querySelector('#myLogMask .mlbody');if(b){b.innerHTML=pvHTML();}}}catch(e){try{console.log('v114',e);}catch(x){}}return r;};})();
 (function(){var _g=goNav;goNav=function(p){if(p==='vault'&&profilePage!=='vault'){_pvSub='';_pvDet='';_pvCal=0;_pvW=0;_pvM=null;_pvT='week';}return _g.apply(this,arguments);};})();
+</script><style>.bn-tabs{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:1fr 1fr;margin:0 -14px 14px;background:var(--bg,#121118);border-bottom:1px solid var(--line,#2a2a33)}
+.ath-wrap~.bn-tabs,.bn-tabs+.ath-wrap{margin-top:0}
+#myLogMask .mlbody>.bn-tabs{margin:0 0 14px}
+.bn-tab{background:none;border:0;border-bottom:3px solid transparent;padding:12px 4px 10px;font-size:16px;font-weight:700;color:var(--dim,#9a9aa8);cursor:pointer}.bn-tab.on{color:#ff3d8b;border-bottom-color:#ff3d8b}
+.bn-wrap{padding:0 14px 28px;display:flex;flex-direction:column}
+.bn-kick{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ff5c9d}
+.bn-h1{font-size:34px;font-weight:800;color:var(--txt,#fff);margin:2px 0 12px;line-height:1.05}
+.bn-p{font-size:14px;color:var(--dim,#9a9aa8);margin:-6px 0 12px}
+.bn-back{align-self:flex-start;background:none;border:0;padding:0;margin:0 0 6px;color:#ff5c9d;font-size:17px;font-weight:700;cursor:pointer}
+.bn-sum{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:16px;border-radius:18px;border:1px solid rgba(255,61,139,.42);background:radial-gradient(120% 120% at 100% 0%,rgba(255,61,139,.14),transparent 60%),linear-gradient(160deg,#241826,#17141d)}
+.bn-ring{--p:0;width:92px;height:92px;border-radius:50%;background:conic-gradient(#ff3d8b calc(var(--p)*1%),rgba(255,255,255,.1) 0);display:flex;align-items:center;justify-content:center;position:relative}
+.bn-ring:before{content:'';position:absolute;inset:9px;border-radius:50%;background:#1c1620}.bn-ring b{position:relative;font-family:var(--disp);font-size:30px;color:#fff;font-weight:400}
+.bn-st{display:flex;flex-direction:column;gap:2px}.bn-st b{font-family:var(--disp);font-size:44px;line-height:.95;color:#fff;font-weight:400}.bn-st b small{font-size:.7em;color:#cfcfe0}.bn-st span{font-size:15px;color:#d7d7e3}.bn-st em{font-style:normal;font-size:13px;color:var(--dim,#9a9aa8)}
+.bn-chips{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.bn-chip{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px;border-radius:10px;border:1px solid currentColor;font-size:10.5px;font-weight:700}.bn-chip b{font-family:var(--disp);font-size:22px;font-weight:400;line-height:1}
+.r-mythic{color:#ff6fb5}.r-legendary{color:#ffc23b}.r-purple{color:#c48cff}.r-blue{color:#5fb4ff}.r-green{color:#3ecf8e}.r-limited{color:#ffd84d}
+.bn-sh{display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 10px;gap:8px}.bn-sh b{font-size:18px;color:var(--txt,#fff)}.bn-sh span{font-size:12px;color:var(--dim,#9a9aa8)}
+.bn-lk2{background:none;border:0;padding:0;color:var(--dim,#c3c3cf);font-size:13px;font-weight:600;cursor:pointer}
+.bn-shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px;border-radius:18px;border:1px solid var(--line,#2a2a33);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+.bn-slot{position:relative;display:flex;flex-direction:column;gap:6px;background:none;border:0;padding:0;cursor:pointer;color:inherit;text-align:left;min-width:0}
+.bn-slot .bd-c{width:100%!important;margin:0!important}
+.bn-empty{align-items:center;justify-content:center;aspect-ratio:5/7;border-radius:12px;border:1.5px dashed rgba(255,255,255,.2);color:var(--dim,#9a9aa8)}.bn-empty span{font-size:28px}.bn-empty em{font-style:normal;font-size:11px;text-align:center;padding:0 6px}
+.bn-list{display:flex;flex-direction:column;gap:10px}
+.bn-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;padding:12px 14px;border-radius:16px;border:1px solid var(--line,#2a2a33);background:rgba(255,255,255,.03);text-align:left;cursor:pointer;border-left:4px solid currentColor}
+.bn-row .bn-rt,.bn-set .bn-rt,.bn-arch .bn-rt{display:flex;flex-direction:column;gap:3px;min-width:0;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer}
+.bn-rt b{font-size:16px;color:var(--txt,#fff)}.bn-rt em{font-style:normal;font-size:12.5px;color:var(--dim,#9a9aa8)}
+.bn-row>i,.bn-set>i,.bn-arch>i{font-style:normal;font-size:22px;color:var(--dim,#9a9aa8)}
+.bn-dot{width:10px;height:10px;border-radius:50%;background:currentColor}
+.bn-nx{grid-template-columns:1fr auto;cursor:default}
+.bn-bar{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:4px}.bn-bar i{display:block;height:100%;border-radius:99px;background:currentColor}
+.bn-chase{padding:9px 14px;border-radius:12px;border:1px solid currentColor;background:rgba(255,255,255,.04);color:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.bn-sets{display:flex;flex-direction:column;gap:10px}
+.bn-set{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;width:100%;padding:12px 14px;border-radius:16px;border:1px solid var(--line,#2a2a33);background:rgba(255,255,255,.03);text-align:left;color:#c48cff;cursor:pointer}
+.bn-set.season{border-color:rgba(255,194,59,.45);background:linear-gradient(160deg,#2a2314,#17141d);color:#ffc23b}.bn-set.done{border-color:rgba(255,194,59,.6);color:#ffc23b}
+.bn-em{width:58px;height:58px;display:flex;align-items:center;justify-content:center}.bn-em img{width:100%;height:100%;object-fit:contain}
+.bn-tag{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:currentColor}
+.bn-arch{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:10px;padding:14px;border-radius:16px;border:1px solid var(--line,#2a2a33);background:rgba(255,255,255,.03);text-align:left;cursor:pointer}
+.bn-fine{font-size:12px;color:var(--dim,#9a9aa8);text-align:center;margin:16px 0 4px}
+.bn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px;border-radius:18px;border:1px solid var(--line,#2a2a33);background:rgba(255,255,255,.02)}
+.bn-req{font-style:normal;font-size:11px;line-height:1.25;color:var(--dim,#9a9aa8);text-align:center}
+.bn-lk{position:relative;aspect-ratio:5/7;border-radius:12px;border:1.5px solid currentColor;background:radial-gradient(90% 60% at 50% 40%,rgba(255,255,255,.06),transparent),#1a1720;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden}
+.bn-lk:before{content:'';position:absolute;inset:6px;border-radius:8px;border:1px solid currentColor;opacity:.35}
+.bn-hex{position:absolute;inset:18% 14%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:currentColor;opacity:.08}
+.bn-q{font-family:var(--disp);font-size:46px;line-height:1;color:currentColor}.bn-lt{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--dim,#c3c3cf)}
+.bn-lk b{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}.bn-lk em{position:absolute;top:7px;right:9px;font-style:normal;font-size:9px;color:var(--dim,#9a9aa8)}
+.bn-lk.r-mythic{background:radial-gradient(90% 60% at 50% 40%,rgba(255,111,181,.14),transparent),#1f1620}.bn-lk.r-legendary{background:radial-gradient(90% 60% at 50% 40%,rgba(255,194,59,.14),transparent),#201c14}
+.bn-nxt{aspect-ratio:5/7;border-radius:12px;border:1px solid var(--line,#2a2a33);background:rgba(255,255,255,.03);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px;text-align:center}
+.bn-nxt span{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.bn-nxt b{font-family:var(--disp);font-size:30px;font-weight:400;line-height:1}.bn-nxt em{font-style:normal;font-size:12px;color:var(--txt,#fff)}.bn-nxt i{font-style:normal;font-size:12px;font-weight:700}.bn-nxt small{font-size:10px;color:var(--dim,#9a9aa8)}
+.bn-nxt button{margin-top:4px;padding:6px 8px;border-radius:9px;border:1px solid currentColor;background:rgba(255,255,255,.04);color:inherit;font-weight:800;font-size:11px;cursor:pointer}
+.bn-shead{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;padding:14px;border-radius:18px;border:1px solid rgba(196,140,255,.4);background:linear-gradient(160deg,#211a2b,#17141d);color:#c48cff}
+.bn-shead.done{border-color:rgba(255,194,59,.7);background:linear-gradient(160deg,#3a2e12,#1c1710);color:#ffc23b}
+.bn-em2{width:72px;height:72px}.bn-sname{font-family:var(--disp);font-size:40px!important;font-weight:400;line-height:1;color:currentColor!important}
+.bn-srow{display:flex;justify-content:space-between;font-size:14px;color:var(--txt,#fff);font-weight:700}.bn-pc{color:currentColor}.bn-bar2{height:8px}.bn-rew{font-style:normal;font-size:12.5px!important;font-weight:700;color:currentColor!important;margin-top:4px}
+.bn-sers{display:flex;gap:8px;overflow-x:auto;margin:12px -14px 0;padding:0 14px 4px;scrollbar-width:none}.bn-sers::-webkit-scrollbar{display:none}
+.bn-ser{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:78px;padding:8px 10px;border-radius:12px;border:1px solid var(--line,#2a2a33);background:rgba(255,255,255,.03);color:var(--dim,#c3c3cf);cursor:pointer}
+.bn-ser b{font-size:14px}.bn-ser span{font-size:12px}.bn-ser.on{border-color:#ff3d8b;background:rgba(255,61,139,.12);color:#ff7fb0}
+.bn-ch{display:flex;justify-content:space-between;align-items:center}.bn-rp{padding:6px 12px;border-radius:10px;border:1px solid currentColor;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.bn-stage{position:relative;display:flex;justify-content:center;padding:20px 0 14px}
+.bn-stage:before{content:'';position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed currentColor;opacity:.25;background:radial-gradient(circle,rgba(255,255,255,.05),transparent 65%)}
+.bn-big{position:relative;width:min(62%,240px)}.bn-big .bd-c,.bn-big .bn-lk{width:100%!important}
+.bn-ct{font-family:var(--disp);font-size:34px;text-align:center;line-height:1.05;text-transform:uppercase}.bn-cm{text-align:center;font-size:13px;color:var(--dim,#9a9aa8);margin:4px 0 14px}
+.bn-card{border:1px solid var(--line,#2a2a33);border-radius:16px;background:rgba(255,255,255,.03);padding:14px}
+.bn-hn{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bn-hn span{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim,#9a9aa8)}.bn-hn b{font-size:17px;color:var(--txt,#fff)}.bn-hn .bn-r{text-align:right}.bn-hn .bn-r b{color:currentColor}
+.bn-hn p{grid-column:1/-1;margin:4px 0 0;text-align:center;font-size:13px;color:var(--dim,#c3c3cf)}
+.bn-big-btn{width:100%;margin-top:12px;padding:14px;border-radius:14px;border:1px solid currentColor;background:rgba(255,255,255,.06);font-size:17px;font-weight:800;cursor:pointer;color:inherit}
+.bn-note{margin-top:10px}.bn-note b{display:block;font-size:15px;color:var(--txt,#fff)}.bn-note span{font-size:13px;color:var(--dim,#9a9aa8)}
+.bn-btns{display:flex;flex-direction:column;gap:10px}.bn-sec{width:100%;padding:13px;border-radius:14px;border:1px solid rgba(255,61,139,.45);background:rgba(255,61,139,.1);color:#ff5c9d;font-size:16px;font-weight:700;cursor:pointer}
+.bn-nxl{margin-top:12px}
+.bn-pinb{font-size:11px;font-weight:800;text-align:center;color:var(--dim,#9a9aa8)}.bn-slot.pinned .bn-pinb{color:#ffc23b}.bn-slot.pinned .bd-c{outline:2px solid #ffc23b;outline-offset:2px;border-radius:12px}
+.bn-done{margin-top:14px;padding:14px;border-radius:14px;border:0;background:#ff3d8b;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+.bn-emp{font-size:14px;color:var(--dim,#9a9aa8)}
+#myLogMask .mlbody .set-log{margin-top:14px}
+/* Train › Class chase line */
+.tr-chases{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.tr-chase{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;width:100%;padding:10px 14px;border-radius:14px;border:1px solid var(--line,#2a2a33);border-left:4px solid currentColor;background:rgba(255,255,255,.03);text-align:left;cursor:pointer}
+.tr-ck{grid-row:1/3;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:currentColor;writing-mode:horizontal-tb}
+.tr-chase b{font-size:15px;color:var(--txt,#fff)}.tr-chase em{grid-column:2;font-style:normal;font-size:12px;color:var(--dim,#9a9aa8)}.tr-chase i{grid-row:1/3;grid-column:3;font-style:normal;font-size:20px;color:var(--dim,#9a9aa8)}
+/* reveal */
+.bnr-mask{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 35%,#231a30,#0c0b10 70%);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.bnr-in{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.bnr-rp{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--dim,#9a9aa8)}
+.bnr-kick{font-family:var(--disp);font-size:46px;line-height:1;color:currentColor;opacity:0;transform:translateY(8px);transition:.4s}
+.bnr-sub{font-size:15px;color:#cfcfe0;margin-top:4px;opacity:0;transition:.4s .1s}
+.bnr-in.lit .bnr-kick,.bnr-in.lit .bnr-sub{opacity:1;transform:none}
+.bnr-stage{position:relative;width:100%;display:flex;justify-content:center;padding:22px 0 16px}
+.bnr-halo{position:absolute;left:50%;top:50%;width:320px;height:320px;transform:translate(-50%,-50%) scale(.6);border-radius:50%;border:1px dashed currentColor;background:radial-gradient(circle,currentColor 0,transparent 62%);opacity:0;transition:opacity .6s,transform .8s}
+.bnr-in.lit .bnr-halo{opacity:.18;transform:translate(-50%,-50%) scale(1)}
+.r-green .bnr-halo,.r-blue .bnr-halo{background:none}.r-green.lit .bnr-halo,.r-blue.lit .bnr-halo{opacity:.3}
+.bnr-card{position:relative;width:min(64vw,250px);aspect-ratio:5/7;perspective:1000px}
+.bnr-back,.bnr-front{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.bnr-back{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px solid currentColor;background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 8px,transparent 8px 16px),#17131d}
+.bnr-back b{font-family:var(--disp);font-size:64px;color:currentColor;font-weight:400;line-height:1}.bnr-back span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim,#c3c3cf)}
+.bnr-front{transform:rotateY(180deg);overflow:hidden}.bnr-front .bd-c{width:100%!important;height:100%;margin:0!important}
+.bnr-card.flip .bnr-back{transform:rotateY(-180deg)}.bnr-card.flip .bnr-front{transform:rotateY(0)}
+.bnr-card.calm .bnr-back{display:none}.bnr-card.calm .bnr-front{transform:none;transition:none}
+.bnr-card.build{animation:bnrShake .5s ease-in-out infinite}.bnr-card.flip{animation:none}
+.r-green .bnr-card.build,.r-blue .bnr-card.build{animation:none}
+@keyframes bnrShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.2deg) scale(1.01)}75%{transform:rotate(1.2deg) scale(1.01)}}
+.bnr-foil{position:absolute;inset:0;pointer-events:none;border-radius:14px;opacity:0}
+.r-purple .bnr-card.shown{box-shadow:0 0 40px rgba(196,140,255,.45);border-radius:14px}
+.r-legendary .bnr-card.shown{box-shadow:0 0 50px rgba(255,194,59,.5);border-radius:14px}
+.r-legendary .bnr-card.shown .bnr-foil{opacity:1;background:linear-gradient(115deg,transparent 30%,rgba(255,226,140,.55) 45%,rgba(255,255,255,.7) 50%,rgba(255,226,140,.55) 55%,transparent 70%);background-size:250% 100%;animation:bnrSweep 2.4s ease-in-out 2;mix-blend-mode:screen}
+.r-mythic .bnr-card.shown{box-shadow:0 0 60px rgba(255,111,181,.55);border-radius:14px}
+.r-mythic .bnr-card.shown .bnr-foil{opacity:.55;background:linear-gradient(125deg,#ff6fb5,#ffc23b,#3ecf8e,#5fb4ff,#c48cff,#ff6fb5);background-size:300% 300%;mix-blend-mode:color-dodge;animation:bnrIri 4s linear infinite}
+@keyframes bnrSweep{0%{background-position:150% 0}100%{background-position:-50% 0}}
+@keyframes bnrIri{0%{background-position:0 50%}100%{background-position:300% 50%}}
+.bnr-sp{position:absolute;font-style:normal;color:currentColor;font-size:22px;opacity:0;transform:scale(.3);transition:.5s}
+.bnr-in.lit .bnr-sp{opacity:.9;transform:scale(1)}
+.bnr-sp.s0{left:12%;top:18%}.bnr-sp.s1{right:10%;top:30%}.bnr-sp.s2{left:16%;bottom:18%}.bnr-sp.s3{right:14%;bottom:14%}.bnr-sp.s4{left:30%;top:4%;font-size:16px}.bnr-sp.s5{right:28%;bottom:2%;font-size:16px}.bnr-sp.s6{left:4%;top:48%;font-size:14px}.bnr-sp.s7{right:4%;top:60%;font-size:14px}
+.bnr-title{font-family:var(--disp);font-size:36px;line-height:1.05;color:#fff;text-transform:uppercase;margin-top:6px}
+.bnr-meta{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:currentColor;margin-top:4px}
+.bnr-prog{width:100%;margin-top:16px;padding:12px 14px;border-radius:14px;border:1px solid currentColor;background:rgba(255,255,255,.04);text-align:left}.bnr-prog div{display:flex;justify-content:space-between}.bnr-prog b{color:#fff;font-size:15px}.bnr-prog span{color:currentColor;font-weight:800}
+.bnr-btns{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.bnr-pin{padding:13px;border-radius:14px;border:1px solid currentColor;background:rgba(255,255,255,.06);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.bnr-go{padding:14px;border-radius:14px;border:0;background:#ff3d8b;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+.bnr-setf{width:100%;height:100%;border-radius:14px;border:2px solid #ffc23b;background:linear-gradient(160deg,#3a2e12,#17131d);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#ffc23b}
+.bnr-setf .bn-em{width:60%;height:auto;aspect-ratio:1}.bnr-setf b{font-family:var(--disp);font-size:34px;font-weight:400}.bnr-setf em{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+@media (prefers-reduced-motion: reduce){.bnr-card,.bnr-card *,.bnr-kick,.bnr-sub,.bnr-halo,.bnr-sp{animation:none!important;transition:none!important}.bnr-kick,.bnr-sub{opacity:1;transform:none}}
+.bn-wrap .r-mythic,.bnr-mask .r-mythic,.tr-chase.r-mythic{color:#ff6fb5}.bn-wrap .r-legendary,.bnr-mask .r-legendary,.tr-chase.r-legendary{color:#ffc23b}.bn-wrap .r-purple,.bnr-mask .r-purple,.tr-chase.r-purple{color:#c48cff}.bn-wrap .r-blue,.bnr-mask .r-blue,.tr-chase.r-blue{color:#5fb4ff}.bn-wrap .r-green,.bnr-mask .r-green,.tr-chase.r-green{color:#3ecf8e}
+.bn-wrap .bn-slot .bd-c{aspect-ratio:5/7;height:auto!important}
+.bn-wrap .bn-nxt button{background:rgba(255,255,255,.04)!important;color:inherit!important;border:1px solid currentColor!important;box-shadow:none!important;min-height:0}
+.bn-wrap .bn-big-btn{background:rgba(255,255,255,.05)!important;color:inherit!important;border:1.5px solid currentColor!important;box-shadow:none!important}
+.bn-wrap .bn-chase{background:rgba(255,255,255,.04)!important;color:inherit!important;border:1px solid currentColor!important;box-shadow:none!important}
+.bn-wrap .bn-log{margin-top:14px}
+.bn-grid{align-items:start}
+.bn-wrap .bn-big-btn.r-mythic,.bn-wrap .bn-row.r-mythic .bn-chase{color:#ff6fb5!important}
+.bn-wrap .bn-big-btn.r-legendary,.bn-wrap .bn-row.r-legendary .bn-chase{color:#ffc23b!important}
+.bn-wrap .bn-big-btn.r-purple,.bn-wrap .bn-row.r-purple .bn-chase{color:#c48cff!important}
+.bn-wrap .bn-big-btn.r-blue,.bn-wrap .bn-row.r-blue .bn-chase{color:#5fb4ff!important}
+.bn-wrap .bn-big-btn.r-green,.bn-wrap .bn-row.r-green .bn-chase{color:#3ecf8e!important}
+</style><script>
+/* ===== v115 (2027-01-02): the Binder (Ash, from his mock-ups + Claude review).
+   Athlete = Profile | Binder tabs. Binder home: collection summary, trophy shelf (pin 3), what you're chasing, closest next cards
+   (smallest gap first, from each card's own progress), your sets. Set page: movement chips, numbered slots with gaps, locked cards
+   show rarity + exact requirement (art stays hidden), a Next unlock tile. Tap a card: inspect / replay / pin / chase.
+   Chase = the existing chase list (max 2); cards with a 6-week plan keep it in Train › Extras, every chase shows as one line on
+   Train › Class. Reveal: full screen with the real art, effects by rarity, calm under reduced motion. No random unlocks. ===== */
+var _bnT='profile',_bnSer={},_bnCard='',_bnPin=0;
+function _bnTier(t){return t==='gold'?'purple':(t||'green');}
+function _bnRar(t){t=_bnTier(t);try{return (RAR[t]||RAR.green)[0];}catch(e){return t;}}
+function _bnShelf(){try{var a=JSON.parse(localStorage.getItem('unranked-shelf')||'[]');return Array.isArray(a)?a.slice(0,3):[];}catch(e){return [];}}
+function _bnSaveShelf(a){try{localStorage.setItem('unranked-shelf',JSON.stringify(a.slice(0,3)));}catch(e){}}
+function _bnKey(x,c){return x.S.id+'|'+c.n;}
+function _bnFind(key){var p=String(key).split('|');var id=p.shift(),n=p.join('|');var SM=[];try{SM=setsModel();}catch(e){}var X=SM.filter(function(x){return x.S.id===id;})[0];if(!X)return null;var c=X.cards.filter(function(k){return k.n===n;})[0];return c?{X:X,c:c}:null;}
+function _bnKeyByName(n){try{var SM=setsModel();for(var i=0;i<SM.length;i++){var c=SM[i].cards.filter(function(k){return k.n===n;})[0];if(c)return SM[i].S.id+'|'+n;}}catch(e){}return '';}
+function _bnSeries(X){var by={},order=[];X.cards.forEach(function(c){var s=c.s||X.S.name;if(!by[s]){by[s]=[];order.push(s);}by[s].push(c);});var pref=(X.S.series||[]);order.sort(function(a,b){var ia=pref.indexOf(a),ib=pref.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib);});return {by:by,order:order};}
+function _bnSerName(s){return s==='Bench'?'Bench press':s;}
+// how far to go, in the card's own units where the app knows them
+function _bnGap(c){try{var o=(typeof chaseInfo==='function')?chaseInfo(c):null;if(o&&o.cur&&o.tg){var tgt=o.eff||o.tg.v;if(o.tg.u==='s'){var d=Math.round(o.cur-tgt);if(d>0)return (d>=60?Math.floor(d/60)+':'+('0'+d%60).slice(-2):d+'s')+' faster to go';}else{var g=Math.round((tgt-o.cur)*2)/2;if(g>0)return g+' '+(o.tg.u||'kg')+' to go';}}}catch(e){}
+  var m=/^Log (\d+) sessions/.exec(c.how||'');if(m&&c.p>0){var n=Math.max(1,Math.round(+m[1]*(1-c.p)));return '≈'+n+' more session'+(n===1?'':'s');}
+  if(c.p>0)return Math.round(c.p*100)+'% of the way';return '';}
+function _bnChasing(n){try{return CHASES.some(function(x){return x.n===n;});}catch(e){return false;}}
+function _bnPlan(c){try{return !!(typeof chaseInfo==='function'&&chaseInfo(c));}catch(e){return false;}}
+function _bnNext(){var out=[];try{setsModel().forEach(function(X){if(X.S.season)return;var S=_bnSeries(X);S.order.forEach(function(s){var nx=S.by[s].filter(function(c){return !c.got;})[0];if(nx&&nx.p>0&&!_bnChasing(nx.n))out.push({X:X,c:nx});});});}catch(e){}
+  out.sort(function(a,b){return (b.c.p||0)-(a.c.p||0);});return out;}
+function _bnLocked(c,all){var t=_bnTier(c.t);var num=(c.no<10?'0':'')+c.no+'/'+(all<10?'0':'')+all;return '<div class="bn-lk r-'+t+'"><span class="bn-hex"></span><span class="bn-q">?</span><span class="bn-lt">Locked</span><b>'+esc(_bnRar(t))+'</b><em>'+num+'</em></div>';}
+function _bnFace(X,c){return c.got?_bdSlot(c,X.all,_embImg(X.S.emb)):_bnLocked(c,X.all);}
+function _bnTabs(){return '<div class="bn-tabs"><button class="bn-tab'+(_bnT==='profile'?' on':'')+'" onclick="bnTab(&#39;profile&#39;)">Profile</button><button class="bn-tab'+(_bnT==='binder'?' on':'')+'" onclick="bnTab(&#39;binder&#39;)">Binder</button></div>';}
+window.bnTab=function(k){_bnT=k;try{VTAB='cards';}catch(e){}_bnCard='';_bnPin=0;try{if(profTab&&profTab!=='grid'){setProfTab('grid');}else openMyLog();}catch(e){try{openMyLog();}catch(x){}}_bnTop();};
+function _bnTop(){try{var b=document.querySelector('#myLogMask .mlbody');if(b)b.scrollTop=0;window.scrollTo(0,0);}catch(e){}}
+window.bnSet=function(id){_bnCard='';_bnPin=0;_bnT='binder';setProfTab('set:'+id);_bnTop();};
+window.bnSer=function(id,s){_bnSer[id]=s;openMyLog();};
+window.bnOpen=function(key){_bnCard=key;_bnT='binder';openMyLog();_bnTop();};
+window.bnClose=function(){_bnCard='';openMyLog();_bnTop();};
+window.bnPinMode=function(on){_bnPin=on?1:0;_bnCard='';openMyLog();_bnTop();};
+window.bnPin=function(key){var a=_bnShelf();var i=a.indexOf(key);if(i>=0)a.splice(i,1);else{if(a.length>=3){try{showToast('Your shelf holds 3 cards. Unpin one first.');}catch(e){}return;}a.push(key);}_bnSaveShelf(a);try{showToast(i>=0?'Taken off your shelf':'Pinned to your trophy shelf');}catch(e){}openMyLog();};
+window.bnChase=function(key){var f=_bnFind(key);if(!f)return;if(_bnChasing(f.c.n)){var i=CHASES.findIndex(function(x){return x.n===f.c.n;});if(i>=0){CHASES.splice(i,1);saveCHASES();}try{showToast('Stopped chasing '+f.c.n);}catch(e){}openMyLog();return;}
+  if(CHASES.length>=2){try{showToast('You can chase 2 cards at once. Stop one first.');}catch(e){}return;}chasePick(f.c.n);try{if(profilePage==='home')openMyLog();}catch(e){}};
+window.bnChaseOpen=function(i){var c=CHASES[i];if(!c)return;var k=_bnKeyByName(c.n);try{goNav('home');}catch(e){}_bnT='binder';_bnCard=k;_bnPin=0;try{if(profTab!=='grid')setProfTab('grid');else openMyLog();}catch(e){openMyLog();}_bnTop();};
+window.bnReplay=function(key){var f=_bnFind(key);if(!f||!f.c.got)return;_revQ=[{k:f.X.S.id+':'+f.c.n,n:f.c.n,t:f.c.t,set:f.X.S.name,emb:f.X.S.emb,replay:1}];_revOn=true;showReveal();};
+
+// ---------- binder home ----------
+function _bnHomeHTML(){var SM=setsModel();var tot=0,got=0,done=0,cnt={mythic:0,legendary:0,purple:0,blue:0,green:0};SM.forEach(function(x){tot+=x.all;got+=x.got;if(x.done)done++;x.cards.forEach(function(c){if(c.got){var t=_bnTier(c.t);if(cnt[t]!=null)cnt[t]++;}});});
+  var pc=tot?Math.round(got/tot*100):0;
+  var sum='<div class="bn-sum"><div class="bn-ring" style="--p:'+pc+'"><b>'+pc+'%</b></div><div class="bn-st"><b>'+got+' <small>/ '+tot+'</small></b><span>cards collected</span><em>'+done+' / '+SM.length+' sets completed</em></div>'
+    +'<div class="bn-chips">'+[['mythic','Mythic'],['legendary','Legendary'],['purple','Rare'],['blue','Uncommon'],['green','Common']].map(function(r){return '<span class="bn-chip r-'+r[0]+'"><b>'+cnt[r[0]]+'</b>'+r[1]+'</span>';}).join('')+'</div></div>';
+  // trophy shelf
+  var sh=_bnShelf().map(function(k){return _bnFind(k);}).filter(function(f){return f&&f.c.got;});
+  var shelf='<div class="bn-sh"><b>Your trophy shelf</b><button class="bn-lk2" onclick="bnPinMode(1)">'+(sh.length?'Change ›':'Pin favourites ›')+'</button></div><div class="bn-shelf">'
+    +sh.map(function(f){return '<button class="bn-slot" onclick="bnOpen(&#39;'+esc(_bnKey(f.X,f.c))+'&#39;)">'+_bnFace(f.X,f.c)+'</button>';}).join('')
+    +(sh.length<3?'<button class="bn-slot bn-empty" onclick="bnPinMode(1)"><span>＋</span><em>'+(got?'Pin a card':'Your first card goes here')+'</em></button>':'')+'</div>';
+  // chasing
+  var ch='';try{if(CHASES.length)ch='<div class="bn-sh"><b>Chasing</b><span>'+CHASES.length+' of 2</span></div><div class="bn-list">'+CHASES.map(function(c,i){var k=_bnKeyByName(c.n),f=_bnFind(k);if(!f)return '';var g=f.c.got?'Earned ✓':_bnGap(f.c);var t=_bnTier(f.c.t);
+    return '<button class="bn-row r-'+t+'" onclick="bnOpen(&#39;'+esc(k)+'&#39;)"><span class="bn-dot"></span><span class="bn-rt"><b>'+esc(f.c.n)+'</b><em>'+esc(_bnRar(t))+' · '+esc(f.X.S.name)+(g?' · '+esc(g):'')+'</em><span class="bn-bar"><i style="width:'+Math.round((f.c.got?1:(f.c.p||0))*100)+'%"></i></span></span><i>›</i></button>';}).join('')+'</div>';}catch(e){}
+  // closest next cards
+  var N=_bnNext().slice(0,3);var nx=N.length?'<div class="bn-sh"><b>Closest next cards</b><span>smallest gap first</span></div><div class="bn-list">'+N.map(function(o){var t=_bnTier(o.c.t),k=_bnKey(o.X,o.c),g=_bnGap(o.c);
+    return '<div class="bn-row bn-nx r-'+t+'"><button class="bn-rt" onclick="bnOpen(&#39;'+esc(k)+'&#39;)"><b>'+esc(o.c.n)+'</b><em>'+esc(_bnRar(t))+' · '+esc(o.X.S.name)+(g?' · '+esc(g):'')+'</em><span class="bn-bar"><i style="width:'+Math.round((o.c.p||0)*100)+'%"></i></span></button><button class="bn-chase" onclick="bnChase(&#39;'+esc(k)+'&#39;)">Chase</button></div>';}).join('')+'</div>':'';
+  // sets
+  var sets='<div class="bn-sh"><b>Your sets</b><span>'+SM.length+' sets</span></div><div class="bn-sets">'+SM.map(function(x){var p=x.all?Math.round(x.got/x.all*100):0;var S=x.S;
+    return '<button class="bn-set'+(x.done?' done':'')+(S.season?' season':'')+'" onclick="bnSet(&#39;'+S.id+'&#39;)"><span class="bn-em">'+_embImg(S.emb)+'</span><span class="bn-rt"><span class="bn-tag">'+(S.season?'✦ Season set · until '+esc(_bnDate(S.ends)):(x.done?'★ Foil set':'Set'))+'</span><b>'+esc(S.name)+'</b><em>'+x.got+' / '+x.all+' collected</em><span class="bn-bar"><i style="width:'+p+'%"></i></span></span><i>›</i></button>';}).join('')+'</div>';
+  var arch=(typeof openSeasons==='function')?'<button class="bn-arch" onclick="openSeasons()"><span class="bn-rt"><b>Season archive</b><em>Your finished season cards</em></span><i>›</i></button>':'';
+  return '<div class="bn-wrap"><div class="bn-kick">The collection</div><h2 class="bn-h1">Your binder</h2>'+sum+shelf+ch+nx+sets+arch+'<p class="bn-fine">Every card is earned by something you actually did. Nothing is random.</p></div>';}
+function _bnDate(d){try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});}catch(e){return d;}}
+function _bnPinHTML(){var sh=_bnShelf();var all=[];setsModel().forEach(function(x){x.cards.forEach(function(c){if(c.got)all.push({X:x,c:c});});});
+  all.sort(function(a,b){var R=['mythic','legendary','purple','blue','green','limited'];return R.indexOf(_bnTier(a.c.t))-R.indexOf(_bnTier(b.c.t));});
+  return '<div class="bn-wrap"><button class="bn-back" onclick="bnPinMode(0)">‹ Your binder</button><h2 class="bn-h1">Trophy shelf</h2><p class="bn-p">Pick up to 3 cards to show at the top of your binder. '+sh.length+' of 3 pinned.</p>'
+    +(all.length?'<div class="bn-grid">'+all.map(function(f){var k=_bnKey(f.X,f.c);var on=sh.indexOf(k)>=0;return '<button class="bn-slot'+(on?' pinned':'')+'" onclick="bnPin(&#39;'+esc(k)+'&#39;)">'+_bnFace(f.X,f.c)+'<span class="bn-pinb">'+(on?'★ Pinned':'Pin')+'</span></button>';}).join('')+'</div>':'<div class="bn-card bn-emp">No cards yet. Log a session or a test and your first card drops.</div>')
+    +'<button class="bn-done" onclick="bnPinMode(0)">Done</button></div>';}
+
+// ---------- set page ----------
+function _bnSetHTML(id,setLog){var X=setsModel().filter(function(x){return x.S.id===id;})[0];if(!X)return '';var S=X.S;var pc=X.all?Math.round(X.got/X.all*100):0;
+  var rew=X.done?'★ Set complete · foil finish · rewards collected':('Complete it: foil finish · '+(S.season?'500':'250')+' XP · '+(S.season?'300':'150')+' credits');
+  var head='<div class="bn-shead'+(X.done?' done':'')+'"><span class="bn-em bn-em2">'+_embImg(S.emb)+'</span><div class="bn-rt"><b class="bn-sname">'+esc(S.name)+'</b><div class="bn-srow"><span>'+X.got+' / '+X.all+' collected</span><span class="bn-pc">'+pc+'%</span></div><span class="bn-bar bn-bar2"><i style="width:'+pc+'%"></i></span><em class="bn-rew">'+rew+'</em></div></div>';
+  var SR=_bnSeries(X);var cards=X.cards,chips='',lab=S.name;
+  if(!S.season&&SR.order.length>1){var cur=_bnSer[id];if(!cur||!SR.by[cur]){cur=SR.order.filter(function(s){return SR.by[s].some(function(c){return !c.got;})&&SR.by[s].some(function(c){return c.got;});})[0]||SR.order[0];}
+    chips='<div class="bn-sers">'+SR.order.map(function(s){var L=SR.by[s],g=L.filter(function(c){return c.got;}).length;return '<button class="bn-ser'+(s===cur?' on':'')+'" onclick="bnSer(&#39;'+id+'&#39;,&#39;'+esc(s).replace(/&#39;/g,'')+'&#39;)"><b>'+esc(_bnSerName(s))+'</b><span>'+g+'/'+L.length+'</span></button>';}).join('')+'</div>';cards=SR.by[cur];lab=_bnSerName(cur);}
+  var g=cards.filter(function(c){return c.got;}).length;var nx=cards.filter(function(c){return !c.got;})[0];
+  var grid=cards.map(function(c){var k=_bnKey(X,c);return '<button class="bn-slot" onclick="bnOpen(&#39;'+esc(k)+'&#39;)">'+_bnFace(X,c)+(c.got?'':'<em class="bn-req">'+esc(String(c.how||'').replace(/ \(age-graded for \d+\)$/,''))+'</em>')+'</button>';}).join('');
+  if(nx){var B=[];try{B=cardBig(nx.n)||[];}catch(e){}var k2=_bnKey(X,nx),t=_bnTier(nx.t);var gp=_bnGap(nx);
+    grid+='<div class="bn-nxt r-'+t+'"><span>Next unlock</span><b>'+esc(B[0]?B[0]+(B[1]&&/KG/.test(B[1])?' kg':''):nx.n)+'</b><em>'+esc(B[0]?_bnSerName(nx.s||''):'')+'</em><i>'+esc(_bnRar(t))+'</i>'+(gp?'<small>'+esc(gp)+'</small>':'')+'<button onclick="bnChase(&#39;'+esc(k2)+'&#39;)">'+(_bnChasing(nx.n)?'Chasing ✓':'Chase ›')+'</button></div>';}
+  return '<div class="bn-wrap"><button class="bn-back" onclick="bnTab(&#39;binder&#39;)">‹ All sets</button>'+head+chips
+    +'<div class="bn-sh"><b>'+esc(lab)+'</b><span>'+g+' / '+cards.length+' collected</span></div><div class="bn-grid">'+grid+'</div>'
+    +'<p class="bn-fine">Tap a card to inspect it · locked art stays hidden until you earn it'+(agK()>1?' · targets age-graded for '+_agAge():'')+'</p>'+(function(){try{var L=(typeof SET_LOG!=='undefined')&&SET_LOG[id];if(L)return '<button class="btn-primary set-log bn-log" onclick="setProfTab(&#39;'+L[0]+'&#39;)">＋ '+esc(L[1])+'</button>';}catch(e){}return '<span class="set-log" hidden></span>';})()+'</div>';}
+
+// ---------- one card ----------
+function _bnCardHTML(key){var f=_bnFind(key);if(!f)return '';var X=f.X,c=f.c,S=X.S,t=_bnTier(c.t);var SR=_bnSeries(X);var L=SR.by[c.s||S.name]||[c];
+  var hi=L.filter(function(x){return x.got;}).slice(-1)[0];var nx=L.filter(function(x){return !x.got;})[0];var B=[];try{B=cardBig(c.n)||[];}catch(e){}
+  var title=B[0]?(B[0]+(B[1]?' '+B[1].toLowerCase().replace('kg total','kg total').replace(/^kg$/,'kg'):'')+' '+_bnSerName(c.s||'')).replace(/\s+/g,' '):c.n;
+  var back='<button class="bn-back" onclick="bnClose()">‹ '+esc(S.name)+'</button>';
+  var h=back+'<div class="bn-ch"><h2 class="bn-h1">'+(c.got?'Your card':'Next unlock')+'</h2><span class="bn-rp r-'+t+'">'+esc(_bnRar(t))+'</span></div>'
+    +'<div class="bn-stage r-'+t+(c.got?' got':'')+'"><div class="bn-big">'+_bnFace(X,c)+'</div></div>'
+    +'<div class="bn-ct r-'+t+'">'+esc(title)+'</div><div class="bn-cm">'+esc(S.name)+' · card '+((c.no<10?'0':'')+c.no)+'/'+X.all+(c.got?(c.d?' · earned '+_bnDate(c.d):''):' · artwork revealed when earned')+'</div>';
+  if(!c.got){var gp=_bnGap(c);h+='<div class="bn-card bn-hn"><div><span>Highest unlocked</span><b>'+(hi?esc(hi.n):'None yet')+'</b></div><div class="bn-r"><span>This card</span><b class="r-'+t+'">'+esc(String(c.how||c.n).replace(/ \(age-graded for \d+\)$/,''))+'</b></div>'
+      +'<p>'+(L.filter(function(x){return x.got;}).length)+' of '+L.length+' '+esc(_bnSerName(c.s||S.name))+' cards collected'+(gp?' · '+esc(gp):'')+'</p></div>';
+    var on=_bnChasing(c.n);h+='<button class="bn-big-btn r-'+t+'" onclick="bnChase(&#39;'+esc(key)+'&#39;)">'+(on?'Chasing ✓ · tap to stop':'Chase this card ›')+'</button>'
+      +'<div class="bn-card bn-note"><b>'+(on?(_bnPlan(c)?'Your 6-week plan is in Train › Extras.':'It shows on Train under your class plan.'):'Train towards it at your own pace.')+'</b><span>'+(on?'Log a valid result when you’re ready.':(_bnPlan(c)?'Chasing it gives you a 6-week plan in Train › Extras.':'Chasing it keeps it in front of you on Train.'))+'</span></div>';}
+  else{var pinned=_bnShelf().indexOf(key)>=0;h+='<div class="bn-btns"><button class="bn-big-btn r-'+t+'" onclick="bnReplay(&#39;'+esc(key)+'&#39;)">Replay the reveal</button><button class="bn-sec" onclick="bnPin(&#39;'+esc(key)+'&#39;)">'+(pinned?'★ On your shelf · unpin':'Pin to trophy shelf ›')+'</button></div>';
+    if(nx)h+='<button class="bn-row bn-nxl r-'+_bnTier(nx.t)+'" onclick="bnOpen(&#39;'+esc(_bnKey(X,nx))+'&#39;)"><span class="bn-rt"><b>Next: '+esc(nx.n)+'</b><em>'+esc(_bnRar(nx.t))+(_bnGap(nx)?' · '+esc(_bnGap(nx)):'')+'</em></span><i>›</i></button>';}
+  return '<div class="bn-wrap">'+h+'</div>';}
+
+// ---------- wire into the Athlete page ----------
+(function(){var _o=openMyLog;openMyLog=function(){var r=_o.apply(this,arguments);try{if(profilePage!=='home')return r;var b=document.querySelector('#myLogMask .mlbody');if(!b)return r;var pt=profTab||'grid';
+  if(/^set:/.test(pt)){_bnT='binder';b.innerHTML=_bnTabs()+(_bnCard?_bnCardHTML(_bnCard)+'<span class="set-log" hidden></span>':_bnSetHTML(pt.slice(4)));}
+  else if(pt==='grid'){try{if(typeof VTAB!=='undefined'&&VTAB!=='cards'){VTAB='cards';if(_bnT!=='binder'){_bnT='binder';}}}catch(e){}if(_bnT==='binder'){b.innerHTML=_bnTabs()+(_bnPin?_bnPinHTML():(_bnCard?_bnCardHTML(_bnCard):_bnHomeHTML()));}
+    else{var sb=b.querySelector('.sbinder');if(sb)sb.remove();if(!b.querySelector('.bn-tabs'))b.insertAdjacentHTML('afterbegin',_bnTabs());}}}catch(e){try{console.log('v115',e);}catch(x){}}return r;};})();
+(function(){var _g=goNav;goNav=function(p){if(p==='home'&&profilePage!=='home'){_bnT='profile';_bnCard='';_bnPin=0;}return _g.apply(this,arguments);};})();
+// chases without a 6-week plan don't take over Train › Extras
+(function(){var _x=_tdExtra;_tdExtra=function(){var keep=CHASES;try{CHASES=keep.filter(function(c){var m=milestones().filter(function(x){return x.n===c.n;})[0];return m&&_bnPlan(m);});return _x.apply(this,arguments);}finally{CHASES=keep;}};})();
+// Train › Class: one line per chased card
+(function(){var _b=buildTodayHTML;buildTodayHTML=function(){var h=_b.apply(this,arguments);try{if(!CHASES||!CHASES.length)return h;var d=document.createElement('div');d.innerHTML=h;var pl=d.querySelector('.tr-pane[data-k="class"] .tr-plan');if(!pl)return h;
+  var M=milestones();var rows=CHASES.map(function(c,i){var m=M.filter(function(x){return x.n===c.n;})[0];if(!m)return '';var t=_bnTier(m.t);var g=m.got?'Earned ✓ · pick your next chase':_bnGap(m);
+    return '<button class="tr-chase r-'+t+'" onclick="bnChaseOpen('+i+')"><span class="tr-ck">Chasing</span><b>'+esc(m.n)+'</b><em>'+esc(g||(_bnRar(t)+' card'))+'</em><i>›</i></button>';}).join('');
+  if(rows)pl.insertAdjacentHTML('afterend','<div class="tr-chases">'+rows+'</div>');return d.innerHTML;}catch(e){return h;}};})();
+
+// ---------- the reveal: real art, effects by rarity ----------
+showReveal=function(){var g=_revQ.shift();var m=document.getElementById('revMask');
+  if(!g){_revOn=false;if(m){m.style.display='none';m.innerHTML='';}try{document.body.classList.remove('bnr-open');}catch(e){}try{openMyLog();}catch(e){}return;}
+  if(!g.replay){try{var seen=JSON.parse(localStorage.getItem('unranked-seen')||'{}');seen[g.k]=1;localStorage.setItem('unranked-seen',JSON.stringify(seen));}catch(e){}}
+  if(!m){m=document.createElement('div');m.id='revMask';document.body.appendChild(m);}m.className='rv-mask bnr-mask';
+  var isSet=g.t==='set';var f=null,X=null,c=null;if(!isSet){var id=String(g.k).split(':')[0];f=_bnFind(id+'|'+g.n);if(f){X=f.X;c=f.c;}}
+  var t=isSet?'legendary':_bnTier(g.t);var face='';
+  if(isSet){var SM=[];try{SM=setsModel();}catch(e){}var XS=SM.filter(function(x){return 'set:'+x.S.id===g.k;})[0];face='<div class="bnr-setf"><span class="bn-em">'+_embImg(g.emb)+'</span><b>'+esc(g.set)+'</b><em>Foil set</em></div>';}
+  else if(c){face=_bdSlot(c,X.all,_embImg(X.S.emb)).replace(' loading="lazy"','');}
+  else face='<div class="bnr-setf"><span class="bn-em">'+_embImg(g.emb)+'</span><b>'+esc(g.n)+'</b></div>';
+  var B=[];try{if(c)B=cardBig(c.n)||[];}catch(e){}var title=isSet?(g.set+' set complete'):(B[0]&&c?(B[0]+(/KG/.test(B[1]||'')?' kg ':' ')+_bnSerName(c.s||'')):g.n);
+  var kick=isSet?'Set complete':({green:'Card unlocked',blue:'Card unlocked',purple:'Rare card unlocked',legendary:'Legendary card',mythic:'Mythic card',limited:'Limited card'}[t]||'Card unlocked');
+  var meta=isSet?'Foil finish · 250 XP · 150 credits':(_bnRar(t)+' · '+esc(g.set)+' set'+(c?' · '+(c.no<10?'0':'')+c.no+'/'+X.all:'')+(c&&c.agx?' · age-graded':''));
+  var prog='';if(c){var L=_bnSeries(X).by[c.s||X.S.name]||[];var gg=L.filter(function(x){return x.got;}).length;prog='<div class="bnr-prog"><div><b>'+esc(_bnSerName(c.s||X.S.name))+' collection</b><span>'+gg+' / '+L.length+'</span></div><span class="bn-bar"><i style="width:'+(L.length?Math.round(gg/L.length*100):0)+'%"></i></span></div>';}
+  var key=c?_bnKey(X,c):'';var canPin=c&&_bnShelf().length<3&&_bnShelf().indexOf(key)<0;
+  var spark='';for(var i=0;i<(t==='mythic'?8:(t==='legendary'?6:(t==='purple'?4:0)));i++)spark+='<i class="bnr-sp s'+i+'">✦</i>';
+  m.innerHTML='<div class="bnr-in r-'+t+'">'+(g.replay?'<div class="bnr-rp">Replay</div>':'')+'<div class="bnr-kick">'+kick+'</div><div class="bnr-sub">'+(isSet?'Every card in the set':'Earned through your training')+'</div>'
+    +'<div class="bnr-stage"><div class="bnr-halo"></div>'+spark+'<div class="bnr-card" id="rvCard"><div class="bnr-back"><b>UR</b><span>UnRanked</span></div><div class="bnr-front">'+face+'<span class="bnr-foil"></span></div></div></div>'
+    +'<div class="bnr-title">'+esc(title)+'</div><div class="bnr-meta">'+meta+'</div>'+prog
+    +'<div class="bnr-btns">'+(canPin&&!g.replay?'<button class="bnr-pin" onclick="bnPin(&#39;'+esc(key)+'&#39;);this.textContent=&#39;★ Pinned&#39;;this.disabled=true">Pin to trophy shelf ›</button>':'')
+    +'<button class="bnr-go" onclick="showReveal()">'+(_revQ.length?'Next ('+_revQ.length+' more)':(g.replay?'Close':'Collect'))+'</button></div></div>';
+  m.style.display='flex';try{document.body.classList.add('bnr-open');}catch(e){}
+  var rm=false;try{rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}var card=document.getElementById('rvCard');
+  if(rm){card.classList.add('shown','calm');m.querySelector('.bnr-in').classList.add('lit');return;}
+  var wait={green:450,blue:550,purple:750,legendary:1000,mythic:1300}[t]||600;card.classList.add('build');
+  setTimeout(function(){card.classList.add('flip');setTimeout(function(){card.classList.add('shown');m.querySelector('.bnr-in').classList.add('lit');},260);},wait);};
 </script></body></html>
