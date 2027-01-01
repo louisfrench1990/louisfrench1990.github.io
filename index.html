@@ -13221,4 +13221,101 @@ window.lpMatchday=function(){try{lpCmpTab('md');setTimeout(function(){var el=doc
 // Settings: coach sign-in lives here now (was a button at the bottom of Compete)
 (function(){var _o=openMyLog;openMyLog=function(){var r=_o.apply(this,arguments);try{if(typeof profilePage!=='undefined'&&profilePage==='settings'){var b=document.querySelector('#myLogMask .mlbody');
   if(b&&!b.querySelector('.st-coach')){var html='<div class="st-coach"><div class="dsec">Coach</div><button class="lg-sec" onclick="lgCoachLogin()">Coach sign-in ›</button><p class="vm-sub">For coaches running the league from this phone.</p></div>';var lo=b.querySelector('.st-logout');if(lo)lo.insertAdjacentHTML('beforebegin',html);else b.insertAdjacentHTML('beforeend',html);}}}catch(e){}return r;};})();
+</script><style>/* compact hero */
+.tr-on .hx{margin-bottom:12px}
+.tr-on .hx-in{padding:14px 16px 14px!important;min-height:0!important}
+.tr-on .hx-em{opacity:.16!important;width:140px!important;height:140px!important;right:-18px!important;top:-6px!important;left:auto!important;position:absolute!important}
+.tr-on .hx-top{font-size:11px!important}
+.tr-on .hx-ttl{font-size:30px!important;line-height:1.02!important;margin:4px 0 8px!important;max-width:88%}
+.tr-on .hx-wod{display:none!important}
+.tr-on .hx-stats{margin-top:6px!important}
+.tr-on .hx-ready{margin-top:10px!important;padding:8px 12px!important;font-size:13px!important}
+.tr-on .hx p,.tr-on .hx-note{display:none}
+/* tabs */
+.tr-tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;margin:4px 0 12px;background:var(--bg,#121118);border-bottom:1px solid var(--line,#2a2a33)}
+.tr-tab{background:none;border:0;border-bottom:3px solid transparent;padding:11px 4px 9px;font-size:16px;font-weight:700;color:var(--dim,#9a9aa8);cursor:pointer}
+.tr-tab.on{color:#ff3d8b;border-bottom-color:#ff3d8b}
+.tr-tab small{display:inline-block;min-width:18px;margin-left:4px;padding:1px 5px;border-radius:99px;background:rgba(255,61,139,.18);color:#ff7fb0;font-size:11px}
+.tr-pane{display:none}.tr-pane.on{display:block}
+.tr-sh{display:flex;justify-content:space-between;align-items:baseline;margin:14px 2px 8px}.tr-sh b{font-size:17px;color:var(--txt,#fff)}.tr-sh span{font-size:12px;color:var(--dim,#9a9aa8)}
+/* class plan as one numbered list */
+.tr-plan,.tr-grp{border:1px solid var(--line,#2a2a33);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.02);padding:0!important;gap:0!important}
+.tr-plan>.ss-sec,.tr-grp>.ss-sec{margin:0!important;border:0!important;border-radius:0!important;border-top:1px solid var(--line,#2a2a33)!important;box-shadow:none!important;background:none!important}
+.tr-plan>.ss-sec:first-child,.tr-grp>.ss-sec:first-child{border-top:0!important}
+.tr-plan>.ss-sec>.ss-sh{position:relative;padding-left:54px!important}
+.tr-plan>.ss-sec>.ss-sh:before{content:attr(data-n);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:var(--dim,#9a9aa8)}
+
+.tr-on .today-log{margin:14px 0 0}
+.tr-go,.tr-rc{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--line,#2a2a33);background:rgba(255,255,255,.03);text-align:left;color:var(--txt,#fff);cursor:pointer}
+.tr-go i{font-style:normal;font-size:20px;color:#c9a3ff}.tr-go i:last-child{color:#ff3d8b;font-size:22px}
+.tr-go span,.tr-rc span{display:flex;flex-direction:column;gap:2px}.tr-go b,.tr-rc b{font-size:16px}.tr-go em,.tr-rc em{font-style:normal;font-size:12px;color:var(--dim,#9a9aa8)}
+.tr-rc{margin-top:12px;padding:10px 14px}.tr-rc i{font-style:normal}.tr-rc i:last-child{font-size:13px;font-weight:700;color:#ff3d8b}
+.tr-xh{display:flex;flex-direction:column;gap:3px;margin:2px 2px 4px}.tr-xh span{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c9a3ff}
+.tr-xh b{font-family:var(--disp);font-size:32px;line-height:1;text-transform:uppercase;color:var(--txt,#fff)}.tr-xh em{font-style:normal;font-size:13px;color:var(--dim,#9a9aa8)}
+.tr-rec>.ss-sec{box-shadow:inset 4px 0 0 #27c26b!important}
+.tr-none{margin:18px 2px;color:var(--dim,#9a9aa8);font-size:14px}
+/* recover page */
+#recMask{position:fixed;left:0;right:0;top:0;bottom:calc(71px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--bg,#121118);overflow-y:auto;display:none;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 24px}
+#recMask.on{display:block}
+.rc2-in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.rc2-hd{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:18px;border:1px solid rgba(39,194,107,.45);background:radial-gradient(120% 140% at 100% 0%,rgba(39,194,107,.18),transparent 55%),linear-gradient(160deg,#13201a,#121118)}
+.rc2-hd span{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#3ecf8e}.rc2-hd b{font-family:var(--disp);font-size:32px;text-transform:uppercase;color:var(--txt,#fff)}.rc2-hd em{font-style:normal;font-size:14px;line-height:1.45;color:var(--dim,#9a9aa8)}
+.rc2-card{padding:16px;border-radius:16px;border:1px solid var(--line,#2a2a33);background:rgba(255,255,255,.03)}.rc2-k{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#3ecf8e;margin-bottom:4px}.rc2-card>b{display:block;font-size:18px;color:var(--txt,#fff);margin-bottom:8px}
+.rc2-list{display:flex;flex-direction:column;gap:8px}.rc2-list div{padding:12px 14px;border-radius:12px;border:1px dashed var(--line,#2a2a33);font-size:14px;color:var(--dim,#9a9aa8)}
+body.rec-open .anav-b[data-nav="recover"]{color:#3ecf8e}
+html body .tr-rec.v85-exbox>.ss-sec{border-left:4px solid #27c26b!important}
+html body .tr-ath.v85-exbox>.ss-sec{border-left:4px solid #a86bff!important}
+.tr-on .hx-ttl{font-size:27px!important}
+.tr-tab.tr-off{font-size:13px;font-weight:600;opacity:.55;cursor:default}
+</style><script>/* ===== v113 (1 Jan 2027, Ash): Train makes the coached class vs optional extras crystal clear.
+   CLASS tab: week picker, a compact hero (artwork as a faint accent), the class plan as a numbered list of blocks (each opens for
+   detail, with its minutes), Log this session, then an "End of class → Your extras" card. EXTRAS tab: "Optional training" with
+   Recovery (stretch) apart from the Athlete programme. The month recap is a one-line shortcut into Progress. A 5th bottom tab,
+   RECOVER, opens a "coming soon" page that already carries today's stretch. ===== */
+var _trT='class';
+window.trTab=function(k){_trT=k;[].forEach.call(document.querySelectorAll('.tr-tab'),function(b){b.classList.toggle('on',b.getAttribute('data-k')===k);});
+  [].forEach.call(document.querySelectorAll('.tr-pane'),function(p){p.classList.toggle('on',p.getAttribute('data-k')===k);});};
+function _trSplit(h){try{if(h.indexOf('tr-tabs')>=0)return h;var d=document.createElement('div');d.innerHTML=h;var tw=d.querySelector('.today-wrap');if(!tw)return h;
+  var ss=tw.querySelector('.ss-sess');if(!ss)return h;var ds=_tdSelDs();var dd=new Date(ds+'T00:00:00');var dl=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dd.getDay()]+' '+dd.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dd.getMonth()];
+  var cls=document.createElement('div'),ext=document.createElement('div');cls.className='tr-pane';cls.setAttribute('data-k','class');ext.className='tr-pane';ext.setAttribute('data-k','extras');
+  // class blocks = every session row before "End of class"
+  var rows=[].slice.call(ss.children);var endAt=rows.findIndex(function(r){return r.classList.contains('tl-end')||r.classList.contains('ss-xh');});
+  var classRows=(endAt<0?rows:rows.slice(0,endAt)).filter(function(r){return r.classList.contains('ss-sec');});
+  var extraRows=[];(endAt<0?[]:rows.slice(endAt)).forEach(function(r){if(r.classList.contains('v85-exbox'))[].slice.call(r.children).forEach(function(c){extraRows.push(c);});else if(r.classList.contains('ss-sec'))extraRows.push(r);});
+  var rc=null;extraRows=extraRows.filter(function(r){if(r.classList.contains('tl-rc')){rc=r;return false;}return true;});
+  var rec=extraRows.filter(function(r){return r.classList.contains('tl-stretch');}),ath=extraRows.filter(function(r){return !r.classList.contains('tl-stretch');});
+  // class pane
+  var plan=document.createElement('div');plan.className='tr-plan ss-sess tl-list';var nv=0;classRows.forEach(function(r){var sh=r.querySelector('.ss-sh');if(sh&&!r.classList.contains('tl-flush')){nv++;sh.setAttribute('data-n',String(nv).padStart(2,'0'));}plan.appendChild(r);});
+  cls.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>Class plan</b><span>'+nv+' block'+(nv===1?'':'s')+' · tap for the work</span></div>');cls.appendChild(plan);
+  var log=tw.querySelector('.today-log');if(log)cls.appendChild(log);
+  if(rec.length||ath.length)cls.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>End of class</b><span>Optional training</span></div><button class="tr-go" onclick="trTab(&#39;extras&#39;)"><i>⚡</i><span><b>Your extras</b><em>'+[rec.length?'Stretch':'',ath.length?'athlete programme':''].filter(Boolean).join(' + ')+'</em></span><i>›</i></button>');
+  if(rc){var t=rc.querySelector('b'),e=rc.querySelector('em');cls.insertAdjacentHTML('beforeend','<button class="tr-rc" onclick="goNav(&#39;vault&#39;)"><i>📊</i><span><b>'+(t?esc(t.textContent.split(':')[0])+' recap':'Your month')+'</b><em>'+(t?esc((t.textContent.split(':')[1]||'').trim()):'')+(e?' · '+esc(e.textContent):'')+'</em></span><i>Progress ›</i></button>');}
+  // extras pane
+  ext.insertAdjacentHTML('beforeend','<div class="tr-xh"><span>Optional training · '+esc(dl)+'</span><b>Your extras</b><em>Add these after class, or train them separately.</em></div>');
+  if(rec.length){ext.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>Recovery</b><span>'+rec.length+' block'+(rec.length===1?'':'s')+'</span></div>');var g=document.createElement('div');g.className='tr-grp tr-rec v85-exbox';rec.forEach(function(r){g.appendChild(r);});ext.appendChild(g);}
+  if(ath.length){ext.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>Athlete programme</b><span>Extra work</span></div>');var g2=document.createElement('div');g2.className='tr-grp tr-ath v85-exbox';ath.forEach(function(r){g2.appendChild(r);});ext.appendChild(g2);}
+  if(!rec.length&&!ath.length)ext.insertAdjacentHTML('beforeend','<p class="tr-none">No extras for this day. Rest well.</p>');
+  // assemble: everything above the session list stays (picker, nudges, hero)
+  var sec=tw.querySelector('.td-sec');if(sec)sec.remove();ss.remove();
+  var k=_trT;if(k==='extras'&&!(rec.length||ath.length))k='class';[cls,ext].forEach(function(p){if(p.getAttribute('data-k')===k)p.classList.add('on');});
+  tw.insertAdjacentHTML('beforeend','<div class="tr-tabs"><button class="tr-tab'+(k==='class'?' on':'')+'" data-k="class" onclick="trTab(&#39;class&#39;)">Class</button>'+((rec.length+ath.length)?'<button class="tr-tab'+(k==='extras'?' on':'')+'" data-k="extras" onclick="trTab(&#39;extras&#39;)">Extras <small>'+(rec.length+ath.length)+'</small></button>':'<button class="tr-tab tr-off" disabled>No extras today</button>')+'</div>');
+  tw.appendChild(cls);tw.appendChild(ext);tw.classList.add('tr-on');
+  return d.innerHTML;}catch(e){return h;}}
+(function(){var _b=buildTodayHTML;buildTodayHTML=function(){return _trSplit(_b.apply(this,arguments));};})();
+// new day picked → back to the class tab
+(function(){var _p=window.tdPick;if(typeof _p!=='function')return;window.tdPick=function(){_trT='class';return _p.apply(this,arguments);};})();
+
+// ---------- RECOVER tab (coming soon, with today's stretch) ----------
+function _recStretch(){try{var I=_tdInfo(todayStr()),day=I&&I.day;var ids=(day&&day.tracks&&day.tracks.class)||[];var cd=null;ids.forEach(function(id){var q=piece(id);if(q&&q.type==='cooldown')cd=q;});
+  if(!cd)return '';var V=cd.variants||{};var raw=String((V.rx||V.scaled||{}).prescription||'');var body=cd.fmt==='rich'&&typeof rxFmt==='function'?rxFmt(esc(raw)):esc(raw).replace(/\n/g,'<br>');
+  return '<div class="rc2-card"><span class="rc2-k">Today’s stretch</span><b>'+esc((function(x){x=String(x||'Stretch').replace(/^[A-Z ]+—\s*/,'');return x.charAt(0).toUpperCase()+x.slice(1);})(cd.title))+'</b><div class="ss-txt rxf">'+body+'</div></div>';}catch(e){return '';}}
+window.openRecover=function(){var m=document.getElementById('recMask');if(!m){m=document.createElement('div');m.id='recMask';document.body.appendChild(m);}
+  m.innerHTML='<div class="rc2-in"><div class="rc2-hd"><span>Recover</span><b>Coming soon</b><em>Stretch routines by body area, rest-day sessions and help with niggles, with short videos from the coaches.</em></div>'+_recStretch()
+    +'<div class="rc2-list"><div>🧘 Routines by area: hips, back, shoulders, ankles, wrists</div><div>🛌 Rest-day flows (10–20 min)</div><div>🩹 Niggles: general mobility, and when to see a physio</div></div></div>';
+  m.classList.add('on');try{updateNav('recover');}catch(e){}try{document.body.classList.add('rec-open');}catch(e){}};
+window.closeRecover=function(){var m=document.getElementById('recMask');if(m)m.classList.remove('on');try{document.body.classList.remove('rec-open');}catch(e){}};
+(function(){var _g=window.goNav;goNav=window.goNav=function(){try{closeRecover();}catch(e){}return _g.apply(this,arguments);};})();
+(function(){try{var nav=document.getElementById('anav');if(!nav||nav.querySelector('[data-nav="recover"]'))return;var b=document.createElement('button');b.className='anav-b';b.setAttribute('data-nav','recover');b.setAttribute('onclick','openRecover()');
+  b.innerHTML='<span class="ai"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M7 21l5-8 5 8M5 10l7 1 7-1"/></svg></span>Recover';
+  var tr=nav.querySelector('[data-nav="today"]');if(tr&&tr.nextSibling)nav.insertBefore(b,tr.nextSibling);else nav.appendChild(b);}catch(e){}})();
 </script></body></html>
