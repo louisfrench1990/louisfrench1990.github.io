@@ -12891,4 +12891,54 @@ function _lpcAddThird(P,t,n){var cur=lpMembers(t);if(cur.length>=3)return t.name
     saveLGC();try{lpCoach();}catch(e){}
     _lpcStatus('<b>Teams code</b><ul>'+ok.map(function(x){return '<li>✓ '+esc(x)+'</li>';}).join('')+bad.map(function(x){return '<li>⚠ '+esc(x)+'</li>';}).join('')+'</ul><span>Check the Teams list, then tap <b>Publish</b>.</span>',!ok.length);
   }catch(e){}return r;};})();
+</script><style></style><script>/* ===== v107 (1 Jan 2027, Ash): Season 1 runs with THREE divisions (5 / 5 / 4): Division 1 = Rx (Intermediate fallback ranks below Rx),
+   Division 2 = Intermediate, Division 3 = Scaled. Teams code gains: rm (take an athlete out of a club), nc (new clubs, made after
+   the renames/removals), div (put a club in a division by hand) and d3 (switch the league to 3 divisions). Rulebook follows. ===== */
+function _lp3(P){return !!(P&&(P.d3||(P.teams||[]).some(function(t){return t.div==='int';})));}
+function _lpDivLabels(P){var h=_lp3(P)||(typeof LGC!=='undefined'&&LGC&&_lp3(LGC.pairs));LPDIV.rx='Division 1';LPDIV.int='Division 2';LPDIV.sc=h?'Division 3':'Division 2';}
+// seeding must not fold Division 2 (int) teams into Scaled when the league has 3 divisions
+(function(){var _s=_lpSeed;_lpSeed=function(P){if(!_lp3(P))return _s.apply(this,arguments);try{(P.teams||[]).forEach(function(t){if(LPORD.indexOf(t.div)<0)t.div='sc';});}catch(e){}};})();
+(function(){var _c=_lpcP;_lpcP=function(){var P=_c.apply(this,arguments);try{_lpDivLabels(P);}catch(e){}return P;};})();
+(function(){var _p=lpP;lpP=function(){var P=_p.apply(this,arguments);try{if(P)_lpDivLabels(P);}catch(e){}return P;};})();
+
+// teams code: rm / nc / div / d3, in a safe order after v105 (c) and v106 (del, add, rn)
+(function(){var _r=window.lpcRead;if(typeof _r!=='function')return;window.lpcRead=function(){var el=document.getElementById('lpcIn');var text=el?el.value:'';var C=_lpTeamCodes(text);
+  var has=C.some(function(p){return (p.rm&&p.rm.length)||(p.nc&&p.nc.length)||(p.div&&p.div.length)||p.d3;});
+  var prev='';var r=_r.apply(this,arguments);if(!has)return r;
+  try{if(typeof LP_PRAC!=='undefined'&&LP_PRAC)return r;var st=document.querySelector('#lgOv .lpc-stat ul');prev=st?st.innerHTML:'';var P=_lpcP(),ok=[],bad=[];
+    C.forEach(function(p){
+      if(p.d3){P.d3=true;ok.push('League set to 3 divisions');}
+      (p.rm||[]).forEach(function(a){var t=_lpcClubByName(P,a[0]);if(!t){bad.push('No club called '+a[0]);return;}var k=_lpNameKey(a[1]);var cur=lpMembers(t);var left=cur.filter(function(x){return _lpNameKey(x.n)!==k;});
+        if(left.length===cur.length){bad.push(a[1]+' isn’t in '+t.name);return;}if(left.length<2){bad.push(t.name+' would drop below 2, so '+a[1]+' stays');return;}
+        var capGone=_lpNameKey(lpCapName(t))===k;_lpSetTrio(t,left);if(capGone)t.cap=left[0].u||left[0].n;ok.push('Took '+a[1]+' out of '+t.name+(capGone?' (captain is now '+left[0].n+')':''));});
+      (p.nc||[]).forEach(function(c){var e=_lpcMakeTeam(P,c.n,c.m);if(e)bad.push(e);else ok.push('Made '+c.n+' ('+c.m.join(', ')+', captain '+c.m[0]+')');});
+      (p.div||[]).forEach(function(a){var t=_lpcClubByName(P,a[0]);if(!t){bad.push('No club called '+a[0]);return;}if(LPORD.indexOf(a[1])<0){bad.push('Unknown division for '+a[0]);return;}t.div=a[1];t.dm=1;});
+      if(p.div&&p.div.length){_lpDivLabels(P);var n={};(P.teams||[]).forEach(function(t){n[t.div]=(n[t.div]||0)+1;});ok.push('Divisions: '+LPORD.filter(function(d){return n[d];}).map(function(d){return LPDIV[d]+' '+n[d];}).join(' · '));}});
+    saveLGC();try{lpCoach();}catch(e){}
+    _lpcStatus('<b>Teams code</b><ul>'+prev+ok.map(function(x){return '<li>✓ '+esc(x)+'</li>';}).join('')+bad.map(function(x){return '<li>⚠ '+esc(x)+'</li>';}).join('')+'</ul><span>Check the Teams list, then tap <b>Publish</b>.</span>',!ok.length);
+  }catch(e){}return r;};})();
+
+// coach week editor labels
+(function(){var _c=window.lpCoach;window.lpCoach=function(){_c.apply(this,arguments);try{var P=_lpcP();if(!_lp3(P))return;var b=document.querySelector('#lgOv .lg-box');if(!b)return;
+  [].forEach.call(b.querySelectorAll('label'),function(l){var tn=l.firstChild;if(!tn||tn.nodeType!==3)return;var s=tn.textContent;
+    if(/Intermediate/.test(s)&&/fallback/i.test(s))tn.textContent='Division 2 — Intermediate (also Division 1’s fallback)';
+    else if(/Scaled/.test(s)&&/Division 2/.test(s))tn.textContent='Division 3 — Scaled';});}catch(e){}};})();
+
+// rulebook
+(function(){var _r=lpRulebookHTML;lpRulebookHTML=function(){var h=_r.apply(this,arguments);try{var R=function(a,b){if(h.indexOf(a)>=0)h=h.split(a).join(b);};
+  // stale since the participation rule went (both divisions setups)
+  R('<li><b>Everyone</b> in the team does at least 2 of the 6 workouts. Play your','<li>Play your');
+  R('The other two can carry on every week, and the coach can waive the 2-workout rule.','The others carry on every week. There’s no penalty for missed workouts this season.');
+  R('Between Division 1 and Division 2, the number that swap','Between two divisions, the number that swap');
+  var P=null;try{P=lpP();}catch(e){}if(!_lp3(P))return h;
+  h=h.replace(/<p>There are two divisions\. Each one gets its own version of the workout:<\/p>[\s\S]*?<\/table><\/div>/,function(){var c=function(d){return (lpPCaps(P)[d])+' · '+(lpCaps(P)[d]);};
+    return '<p>There are <b>three divisions</b> this season. Each one gets its own version of the workout:</p><div class="rb-tw"><table class="rb-t"><thead><tr><th>Division</th><th>Workout</th><th>Caps</th></tr></thead><tbody>'
+      +'<tr><td>Division 1</td><td>Rx — or drop to Intermediate on any week, but every Intermediate score ranks below every Rx score</td><td>'+c('rx')+'</td></tr>'
+      +'<tr><td>Division 2</td><td>Intermediate</td><td>'+c('int')+'</td></tr><tr><td>Division 3</td><td>Scaled</td><td>'+c('sc')+'</td></tr></tbody></table></div>';});
+  R('<b>Season 1:</b> before week 1, the top half of teams by value go in Division 1 and the rest in Division 2. A team over either Division 2 cap always starts in Division 1.','<b>Season 1:</b> clubs are split into three divisions by team value (5 · 5 · 4), highest values in Division 1.');
+  R('Both divisions use the same caps this season','All three divisions use the same caps this season');
+  }catch(e){}return h;};})();
+// member's own workout card: Division 2 clubs do the Intermediate version
+(function(){var _ph=pairsHTML;pairsHTML=function(){var h=_ph.apply(this,arguments);try{var P=lpP();if(!_lp3(P))return h;var t=lpMyTeam(P);if(!t||t.div!=='int')return h;
+  h=h.split('Division 2 · Scaled workout').join('Division 2 · Intermediate workout').split('posted the Scaled version').join('posted the Intermediate version');}catch(e){}return h;};})();
 </script></body></html>
