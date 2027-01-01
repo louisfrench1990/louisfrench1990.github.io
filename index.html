@@ -14036,13 +14036,9 @@ function _lgUpd(){var t=0;try{t=+localStorage.getItem('unranked-lg-ts')||0;}catc
   var hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);var day=d.toDateString()===n.toDateString()?'today '+hm:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+hm;return (navigator.onLine===false?'Offline · last updated ':'Updated ')+day;}
 (function(){var _o=openMyLog;openMyLog=function(){var r=_o.apply(this,arguments);try{if(profilePage!=='compete')return r;var tp=document.querySelector('#myLogMask .lt-top');if(tp&&!tp.querySelector('.lt-upd')){var u=_lgUpd();if(u)tp.insertAdjacentHTML('beforeend','<span class="lt-upd'+(navigator.onLine===false?' off':'')+'">'+esc(u)+'</span>');}}catch(e){}return r;};})();
 </script><style>button.bn-chip{background:rgba(255,255,255,.03);cursor:pointer;font-family:inherit;min-height:48px}
+button.bn-chip.on{background:currentColor}button.bn-chip.on b,button.bn-chip.on{color:#15151d}
 .bn-chips2{grid-column:auto;margin:0 0 12px}
 .bn-wrap .bn-h1.r-mythic{color:#ff6fb5!important}.bn-wrap .bn-h1.r-legendary{color:#ffc23b!important}.bn-wrap .bn-h1.r-purple{color:#c48cff!important}.bn-wrap .bn-h1.r-blue{color:#5fb4ff!important}.bn-wrap .bn-h1.r-green{color:#3ecf8e!important}
-.bn-wrap button.bn-chip.on.r-mythic{background:#ff6fb5!important;color:#15151d!important;border-color:#ff6fb5}
-.bn-wrap button.bn-chip.on.r-legendary{background:#ffc23b!important;color:#15151d!important;border-color:#ffc23b}
-.bn-wrap button.bn-chip.on.r-purple{background:#c48cff!important;color:#15151d!important;border-color:#c48cff}
-.bn-wrap button.bn-chip.on.r-blue{background:#5fb4ff!important;color:#15151d!important;border-color:#5fb4ff}
-.bn-wrap button.bn-chip.on.r-green{background:#3ecf8e!important;color:#15151d!important;border-color:#3ecf8e}
 </style><script>/* ===== v120 (2027-01-02, Ash): Binder rarity chips are tappable — tap Mythic / Legendary / Rare / Uncommon / Common to see
    all your cards of that rarity (tap again or "‹ Your binder" to go back). Recover tab now carries the day's stretch
    (moved out of Train › Extras, in v113). ===== */
@@ -14058,4 +14054,9 @@ function _bnRarHTML(t){var SM=setsModel();var got=[],left=[];SM.forEach(function
   return h.replace(/<span class="bn-chip r-(\w+)">([\s\S]*?)<\/span>/g,function(_,t,inner){return '<button class="bn-chip r-'+t+'" onclick="bnRar(&#39;'+t+'&#39;)">'+inner+'</button>';});};})();
 (function(){var _t=window.bnTab;window.bnTab=function(k){_bnRf='';return _t.apply(this,arguments);};})();
 (function(){var _g=goNav;goNav=function(p){if(p==='home'&&profilePage!=='home')_bnRf='';return _g.apply(this,arguments);};})();
+</script><style>/* v121: art only */
+</style><script>/* ===== v121 (2027-01-02, Ash): five new card artworks — First Angie (Common), Sub-50 10k (Uncommon; also Local Class 10k),
+   Pegboard Ascent (Rare), Back Lever 3s (Legendary), Sub-2:40 Marathon (Mythic; also World Class Marathon).
+   Files art-<key>.webp sit next to index.html. ===== */
+['angie-green','10k-run-blue','pegboard-ascent-purple','back-lever-3s-legendary','marathon-mythic'].forEach(function(k){try{if(CARD_ART_KEYS.indexOf(k)<0)CARD_ART_KEYS.push(k);}catch(e){}});
 </script></body></html>
