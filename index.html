@@ -13112,4 +13112,95 @@ function _lpSwapTable(h){try{if(h.indexOf('lt-wrap')>=0||h.indexOf('lp-divs')<0)
   var html=lpTableHTML(P);if(!html)return h;var w=document.createElement('div');w.innerHTML=html;dv.parentNode.replaceChild(w.firstChild,dv);return d.innerHTML;}catch(e){return h;}}
 (function(){var _ph=pairsHTML;pairsHTML=function(){return _lpSwapTable(_ph.apply(this,arguments));};})();
 (function(){if(typeof leagueHTML!=='function')return;var _l=leagueHTML;leagueHTML=function(){return _lpSwapTable(_l.apply(this,arguments));};})();
+</script><style>.cmp-tabs{position:sticky;top:0;z-index:5;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:0 0 14px;background:var(--bg,#121118);border-bottom:1px solid var(--line,#2a2a33)}
+.cmp-tab{background:none;border:0;border-bottom:3px solid transparent;padding:12px 4px 10px;font-family:var(--disp);font-size:17px;letter-spacing:.03em;text-transform:uppercase;color:var(--dim,#9a9aa8);cursor:pointer}
+.cmp-tab.on{color:#ff3d8b;border-bottom-color:#ff3d8b}
+.cmp-pane{display:none}.cmp-pane.on{display:block}
+.cmp-hd{display:grid;grid-template-columns:1fr auto;align-items:end;margin:2px 0 12px}
+.cmp-hd span{grid-column:1;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ff3d8b}
+.cmp-hd b{grid-column:1;font-family:var(--disp);font-size:34px;line-height:1;text-transform:uppercase;color:var(--txt,#fff)}
+.cmp-hd em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffc83c;border:1px solid rgba(255,200,60,.5);border-radius:8px;padding:6px 10px}
+.cmp-club{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:12px 0 2px;padding:12px;border-radius:14px;border:1px solid rgba(255,61,139,.45);background:linear-gradient(90deg,rgba(255,61,139,.16),rgba(255,61,139,.04));text-align:left;color:var(--txt,#fff);cursor:pointer}
+.cmp-cr .lp-bdg{display:inline-flex;align-items:center;justify-content:center;border-radius:11px}
+.cmp-ct{display:flex;flex-direction:column;gap:2px;min-width:0}.cmp-ct b{font-family:var(--disp);font-size:19px;text-transform:uppercase;line-height:1.05}
+.cmp-ct em{font-style:normal;font-size:12px;color:var(--dim,#9a9aa8)}.cmp-club i{font-style:normal;font-size:24px;color:#ff3d8b}
+.cmp-pane[data-k="ch"] .lp-tm{margin-top:0;padding:14px;border-radius:16px;border:1px solid var(--line,#2a2a33);background:linear-gradient(160deg,#1d1424,#141219)}
+.cmp-soon{margin:14px 2px 0;font-size:12px;color:var(--dim,#9a9aa8)}
+.cmp-link{display:block;margin:12px auto 0;background:none;border:0;color:#ff3d8b;font-weight:700;font-size:14px;cursor:pointer}
+.cmp-pane[data-k="tb"] .lt-wrap{margin-top:0}
+.cmp-hero{padding:16px;border-radius:18px;border:1px solid rgba(255,61,139,.45);background:radial-gradient(120% 140% at 100% 0%,rgba(255,61,139,.2),transparent 55%),linear-gradient(160deg,#241325,#16121d);display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.cmp-hcr .lp-bdg{display:inline-flex;align-items:center;justify-content:center;border-radius:18px;box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+.cmp-hn{display:flex;flex-direction:column;gap:3px;min-width:0}.cmp-hn span{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c9a3ff}
+.cmp-hn b{font-family:var(--disp);font-size:26px;line-height:1.02;text-transform:uppercase;color:var(--txt,#fff)}.cmp-hn em{font-style:normal;font-size:12px;color:var(--dim,#9a9aa8)}
+.cmp-st{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.1);padding-top:12px;text-align:center}
+.cmp-st span{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--dim,#9a9aa8)}.cmp-st b{font-family:var(--disp);font-size:28px;color:var(--txt,#fff)}
+.cmp-sh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 8px}.cmp-sh b{font-size:16px;color:var(--txt,#fff)}.cmp-sh span{font-size:12px;color:var(--dim,#9a9aa8)}
+.cmp-sqs{border:1px solid var(--line,#2a2a33);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.02)}
+.cmp-sq{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:11px 14px;border-top:1px solid var(--line,#2a2a33)}.cmp-sq:first-child{border-top:0}
+.cmp-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;background:#2a2230;color:#ff9ac4}
+.cmp-sn{display:flex;flex-direction:column;gap:1px;min-width:0}.cmp-sn b{font-size:15px;color:var(--txt,#fff)}.cmp-sn b i{font-style:normal;font-size:10px;color:#ff3d8b;text-transform:uppercase;letter-spacing:.08em}
+.cmp-sn em{font-style:normal;font-size:12px;color:var(--dim,#9a9aa8)}.cmp-sn em.cmp-capt{color:#ffc83c}.cmp-pl{font-size:13px;color:var(--dim,#9a9aa8)}
+.cmp-ms{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp-ms>div{padding:12px;border-radius:14px;border:1px solid var(--line,#2a2a33);background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:4px}
+.cmp-ms b{font-size:14px;color:var(--txt,#fff)}.cmp-ms em{font-style:normal;font-size:12px;color:var(--dim,#9a9aa8)}
+.cmp-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}.cmp-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3d8b,#ffc83c)}
+.cmp-jk{margin:14px 2px 0;font-size:13px;color:var(--dim,#9a9aa8)}
+.cmp-opts{margin-top:12px;border:1px solid var(--line,#2a2a33);border-radius:14px;padding:0 14px;background:rgba(255,255,255,.02)}
+.cmp-opts summary{padding:14px 0;font-size:15px;font-weight:700;color:var(--txt,#fff)!important}.cmp-opts summary span{margin-right:8px;color:var(--dim,#9a9aa8)}
+.cmp-opts[open]{padding-bottom:12px}
+.cmp-row{margin-top:10px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:14px;border:1px solid var(--line,#2a2a33);border-radius:14px;background:rgba(255,255,255,.02)}
+.cmp-row b{font-size:15px;color:var(--txt,#fff)}.cmp-row em{font-style:normal;font-size:12px;color:var(--dim,#9a9aa8)}
+.cmp-pane[data-k="ch"] .lp-open{margin-top:12px}
+.cmp-pane[data-k="md"] .lp-club,.cmp-pane[data-k="ch"] .lp-club{display:none!important}
+.cmp-pane[data-k="tb"] .lp-pool .lp-club{display:none!important}
+</style><script>/* ===== v111 (1 Jan 2027, Ash): Compete was trying to be a matchday screen, a league table and a club-management screen at once.
+   It now has three tabs: MATCHDAY (this week: workout, your picks/score, result, your club in one line), TABLE (the league table +
+   Club of the Year) and CLUBHOUSE (captains only: squad, appearances, open slot, club options). Non-captains keep their club card on
+   Matchday. Colourful look carried over from the league-table concept. ===== */
+var _cmpT='md';
+window.lpCmpTab=function(k){_cmpT=k;[].forEach.call(document.querySelectorAll('.cmp-tab'),function(b){b.classList.toggle('on',b.getAttribute('data-k')===k);});
+  [].forEach.call(document.querySelectorAll('.cmp-pane'),function(p){p.classList.toggle('on',p.getAttribute('data-k')===k);});try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}};
+function _cmpClubHTML(P,t){var done=+P.done||0,len=+P.len||LP_LEN||6;var S=null;try{S=_lpS(P,done);}catch(e){}var T=(S&&S.T[t.id])||{};
+  var ids=(S&&S.order[t.div])||[];var pos=ids.indexOf(t.id)+1;var M=lpMembers(t);var cn=lpCapName(t);
+  var apps=T.apps||{};var me=_lpNameKey(athleteName||'');
+  var rows=M.map(function(x){var ini=String(x.n).split(/\s+/).map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase();var n=+apps[x.n]||0;
+    return '<div class="cmp-sq"><span class="cmp-av">'+esc(ini)+'</span><span class="cmp-sn"><b>'+esc(x.n)+(_lpNameKey(x.n)===me?' <i>you</i>':'')+'</b><em'+(x.n===cn?' class="cmp-capt"':'')+'>'+(x.n===cn?'Captain':'Athlete')+' · rating '+(+x.r||'–')+'</em></span><span class="cmp-pl">'+n+' played</span></div>';}).join('');
+  var A=lpAppsFor(athleteName,P);var bar=function(v,m){return '<span class="cmp-bar"><i style="width:'+Math.min(100,Math.round(100*v/m))+'%"></i></span>';};
+  return '<div class="cmp-hero"><span class="cmp-hcr">'+lpBadge(t,72)+'</span><div class="cmp-hn"><span>'+esc(LPDIV[t.div]||'')+' · '+esc(LPVER[t.div]||'')+'</span><b>'+esc(t.name)+'</b><em>Season '+String(+P.season||1).padStart(2,'0')+' · '+M.length+'/3 squad · value '+lpTeamVal(t)+'</em></div>'
+    +'<div class="cmp-st"><span><b>'+(pos||'–')+'</b>'+(done?'Position':'Starting seed')+'</span><span><b>'+(+T.pts||0)+'</b>League points</span><span><b>'+(+T.pl||0)+'/'+len+'</b>Weeks played</span></div></div>'
+    +'<div class="cmp-sh"><b>Squad</b><span>2 compete each week</span></div><div class="cmp-sqs">'+rows+'</div>'
+    +'<div class="cmp-sh"><b>Your season milestones</b><span>'+A.cur+' appearance'+(A.cur===1?'':'s')+'</span></div>'
+    +'<div class="cmp-ms"><div><b>Squad Player</b><em>'+Math.min(A.best,4)+' / 4 appearances</em>'+bar(A.best,4)+'</div><div><b>Ever-present</b><em>'+A.cur+' / '+len+' appearances</em>'+bar(A.cur,len)+'</div></div>';}
+function _cmpSplit(h){try{if(h.indexOf('cmp-tabs')>=0)return h;var d=document.createElement('div');d.innerHTML=h;var wrap=d.querySelector('.lp-wrap');if(!wrap)return h;
+  var P=lpP();if(!P)return h;var t=null;try{t=lpMyTeam(P);}catch(e){}var cap=false;try{cap=!!(t&&lpIsCap(t));}catch(e){}
+  var md=document.createElement('div'),tb=document.createElement('div'),ch=document.createElement('div');
+  md.className='cmp-pane';md.setAttribute('data-k','md');tb.className='cmp-pane';tb.setAttribute('data-k','tb');ch.className='cmp-pane';ch.setAttribute('data-k','ch');
+  var take=function(sel,dest){var el=d.querySelector(sel);if(el)dest.appendChild(el);return el;};
+  // matchday
+  take('.lg-soon',md);take('.lp-res',md);var wk=take('.lp-wk',md);
+  // clubhouse (captains): the club card and everything about the squad leaves the matchday card
+  if(cap&&wk){var hd=document.createElement('div');hd.className='cmp-hd';hd.innerHTML='<span>Clubhouse</span><b>My club</b><em>Captain</em>';ch.appendChild(hd);
+    var tmEl=wk.querySelector('.lp-tm');var opts=tmEl&&tmEl.querySelector('.lp-opts');var jk=tmEl&&tmEl.querySelector('.lp-jkst');var open=wk.querySelector('.lp-open');
+    ch.insertAdjacentHTML('beforeend',_cmpClubHTML(P,t));if(open)ch.appendChild(open);
+    if(jk){jk.classList.add('cmp-jk');jk.innerHTML=jk.innerHTML.replace('your captain can play it','you can play it');ch.appendChild(jk);}
+    if(opts){opts.classList.add('cmp-opts');opts.open=false;var sm=opts.querySelector('summary');if(sm)sm.innerHTML='<span>⚙</span> Club options';ch.appendChild(opts);}
+    ch.insertAdjacentHTML('beforeend','<div class="cmp-row cmp-dim"><span>🏆</span><b>Club history & scouting</b><em>Coming with Manager Mode</em></div>');
+    ['.lp-tm','.lp-apps','.lp-capn'].forEach(function(s){var el=wk.querySelector(s);if(el)el.remove();});
+    var M=lpMembers(t);var line=document.createElement('button');line.className='cmp-club';line.setAttribute('onclick',"lpCmpTab('ch')");
+    line.innerHTML='<span class="cmp-cr">'+lpBadge(t,40)+'</span><span class="cmp-ct"><b>'+esc(t.name)+'</b><em>'+esc(LPDIV[t.div]||'')+' · '+M.length+' athletes · you’re captain</em></span><i>›</i>';
+    var steps=wk.querySelector('.lp-steps');if(steps&&steps.nextSibling)wk.insertBefore(line,steps.nextSibling);else wk.appendChild(line);}
+  // table
+  take('.lt-wrap',tb);take('.lp-pool',(t?tb:md));var clubs=[].slice.call(d.querySelectorAll('.lp-club'));if(clubs.length){tb.appendChild(clubs[0]);clubs.slice(1).forEach(function(c){c.remove();});}else{try{var c=lpClubHTML(P);if(c)tb.insertAdjacentHTML('beforeend',c);}catch(e){}}
+  var pe=tb.querySelector('.lp-pool.lp-pool-empty');if(pe&&!pe.querySelector('*'))pe.remove();
+  tb.insertAdjacentHTML('beforeend','<button class="cmp-link" onclick="lpRulebook()">How points work ›</button>');
+  // anything else stays on matchday, rules + reminders last
+  [].slice.call(wrap.children).forEach(function(el){if(!el.classList.contains('lp-foot'))md.appendChild(el);});take('.lp-foot',md);
+  [].slice.call(d.children).forEach(function(el){if(el!==wrap&&!el.classList.contains('lg-coach'))md.insertBefore(el,md.firstChild);});
+  var k=_cmpT;if(k==='ch'&&!cap)k='md';[md,tb,ch].forEach(function(p){if(p.getAttribute('data-k')===k)p.classList.add('on');});
+  var tabs='<div class="cmp-tabs">'+[['md','Matchday'],['tb','Table']].concat(cap?[['ch','Clubhouse']]:[]).map(function(x){return '<button class="cmp-tab'+(x[0]===k?' on':'')+'" data-k="'+x[0]+'" onclick="lpCmpTab(&#39;'+x[0]+'&#39;)">'+x[1]+'</button>';}).join('')+'</div>';
+  wrap.innerHTML='';wrap.insertAdjacentHTML('beforeend',tabs);wrap.appendChild(md);wrap.appendChild(tb);if(cap)wrap.appendChild(ch);
+  return d.innerHTML;}catch(e){return h;}}
+(function(){if(typeof leagueHTML!=='function')return;var _l=leagueHTML;leagueHTML=function(){return _cmpSplit(_l.apply(this,arguments));};})();
+
+// the table's Matchday card jumps back to the Matchday tab
+window.lpMatchday=function(){try{lpCmpTab('md');setTimeout(function(){var el=document.querySelector('.cmp-pane.on .lp-wk');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},50);}catch(e){}};
 </script></body></html>
