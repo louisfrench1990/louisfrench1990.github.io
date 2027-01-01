@@ -13224,7 +13224,6 @@ window.lpMatchday=function(){try{lpCmpTab('md');setTimeout(function(){var el=doc
 </script><style>/* compact hero */
 .tr-on .hx{margin-bottom:12px}
 .tr-on .hx-in{padding:14px 16px 14px!important;min-height:0!important}
-.tr-on .hx-em{opacity:.16!important;width:140px!important;height:140px!important;right:-18px!important;top:-6px!important;left:auto!important;position:absolute!important}
 .tr-on .hx-top{font-size:11px!important}
 .tr-on .hx-ttl{font-size:30px!important;line-height:1.02!important;margin:4px 0 8px!important;max-width:88%}
 .tr-on .hx-wod{display:none!important}
@@ -13286,14 +13285,14 @@ function _trSplit(h){try{if(h.indexOf('tr-tabs')>=0)return h;var d=document.crea
   var rec=extraRows.filter(function(r){return r.classList.contains('tl-stretch');}),ath=extraRows.filter(function(r){return !r.classList.contains('tl-stretch');});
   // class pane
   var plan=document.createElement('div');plan.className='tr-plan ss-sess tl-list';var nv=0;classRows.forEach(function(r){var sh=r.querySelector('.ss-sh');if(sh&&!r.classList.contains('tl-flush')){nv++;sh.setAttribute('data-n',String(nv).padStart(2,'0'));}plan.appendChild(r);});
-  cls.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>Class plan</b><span>'+nv+' block'+(nv===1?'':'s')+' · tap for the work</span></div>');cls.appendChild(plan);
+  cls.appendChild(plan);
   var log=tw.querySelector('.today-log');if(log)cls.appendChild(log);
 
 
   // extras pane
-  ext.insertAdjacentHTML('beforeend','<div class="tr-xh"><span>Optional training · '+esc(dl)+'</span><b>Your extras</b><em>Add these after class, or train them separately.</em></div>');
-  if(rec.length){ext.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>Recovery</b><span>'+rec.length+' block'+(rec.length===1?'':'s')+'</span></div>');var g=document.createElement('div');g.className='tr-grp tr-rec v85-exbox';rec.forEach(function(r){g.appendChild(r);});ext.appendChild(g);}
-  if(ath.length){ext.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>Athlete programme</b><span>Extra work</span></div>');var g2=document.createElement('div');g2.className='tr-grp tr-ath v85-exbox';ath.forEach(function(r){g2.appendChild(r);});ext.appendChild(g2);}
+  
+  if(rec.length){ext.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>Recovery</b></div>');var g=document.createElement('div');g.className='tr-grp tr-rec v85-exbox';rec.forEach(function(r){g.appendChild(r);});ext.appendChild(g);}
+  if(ath.length){ext.insertAdjacentHTML('beforeend','<div class="tr-sh"><b>Athlete programme</b></div>');var g2=document.createElement('div');g2.className='tr-grp tr-ath v85-exbox';ath.forEach(function(r){g2.appendChild(r);});ext.appendChild(g2);}
   if(!rec.length&&!ath.length)ext.insertAdjacentHTML('beforeend','<p class="tr-none">No extras for this day. Rest well.</p>');
   // assemble: everything above the session list stays (picker, nudges, hero)
   var sec=tw.querySelector('.td-sec');if(sec)sec.remove();ss.remove();
@@ -13420,7 +13419,7 @@ function _pvSeason(){var ss=_v85SeasonStart();var H=heroModel();var H0=_pvPrevMo
 function _pvNm(id){var n=id;try{n=_pgName(id);}catch(e){}if(n===id){try{GF.forEach(function(F){F.r.forEach(function(r){if(r[0]===id)n=r[1];});});}catch(e){}}if(n===id&&/^gy_/.test(id))n=id.slice(3).replace(/_/g,' ');return n;}
 function _pvRecs(){try{return pgRecords();}catch(e){return [];}}
 function _pvGain(x){if(x.first)return '<em>first result</em>';var u=_pgUnit(x.id);var g=Math.round(x.gain*10)/10;return '<em class="up">'+(x.low?'−'+g+'s':'+'+g+(u==='kg'?' kg':(u==='cm'?' cm':(u==='m'?' m':(u==='reps'?(g===1?' rep':' reps'):'')))))+'</em>';}
-function _pvRow(ic,t,sub,on,cls){return '<button class="pv-row'+(cls?' '+cls:'')+'" onclick="'+on+'"><span class="pv-ic">'+ic+'</span><span class="pv-rt"><b>'+t+'</b><em>'+sub+'</em></span><i>›</i></button>';}
+function _pvRow(ic,t,sub,on,cls){return '<button class="pv-row'+(cls?' '+cls:'')+'" onclick="'+on+'"><span class="pv-ic">'+ic+'</span><span class="pv-rt"><b>'+t+'</b>'+(sub?'<em>'+sub+'</em>':'')+'</span><i>›</i></button>';}
 var PV_IC={tro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',
   bar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>',
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
@@ -13450,25 +13449,25 @@ function _pvWeekHTML(){var L=_pvDays();var mon=_wkMon(todayStr());mon.setDate(mo
   var fm='';if(cur){try{if(typeof _fmFull==='function'&&localStorage.getItem('unranked-fm-hide')!=='1'){var q=_fmFull();if(q){var mm=/(\d+)\/(\d+) done/.exec(q.replace(/<[^>]+>/g,''));fm='<details class="pv-fm"><summary><b>Your first month</b><span>'+(mm?mm[1]+' of '+mm[2]+' done':'')+'</span><i>›</i></summary><div class="fm-wrap fm-hist">'+q+'</div></details>';}}}catch(e){}}
   var segs='';for(var i=0;i<3;i++)segs+='<i class="'+(i<n?'on':'')+'"></i>';
   var msg=n>=3?('Streak week ✓'+(cur&&st.run?' · streak '+st.run+' week'+(st.run===1?'':'s'):'')):(cur?((3-n)+' more training day'+(3-n===1?'':'s')+' for a streak week'):(n?n+' training day'+(n===1?'':'s')+' this week':'Nothing logged this week'));
-  var sub=cur?('Last week: '+prev+' day'+(prev===1?'':'s')+' · week still in progress'):'Week complete';
-  var hero='<button class="pv-hero" onclick="stkExplain()"><span class="pv-k">Consistency</span><div class="pv-hrow"><b class="pv-big">'+Math.min(n,7)+'<small> / 3</small></b><span class="pv-hl">training days<em>towards your streak</em></span></div><div class="pv-segs">'+segs+'</div><div class="pv-msg">'+msg+'</div><div class="pv-sub">'+sub+'</div></button>';
+  var sub=cur?('Last week: '+prev+' day'+(prev===1?'':'s')):'';
+  var hero='<button class="pv-hero" onclick="stkExplain()"><span class="pv-k">Consistency</span><div class="pv-hrow"><b class="pv-big">'+Math.min(n,7)+'<small> / 3</small></b><span class="pv-hl">training days</span></div><div class="pv-segs">'+segs+'</div><div class="pv-msg">'+msg+'</div>'+(sub?'<div class="pv-sub">'+sub+'</div>':'')+'</button>';
   // week strip → calendar
   var WD=['M','T','W','T','F','S','S'],t=todayStr(),strip='';for(var j=0;j<7;j++){var d=new Date(mon);d.setDate(d.getDate()+j);var ds=_pvDs(d);
     strip+='<button class="pv-day'+(L[ds]?' has':'')+(ds===t?' today':'')+(ds>t?' fut':'')+(_pvCal&&calSel===ds?' sel':'')+'" onclick="pvCal(&#39;'+ds+'&#39;)"><span>'+WD[j]+'</span><b>'+d.getDate()+'</b><i></i></button>';}
   var cal='<div class="pv-sh"><b>Your week</b><button class="pv-lk" onclick="pvCal(null,'+mon.getFullYear()+','+mon.getMonth()+')">'+(_pvCal?'Hide calendar':'Calendar ›')+'</button></div><div class="pv-strip">'+strip+'</div>'
-    +(_pvCal?'<div class="pv-cal">'+buildCalendarHTML()+'</div>':'<div class="pv-hint">Tap a day to see what you did</div>');
+    +(_pvCal?'<div class="pv-cal">'+buildCalendarHTML()+'</div>':'');
   // 8-week trend
   var W=[],mx=3;for(var k=7;k>=0;k--){var m2=new Date(mon);m2.setDate(m2.getDate()-7*k);var c=_pvWkDays(m2,L);if(c>mx)mx=c;W.push({d:_pvDs(m2),n:c,cur:cur&&k===0});}
   var first='';try{first=logDates().sort()[0]||'';}catch(e){}
-  var trend='<div class="pv-sh"><b>Training days</b><span>last 8 weeks · dashed line = 3</span></div>'+(first?'<div class="pv-card pv-trend"><div class="pv-bars">'
+  var trend='<div class="pv-sh"><b>Training days</b><span>Last 8 weeks</span></div>'+(first?'<div class="pv-card pv-trend"><div class="pv-bars">'
     +W.map(function(w){var pre=w.d<_pvDs(_wkMon(first));return '<div class="pv-bw'+(w.cur?' cur':'')+(w.n>=3?' hit':'')+'"><em>'+(pre?'':w.n)+'</em><div class="pv-bx" style="--t:'+(3/mx*100)+'%"><i style="height:'+(pre?0:(w.n?Math.max(6,w.n/mx*100):2))+'%"></i></div><span>'+_pvShort(w.d)+'</span></div>';}).join('')+'</div>'
-    +(cur?'<div class="pv-fn">The pink bar is this week, still in progress</div>':'')+'</div>':'<div class="pv-card pv-empty">Your first logged day starts this chart. <button class="pv-lk" onclick="goNav(&#39;today&#39;)">Go to Train ›</button></div>');
+    +'</div>':'<div class="pv-card pv-empty">Your first logged day starts this chart. <button class="pv-lk" onclick="goNav(&#39;today&#39;)">Go to Train ›</button></div>');
   // latest progress
   var R=_pvRecs().filter(function(x){return !x.first;});var wkR=R.filter(function(x){return x.d>=_pvDs(mon)&&x.d<=_pvDs(sun);});var lp='';
   if(wkR.length)lp+=_pvRow(PV_IC.tro,wkR.length+' PR'+(wkR.length===1?'':'s')+' this week',wkR.slice(0,2).map(function(x){return esc(_pvNm(x.id))+' '+esc(_pgFmt(x.id,x.v));}).join(' · '),'pvSub(&#39;prs&#39;)');
   else if(R.length){var x=R[0];lp+=_pvRow(PV_IC.tro,'Latest PR: '+esc(_pvNm(x.id)),esc(_pgFmt(x.id,x.v))+' · '+_pvShort(x.d),'pvDet(&#39;'+x.id+'&#39;)');}
   var wv={sets:0,total:0,sess:0};try{wv=weekVol(mon);}catch(e){}
-  lp+=_pvRow(PV_IC.dbl,'Strength & volume',(wv.sets?wv.sets+' strength set'+(wv.sets===1?'':'s')+' logged':'No strength sets logged')+' · details','openWeek('+_pvW+')');
+  lp+=_pvRow(PV_IC.dbl,'Strength & volume',(wv.sets?wv.sets+' strength set'+(wv.sets===1?'':'s')+' logged':'No strength sets yet'),'openWeek('+_pvW+')');
   var rw='';try{rw='<div class="pv-sh"><b>Rewards</b><button class="pv-lk" onclick="openShop()">Shop ›</button></div>'+xpPanelHTML();}catch(e){}
   return head+fm+hero+cal+trend+'<div class="pv-sh"><b>Your latest progress</b></div><div class="pv-list">'+lp+'</div>'+rw;}
 
@@ -13482,13 +13481,13 @@ function _pvMonthHTML(){var c=_pvM||_pvMonDefault();var D=recapData(c.y,c.m);var
   var note=!D.sessions?(cur?'Nothing logged yet this month. Your first session starts it.':'Nothing logged this month.'):(!cur&&pm.sessions&&D.sessions>pm.sessions?('Up from '+pm.sessions+' training days in '+MON[(c.m+11)%12]+'.'):(D.full?D.full+' streak week'+(D.full===1?'':'s')+' this month.':'Every session counts. Build from here.'));
   var hero='<div class="pv-hero pv-mh"><span class="pv-k">'+(cur?'Your month so far':'Your month in review')+'</span><div class="pv-two"><div><b class="pv-big">'+D.sessions+'</b><span class="pv-hl">training day'+(D.sessions===1?'':'s')+'<em>'+(D.sessions?'≈'+per+' per week':'–')+'</em></span></div><div class="pv-div"></div><div><b class="pv-big pv-gold">'+prs+'</b><span class="pv-hl">personal record'+(prs===1?'':'s')+'<em>'+(mR.length?mR.length+' tested':'')+(mR.length&&D.prs?' · ':'')+(D.prs?D.prs+' in class':'')+'</em></span></div></div><div class="pv-sub">'+note+'</div></div>';
   var perf='<div class="pv-sh"><b>Performance</b></div><div class="pv-list">'
-    +_pvRow(PV_IC.tro,'Personal records',(mR.length?mR.length+' tested PR'+(mR.length===1?'':'s')+' this month':'None tested this month')+' · view all','pvSub(&#39;prs&#39;)')
-    +_pvRow(PV_IC.bar,'Benchmark history','Compare like-for-like tests over time','pvSub(&#39;bench&#39;)')+'</div>';
+    +_pvRow(PV_IC.tro,'Personal records',(mR.length?mR.length+' this month':'None this month'),'pvSub(&#39;prs&#39;)')
+    +_pvRow(PV_IC.bar,'Benchmark history','','pvSub(&#39;bench&#39;)')+'</div>';
   var cons='<div class="pv-sh"><b>Consistency</b></div><div class="pv-list">'
-    +_pvRow(PV_IC.cal,'Training calendar',D.sessions+' logged day'+(D.sessions===1?'':'s')+' · open individual workouts','pvCal(null,'+c.y+','+c.m+')',_pvCal?'on':'')
+    +_pvRow(PV_IC.cal,'Training calendar',D.sessions+' day'+(D.sessions===1?'':'s')+' logged','pvCal(null,'+c.y+','+c.m+')',_pvCal?'on':'')
     +(_pvCal?'<div class="pv-cal">'+buildCalendarHTML()+'</div>':'')
-    +_pvRow(PV_IC.dbl,'Training breakdown','Strength sets, WODs and movement history','pvSub(&#39;logs&#39;)')+'</div>';
-  var rw='<div class="pv-hero pv-rw"><span class="pv-k pv-kp">Rewards</span><b class="pv-rwb">'+D.cards.length+' card'+(D.cards.length===1?'':'s')+' awarded</b><em>Collection progress, separate from fitness gains</em>'
+    +_pvRow(PV_IC.dbl,'Training breakdown','','pvSub(&#39;logs&#39;)')+'</div>';
+  var rw='<div class="pv-hero pv-rw"><span class="pv-k pv-kp">Rewards</span><b class="pv-rwb">'+D.cards.length+' card'+(D.cards.length===1?'':'s')+' awarded</b>'
     +'<div class="pv-btns"><button class="pv-sharebtn" onclick="shareRecap('+c.y+','+c.m+')">Share '+MON[c.m]+' recap ›</button><button class="pv-lk" onclick="openRecap('+c.y+','+c.m+')">Full recap</button></div></div>';
   return head+hero+perf+cons+rw;}
 
@@ -13498,24 +13497,24 @@ function _pvSeasonHTML(){var S=_pvSeason();var H=S.H;var y=seasonYear();var L=_p
   var head='<div class="pv-per pv-ser"><div><b>Season '+y+'</b><span>'+_pvLong(S.ss).toUpperCase()+' – present</span></div></div>';
   var dOv=(full&&ov0!=null&&!S.A.some(function(a){return a.part;}))?H.overall-ov0:null;
   var hero='<div class="pv-hero pv-sh2"><span class="pv-k">Athlete rating</span><div class="pv-two"><div class="pv-ovw"><b class="pv-big pv-ov">'+(full?H.overall:'–')+'</b><span class="pv-hl">Overall<em>'+(!full?H.n+' of '+H.A.length+' stats rated':(ov0!=null?'Last season: '+ov0:'No full card last season'))+'</em>'+(dOv?'<strong class="'+(dOv>0?'up':'dn')+'">'+(dOv>0?'+':'')+dOv+' rating point'+(Math.abs(dOv)===1?'':'s')+'</strong>':'')+'</span></div><div class="pv-div"></div><div><b class="pv-big">'+days+'</b><span class="pv-hl">training days<em>this season</em></span></div></div>'
-    +'<div class="pv-sub">'+S.A.filter(function(a){return a.re;}).length+' of '+S.A.length+' stats tested this season · each stat is compared with last season once you retest it</div></div>';
+    +'</div>';
   var rows=S.A.map(function(a){var col=(typeof PG_COL!=='undefined'&&PG_COL[a.key])||'#ff3d8b';var pct=a.r==null?0:Math.min(100,a.r/99*100);var right,sub;
     if(a.r==null&&a.re){right=a.r0!=null?'<b class="pv-na">'+a.r0+'</b><em>last season</em>':'<b class="pv-na">–</b>';sub='Tested this season · not enough yet for a rating';}
-    else if(a.part){right='<b>'+a.r+'</b><em>so far</em>';sub='Partly retested ('+a.n1+' of '+a.n0+' tests) · last season '+a.r0;}
-    else if(a.r==null){right=a.r0!=null?'<b class="pv-na">'+a.r0+'</b><em>last season</em>':'<b class="pv-na">–</b>';sub=a.last?('Not retested this season · last '+_pvShort(a.last)):'Not tested yet';pct=a.r0!=null?Math.min(100,a.r0/99*100):0;}
-    else if(a.re&&a.r0!=null&&a.r0!==a.r){var d=a.r-a.r0;right='<b>'+a.r0+' → '+a.r+'</b><em class="'+(d>0?'up':'dn')+'">'+(d>0?'+':'')+d+'</em>';sub='Last season '+a.r0+' · retested '+_pvShort(a.last);}
-    else if(a.re){right='<b>'+a.r+'</b><em>—</em>';sub=(a.r0==null?'New this season · tested '+_pvShort(a.last):'Retested '+_pvShort(a.last)+' · same as last season');}
-    else {right='<b>'+a.r+'</b>';sub=a.last?('Not retested this season · last '+_pvShort(a.last)):'Not retested this season';}
+    else if(a.part){right='<b>'+a.r+'</b><em>so far</em>';sub=a.n1+' of '+a.n0+' tests redone';}
+    else if(a.r==null){right=a.r0!=null?'<b class="pv-na">'+a.r0+'</b><em>last season</em>':'<b class="pv-na">–</b>';sub=a.last?('Last tested '+_pvShort(a.last)):'Not tested yet';pct=a.r0!=null?Math.min(100,a.r0/99*100):0;}
+    else if(a.re&&a.r0!=null&&a.r0!==a.r){var d=a.r-a.r0;right='<b>'+a.r0+' → '+a.r+'</b><em class="'+(d>0?'up':'dn')+'">'+(d>0?'+':'')+d+'</em>';sub='Retested '+_pvShort(a.last);}
+    else if(a.re){right='<b>'+a.r+'</b><em>—</em>';sub='Retested '+_pvShort(a.last);}
+    else {right='<b>'+a.r+'</b>';sub=a.last?('Last tested '+_pvShort(a.last)):'Not tested yet';}
     return '<div class="pv-st'+(a.r==null?' pv-old':'')+'"><div class="pv-stl"><b>'+esc(a.name)+'</b><span class="pv-stb"><i style="width:'+pct+'%;background:'+col+'"></i></span><em>'+sub+'</em></div><div class="pv-str">'+right+'</div></div>';}).join('');
   var stats='<div class="pv-sh"><b>Your five stats</b><span>'+(y-1)+' → '+y+'</span></div><div class="pv-card pv-stats">'+rows+'</div>';
   // what next
   var due=S.A.filter(function(a){return !a.re||a.age>=120||a.part;}).sort(function(a,b){return b.age-a.age;});
   var recent=S.A.filter(function(a){return a.r!=null&&!a.part&&(a.re||a.age<120);}).sort(function(a,b){return a.r-b.r;});var f=recent[0];
   var nx='<div class="pv-sh"><b>What next</b></div>';
-  if(f&&recent.length>=2)nx+='<button class="pv-focus" onclick="pvSub(&#39;bench&#39;)"><span class="pv-k pv-kg">Suggested focus</span><b>'+esc(f.name)+' · '+f.r+'</b><em>Your lowest recently tested stat'+(f.re?'':' · last tested '+_pvShort(f.last))+'.</em><i>›</i></button>';
-  else nx+='<div class="pv-focus pv-f0"><span class="pv-k pv-kg">Suggested focus</span><b>Retest first</b><em>Once two or more stats are fully tested this season, your focus shows here.</em></div>';
-  if(due.length)nx+='<div class="pv-card pv-due"><div class="pv-dh">'+(due.every(function(a){return !a.last;})?'Tests to do':'Retest due')+' <span>'+due.length+' stat'+(due.length===1?'':'s')+'</span></div>'+due.map(function(a){var id=(_pvStatIds(a.m)[0])||'';return '<button class="pv-dr" onclick="pvTest(&#39;'+esc(id)+'&#39;)"><b>'+esc(a.name)+'</b><em>'+(a.part?'Partly retested · '+a.n1+' of '+a.n0+' tests this season':(a.last?'Last tested '+_pvLong(a.last):'Never tested'))+'</em><i>›</i></button>';}).join('')+'</div>';
-  var ex=_pvRow(PV_IC.bar,'Explore test history','Raw scores, last tested and personal bests','pvSub(&#39;bench&#39;)');
+  if(f&&recent.length>=2)nx+='<button class="pv-focus" onclick="pvSub(&#39;bench&#39;)"><span class="pv-k pv-kg">Suggested focus</span><b>'+esc(f.name)+' · '+f.r+'</b><i>›</i></button>';
+  else nx+='<div class="pv-focus pv-f0"><span class="pv-k pv-kg">Suggested focus</span><b>Retest first</b><em>Test two or more stats this season first.</em></div>';
+  if(due.length)nx+='<div class="pv-card pv-due"><div class="pv-dh">'+(due.every(function(a){return !a.last;})?'Tests to do':'Retest due')+'</div>'+due.map(function(a){var id=(_pvStatIds(a.m)[0])||'';return '<button class="pv-dr" onclick="pvTest(&#39;'+esc(id)+'&#39;)"><b>'+esc(a.name)+'</b><em>'+(a.part?a.n1+' of '+a.n0+' tests redone':(a.last?'Last tested '+_pvLong(a.last):'Never tested'))+'</em><i>›</i></button>';}).join('')+'</div>';
+  var ex=_pvRow(PV_IC.bar,'Explore test history','','pvSub(&#39;bench&#39;)');
   var ch='';try{ch='<details class="pv-more"><summary>Your stats through the season</summary>'+pgChartHTML()+'</details>';}catch(e){}
   return head+hero+stats+nx+'<div class="pv-list">'+ex+'</div>'+ch;}
 
@@ -13524,24 +13523,24 @@ function _pvBack(lbl){return '<button class="pv-back" onclick="pvBack()">‹ '+l
 function _pvPrsHTML(){var R=_pvRecs();var P=R.filter(function(x){return !x.first;});var F=R.filter(function(x){return x.first;});
   var row=function(x){return '<button class="pv-pr" onclick="pvDet(&#39;'+x.id+'&#39;)"><span class="pv-d">'+_pvShort(x.d)+'</span><span class="pv-n">'+esc(_pvNm(x.id))+'</span><b>'+esc(_pgFmt(x.id,x.v))+'</b>'+_pvGain(x)+'<i>›</i></button>';};
   var by={};P.forEach(function(x){var k=x.d.slice(0,7);(by[k]=by[k]||[]).push(x);});
-  var h=_pvBack(_pvT==='week'?'Week':(_pvT==='month'?'Month':'Season'))+'<h2 class="pv-h1">Personal records</h2><p class="pv-p">Tested results only. Class-log sets are in Training breakdown.</p>';
+  var h=_pvBack(_pvT==='week'?'Week':(_pvT==='month'?'Month':'Season'))+'<h2 class="pv-h1">Personal records</h2>';
   if(!R.length)return h+'<div class="pv-card pv-empty">Your bests appear here as you log tests on the Athlete page.</div>';
   h+=Object.keys(by).sort().reverse().map(function(k){var d=new Date(k+'-15T12:00:00');return '<div class="pv-sh"><b>'+MON[d.getMonth()]+' '+d.getFullYear()+'</b><span>'+by[k].length+' PR'+(by[k].length===1?'':'s')+'</span></div><div class="pv-card pv-prs">'+by[k].map(row).join('')+'</div>';}).join('');
   if(F.length)h+='<details class="pv-more"><summary>First results ('+F.length+')</summary><div class="pv-prs">'+F.map(row).join('')+'</div></details>';
   return h;}
 function _pvBenchHTML(){var h=_pvHist();var by={};h.forEach(function(e){if(/^(sl_|ex_)/.test(e.id))return;if(!(+e.v>0))return;(by[e.id]=by[e.id]||[]).push(e);});
-  var out=_pvBack(_pvT==='week'?'Week':(_pvT==='month'?'Month':'Season'))+'<h2 class="pv-h1">Test history</h2><p class="pv-p">Every tested result, like for like. Tap one for its chart.</p>';
+  var out=_pvBack(_pvT==='week'?'Week':(_pvT==='month'?'Month':'Season'))+'<h2 class="pv-h1">Test history</h2>';
   var ids=Object.keys(by);if(!ids.length)return out+'<div class="pv-card pv-empty">No tests logged yet. Log one on the Athlete page. <button class="pv-lk" onclick="goNav(&#39;home&#39;)">Athlete ›</button></div>';
   var A=[];try{A=heroModel().A;}catch(e){}var groups=A.map(function(m){return {n:m.a.name,ids:ids.filter(function(id){return _pvStatHas(m,id);})};});var used={};groups.forEach(function(g){g.ids.forEach(function(i){used[i]=1;});});
   var other=ids.filter(function(i){return !used[i];});if(other.length)groups.push({n:'Other tests',ids:other});
   return out+groups.filter(function(g){return g.ids.length;}).map(function(g){return '<div class="pv-sh"><b>'+esc(g.n)+'</b></div><div class="pv-card pv-prs">'+g.ids.map(function(id){var L=by[id].slice().sort(function(a,b){return a.d<b.d?-1:1;});var low=_pgLow(id);var best=L.reduce(function(b,e){return b==null?+e.v:(low?Math.min(b,+e.v):Math.max(b,+e.v));},null);var last=L[L.length-1];
     return '<button class="pv-pr" onclick="pvDet(&#39;'+id+'&#39;)"><span class="pv-n">'+esc(_pvNm(id))+'<small>'+L.length+' result'+(L.length===1?'':'s')+' · last '+_pvShort(last.d)+'</small></span><b>'+esc(_pgFmt(id,best))+'</b><em>best</em><i>›</i></button>';}).join('')+'</div>';}).join('');}
-function _pvLogsHTML(){var out=_pvBack('Month')+'<h2 class="pv-h1">Training breakdown</h2><p class="pv-p">From your class logs. These are working sets and WOD scores, not tested maxes.</p>';
+function _pvLogsHTML(){var out=_pvBack('Month')+'<h2 class="pv-h1">Training breakdown</h2><p class="pv-p">From class logs, not tested maxes.</p>';
   var c=_pvM||_pvMonDefault();var mon=_wkMon(c.y+'-'+String(c.m+1).padStart(2,'0')+'-01');var end=new Date(c.y,c.m+1,0);var wk='';var i=0;
   var tnow=new Date(todayStr()+'T12:00:00');while(mon<=end&&mon<=tnow&&i<6){var wv={sets:0,total:0,sess:0};try{wv=weekVol(mon);}catch(e){}var off=Math.round((_wkMon(todayStr())-mon)/6048e5);
     wk+='<button class="pv-pr" onclick="openWeek('+off+')"><span class="pv-n">Week of '+_pvShort(_pvDs(mon))+'<small>'+(wv.sess||0)+' session'+(wv.sess===1?'':'s')+'</small></span><b>'+(wv.sets||0)+'</b><em>sets'+(wv.total?' · '+_kgFmt(wv.total)+' kg':'')+'</em><i>›</i></button>';mon=new Date(mon);mon.setDate(mon.getDate()+7);i++;}
   var pc='';try{pc=progressChartsHTML();}catch(e){}
-  return out+'<div class="pv-sh"><b>Week by week</b><span>tap for sets and loads</span></div><div class="pv-card pv-prs">'+wk+'</div>'+(pc?'<div class="pv-sh"><b>Movement history</b><span>best logged sets</span></div><div class="pv-lg">'+pc.replace('<div class="rmhdr">Progress</div>','')+'</div>':'<div class="pv-card pv-empty">Log weights in class (e.g. “80kg x 5”) and your movement history builds here.</div>');}
+  return out+'<div class="pv-sh"><b>Week by week</b></div><div class="pv-card pv-prs">'+wk+'</div>'+(pc?'<div class="pv-sh"><b>Movement history</b></div><div class="pv-lg">'+pc.replace('<div class="rmhdr">Progress</div>','')+'</div>':'<div class="pv-card pv-empty">Log weights in class (e.g. “80kg x 5”) and your movement history builds here.</div>');}
 
 // ---------- one result ----------
 function _pvChart(L,low,id){if(L.length<2)return '<div class="pv-card pv-empty">One result so far. Your next test starts the chart.</div>';
@@ -13551,17 +13550,17 @@ function _pvChart(L,low,id){if(L.length<2)return '<div class="pv-card pv-empty">
   var Y=function(v){return low?pt+(v-lo)/(hi-lo)*(Hh-pt-pb):Hh-pb-(v-lo)/(hi-lo)*(Hh-pt-pb);};var g='';for(var v=lo;v<=hi+1e-9;v+=st){var yy=Y(v);g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'"/><text x="'+(pl-6)+'" y="'+(yy+3.5)+'" text-anchor="end">'+esc(_pgLow(id)?_pgFmt(id,v).replace(/s$/,''):String(Math.round(v*10)/10))+'</text>';}
   var pts=L.map(function(e){return X(e.d).toFixed(1)+','+Y(+e.v).toFixed(1);}).join(' ');var idx=L.length>4?[0,Math.round((L.length-1)/2),L.length-1]:L.map(function(_,i){return i;});
   var xl=idx.map(function(i){var x=X(L[i].d);var a=i===0?'start':(i===L.length-1?'end':'middle');return '<text x="'+x+'" y="'+(Hh-6)+'" text-anchor="'+a+'">'+_pvShort(L[i].d)+'</text>';}).join('');
-  return '<div class="pv-card pv-chart"><svg viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Results over time"><g class="pv-gr">'+g+'</g><polyline points="'+pts+'"/>'+L.map(function(e){return '<circle cx="'+X(e.d).toFixed(1)+'" cy="'+Y(+e.v).toFixed(1)+'" r="4"/>';}).join('')+'<g class="pv-xl">'+xl+'</g></svg>'+(low?'<div class="pv-fn">Lower is better · chart runs upward as you get faster</div>':'')+'</div>';}
+  return '<div class="pv-card pv-chart"><svg viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Results over time"><g class="pv-gr">'+g+'</g><polyline points="'+pts+'"/>'+L.map(function(e){return '<circle cx="'+X(e.d).toFixed(1)+'" cy="'+Y(+e.v).toFixed(1)+'" r="4"/>';}).join('')+'<g class="pv-xl">'+xl+'</g></svg>'+(low?'<div class="pv-fn">Lower is better</div>':'')+'</div>';}
 function _pvDetHTML(id){var L=_pvHist().filter(function(e){return e.id===id&&+e.v>0;}).sort(function(a,b){return a.d<b.d?-1:(a.d>b.d?1:0);});var low=_pgLow(id);var a=_pvStatOf(id);
   var back=_pvBack(_pvSub==='bench'?'Test history':(_pvSub==='prs'?'Personal records':(_pvT==='week'?'Week':(_pvT==='month'?'Month':'Season'))));
-  var h=back+'<h2 class="pv-h1">'+esc(_pvNm(id))+'</h2><p class="pv-p">'+(a?esc(a.name)+' · ':'')+'tested result'+(_pgUnit(id)==='kg'&&!/^gy_/.test(id)?' (actual lift, not an estimate)':'')+'</p>';
+  var h=back+'<h2 class="pv-h1">'+esc(_pvNm(id))+'</h2><p class="pv-p">'+(a?esc(a.name)+' · ':'')+'tested result</p>';
   if(!L.length)return h+'<div class="pv-card pv-empty">Nothing logged for this test yet.</div>';
   var best=L[0],prIdx={};var b=+L[0].v;prIdx[0]=1;L.forEach(function(e,i){if(low?+e.v<+best.v:+e.v>+best.v)best=e;if(i&&(low?+e.v<b:+e.v>b)){b=+e.v;prIdx[i]=1;}});
   var gain=low?(+L[0].v-+best.v):(+best.v-+L[0].v);var u=_pgUnit(id);var gt=gain>0?(low?'−'+(Math.round(gain*10)/10)+'s since first test':'+'+(Math.round(gain*10)/10)+(u==='kg'?' kg':(u==='cm'?' cm':(u==='m'?' m':(u==='reps'?' reps':''))))+' since first test'):(L.length>1?'Matches your first result':'Your first result');
   var last=L[L.length-1];
   h+='<div class="pv-hero pv-pb"><div><span class="pv-k">Personal best</span><b class="pv-big">'+esc(_pgFmt(id,+best.v))+'</b><strong class="'+(gain>0?'up':'')+'">'+gt+'</strong></div><div class="pv-pbr"><span>Last tested</span><b>'+_pvLong(last.d)+'</b>'+(last!==best?'<em>Latest: '+esc(_pgFmt(id,+last.v))+'</em>':'')+'</div></div>';
   var span=_daysSince(L[0].d);h+='<div class="pv-sh"><b>Progress over time</b><span>'+(span>=60?Math.round(span/30.4)+' months':span+' days')+'</span></div>'+_pvChart(L,low,id);
-  h+='<div class="pv-sh"><b>Results history</b><span>latest first</span></div><div class="pv-card pv-hist">'+L.map(function(e,i){return {e:e,i:i};}).reverse().map(function(o){return '<div class="pv-hr"><span>'+_pvLong(o.e.d)+(o.e.src==='link'?'<small>from a class log</small>':'')+'</span>'+(prIdx[o.i]&&o.i?'<em>PR</em>':'')+'<b>'+esc(_pgFmt(id,+o.e.v))+'</b></div>';}).join('')+'</div>';
+  h+='<div class="pv-sh"><b>Results history</b></div><div class="pv-card pv-hist">'+L.map(function(e,i){return {e:e,i:i};}).reverse().map(function(o){return '<div class="pv-hr"><span>'+_pvLong(o.e.d)+(o.e.src==='link'?'<small>from a class log</small>':'')+'</span>'+(prIdx[o.i]&&o.i?'<em>PR</em>':'')+'<b>'+esc(_pgFmt(id,+o.e.v))+'</b></div>';}).join('')+'</div>';
   h+='<button class="pv-log" onclick="pvTest(&#39;'+esc(id)+'&#39;)">Log a new result ›</button>';return h;}
 
 // ---------- wire in: Progress renders this page (outermost wrapper, so earlier layout patches don't touch it) ----------
@@ -13752,17 +13751,17 @@ function _bnHomeHTML(){var SM=setsModel();var tot=0,got=0,done=0,cnt={mythic:0,l
   var ch='';try{if(CHASES.length)ch='<div class="bn-sh"><b>Chasing</b><span>'+CHASES.length+' of 2</span></div><div class="bn-list">'+CHASES.map(function(c,i){var k=_bnKeyByName(c.n),f=_bnFind(k);if(!f)return '';var g=f.c.got?'Earned ✓':_bnGap(f.c);var t=_bnTier(f.c.t);
     return '<button class="bn-row r-'+t+'" onclick="bnOpen(&#39;'+esc(k)+'&#39;)"><span class="bn-dot"></span><span class="bn-rt"><b>'+esc(f.c.n)+'</b><em>'+esc(_bnRar(t))+' · '+esc(f.X.S.name)+(g?' · '+esc(g):'')+'</em><span class="bn-bar"><i style="width:'+Math.round((f.c.got?1:(f.c.p||0))*100)+'%"></i></span></span><i>›</i></button>';}).join('')+'</div>';}catch(e){}
   // closest next cards
-  var N=_bnNext().slice(0,3);var nx=N.length?'<div class="bn-sh"><b>Closest next cards</b><span>smallest gap first</span></div><div class="bn-list">'+N.map(function(o){var t=_bnTier(o.c.t),k=_bnKey(o.X,o.c),g=_bnGap(o.c);
+  var N=_bnNext().slice(0,3);var nx=N.length?'<div class="bn-sh"><b>Closest next cards</b></div><div class="bn-list">'+N.map(function(o){var t=_bnTier(o.c.t),k=_bnKey(o.X,o.c),g=_bnGap(o.c);
     return '<div class="bn-row bn-nx r-'+t+'"><button class="bn-rt" onclick="bnOpen(&#39;'+esc(k)+'&#39;)"><b>'+esc(o.c.n)+'</b><em>'+esc(_bnRar(t))+' · '+esc(o.X.S.name)+(g?' · '+esc(g):'')+'</em><span class="bn-bar"><i style="width:'+Math.round((o.c.p||0)*100)+'%"></i></span></button><button class="bn-chase" onclick="bnChase(&#39;'+esc(k)+'&#39;)">Chase</button></div>';}).join('')+'</div>':'';
   // sets
-  var sets='<div class="bn-sh"><b>Your sets</b><span>'+SM.length+' sets</span></div><div class="bn-sets">'+SM.map(function(x){var p=x.all?Math.round(x.got/x.all*100):0;var S=x.S;
-    return '<button class="bn-set'+(x.done?' done':'')+(S.season?' season':'')+'" onclick="bnSet(&#39;'+S.id+'&#39;)"><span class="bn-em">'+_embImg(S.emb)+'</span><span class="bn-rt"><span class="bn-tag">'+(S.season?'✦ Season set · until '+esc(_bnDate(S.ends)):(x.done?'★ Foil set':'Set'))+'</span><b>'+esc(S.name)+'</b><em>'+x.got+' / '+x.all+' collected</em><span class="bn-bar"><i style="width:'+p+'%"></i></span></span><i>›</i></button>';}).join('')+'</div>';
-  var arch=(typeof openSeasons==='function')?'<button class="bn-arch" onclick="openSeasons()"><span class="bn-rt"><b>Season archive</b><em>Your finished season cards</em></span><i>›</i></button>':'';
-  return '<div class="bn-wrap"><div class="bn-kick">The collection</div><h2 class="bn-h1">Your binder</h2>'+sum+shelf+ch+nx+sets+arch+'<p class="bn-fine">Every card is earned by something you actually did. Nothing is random.</p></div>';}
+  var sets='<div class="bn-sh"><b>Your sets</b></div><div class="bn-sets">'+SM.map(function(x){var p=x.all?Math.round(x.got/x.all*100):0;var S=x.S;
+    return '<button class="bn-set'+(x.done?' done':'')+(S.season?' season':'')+'" onclick="bnSet(&#39;'+S.id+'&#39;)"><span class="bn-em">'+_embImg(S.emb)+'</span><span class="bn-rt">'+(S.season?'<span class="bn-tag">✦ Season set · until '+esc(_bnDate(S.ends))+'</span>':(x.done?'<span class="bn-tag">★ Foil set</span>':''))+'<b>'+esc(S.name)+'</b><em>'+x.got+' / '+x.all+' collected</em><span class="bn-bar"><i style="width:'+p+'%"></i></span></span><i>›</i></button>';}).join('')+'</div>';
+  var arch=(typeof openSeasons==='function')?'<button class="bn-arch" onclick="openSeasons()"><span class="bn-rt"><b>Season archive</b></span><i>›</i></button>':'';
+  return '<div class="bn-wrap"><h2 class="bn-h1">Your binder</h2>'+sum+shelf+ch+nx+sets+arch+'</div>';}
 function _bnDate(d){try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});}catch(e){return d;}}
 function _bnPinHTML(){var sh=_bnShelf();var all=[];setsModel().forEach(function(x){x.cards.forEach(function(c){if(c.got)all.push({X:x,c:c});});});
   all.sort(function(a,b){var R=['mythic','legendary','purple','blue','green','limited'];return R.indexOf(_bnTier(a.c.t))-R.indexOf(_bnTier(b.c.t));});
-  return '<div class="bn-wrap"><button class="bn-back" onclick="bnPinMode(0)">‹ Your binder</button><h2 class="bn-h1">Trophy shelf</h2><p class="bn-p">Pick up to 3 cards to show at the top of your binder. '+sh.length+' of 3 pinned.</p>'
+  return '<div class="bn-wrap"><button class="bn-back" onclick="bnPinMode(0)">‹ Your binder</button><h2 class="bn-h1">Trophy shelf</h2><p class="bn-p">'+sh.length+' of 3 pinned</p>'
     +(all.length?'<div class="bn-grid">'+all.map(function(f){var k=_bnKey(f.X,f.c);var on=sh.indexOf(k)>=0;return '<button class="bn-slot'+(on?' pinned':'')+'" onclick="bnPin(&#39;'+esc(k)+'&#39;)">'+_bnFace(f.X,f.c)+'<span class="bn-pinb">'+(on?'★ Pinned':'Pin')+'</span></button>';}).join('')+'</div>':'<div class="bn-card bn-emp">No cards yet. Log a session or a test and your first card drops.</div>')
     +'<button class="bn-done" onclick="bnPinMode(0)">Done</button></div>';}
 
@@ -13774,12 +13773,12 @@ function _bnSetHTML(id,setLog){var X=setsModel().filter(function(x){return x.S.i
   if(!S.season&&SR.order.length>1){var cur=_bnSer[id];if(!cur||!SR.by[cur]){cur=SR.order.filter(function(s){return SR.by[s].some(function(c){return !c.got;})&&SR.by[s].some(function(c){return c.got;});})[0]||SR.order[0];}
     chips='<div class="bn-sers">'+SR.order.map(function(s){var L=SR.by[s],g=L.filter(function(c){return c.got;}).length;return '<button class="bn-ser'+(s===cur?' on':'')+'" onclick="bnSer(&#39;'+id+'&#39;,&#39;'+esc(s).replace(/&#39;/g,'')+'&#39;)"><b>'+esc(_bnSerName(s))+'</b><span>'+g+'/'+L.length+'</span></button>';}).join('')+'</div>';cards=SR.by[cur];lab=_bnSerName(cur);}
   var g=cards.filter(function(c){return c.got;}).length;var nx=cards.filter(function(c){return !c.got;})[0];
-  var grid=cards.map(function(c){var k=_bnKey(X,c);return '<button class="bn-slot" onclick="bnOpen(&#39;'+esc(k)+'&#39;)">'+_bnFace(X,c)+(c.got?'':'<em class="bn-req">'+esc(String(c.how||'').replace(/ \(age-graded for \d+\)$/,''))+'</em>')+'</button>';}).join('');
+  var grid=cards.map(function(c){var k=_bnKey(X,c);return '<button class="bn-slot" onclick="bnOpen(&#39;'+esc(k)+'&#39;)">'+_bnFace(X,c)+'</button>';}).join('');
   if(nx){var B=[];try{B=cardBig(nx.n)||[];}catch(e){}var k2=_bnKey(X,nx),t=_bnTier(nx.t);var gp=_bnGap(nx);
     grid+='<div class="bn-nxt r-'+t+'"><span>Next unlock</span><b>'+esc(B[0]?B[0]+(B[1]&&/KG/.test(B[1])?' kg':''):nx.n)+'</b><em>'+esc(B[0]?_bnSerName(nx.s||''):'')+'</em><i>'+esc(_bnRar(t))+'</i>'+(gp?'<small>'+esc(gp)+'</small>':'')+'<button onclick="bnChase(&#39;'+esc(k2)+'&#39;)">'+(_bnChasing(nx.n)?'Chasing ✓':'Chase ›')+'</button></div>';}
   return '<div class="bn-wrap"><button class="bn-back" onclick="bnTab(&#39;binder&#39;)">‹ All sets</button>'+head+chips
-    +'<div class="bn-sh"><b>'+esc(lab)+'</b><span>'+g+' / '+cards.length+' collected</span></div><div class="bn-grid">'+grid+'</div>'
-    +'<p class="bn-fine">Tap a card to inspect it · locked art stays hidden until you earn it'+(agK()>1?' · targets age-graded for '+_agAge():'')+'</p>'+(function(){try{var L=(typeof SET_LOG!=='undefined')&&SET_LOG[id];if(L)return '<button class="btn-primary set-log bn-log" onclick="setProfTab(&#39;'+L[0]+'&#39;)">＋ '+esc(L[1])+'</button>';}catch(e){}return '<span class="set-log" hidden></span>';})()+'</div>';}
+    +'<div class="bn-sh"><b>'+esc(lab)+'</b></div><div class="bn-grid">'+grid+'</div>'
+    +(agK()>1?'<p class="bn-fine">Age-graded for '+_agAge()+'</p>':'')+(function(){try{var L=(typeof SET_LOG!=='undefined')&&SET_LOG[id];if(L)return '<button class="btn-primary set-log bn-log" onclick="setProfTab(&#39;'+L[0]+'&#39;)">＋ '+esc(L[1])+'</button>';}catch(e){}return '<span class="set-log" hidden></span>';})()+'</div>';}
 
 // ---------- one card ----------
 function _bnCardHTML(key){var f=_bnFind(key);if(!f)return '';var X=f.X,c=f.c,S=X.S,t=_bnTier(c.t);var SR=_bnSeries(X);var L=SR.by[c.s||S.name]||[c];
@@ -13788,11 +13787,11 @@ function _bnCardHTML(key){var f=_bnFind(key);if(!f)return '';var X=f.X,c=f.c,S=X
   var back='<button class="bn-back" onclick="bnClose()">‹ '+esc(S.name)+'</button>';
   var h=back+'<div class="bn-ch"><h2 class="bn-h1">'+(c.got?'Your card':'Next unlock')+'</h2><span class="bn-rp r-'+t+'">'+esc(_bnRar(t))+'</span></div>'
     +'<div class="bn-stage r-'+t+(c.got?' got':'')+'"><div class="bn-big">'+_bnFace(X,c)+'</div></div>'
-    +'<div class="bn-ct r-'+t+'">'+esc(title)+'</div><div class="bn-cm">'+esc(S.name)+' · card '+((c.no<10?'0':'')+c.no)+'/'+X.all+(c.got?(c.d?' · earned '+_bnDate(c.d):''):' · artwork revealed when earned')+'</div>';
+    +'<div class="bn-ct r-'+t+'">'+esc(title)+'</div><div class="bn-cm">'+esc(S.name)+' · card '+((c.no<10?'0':'')+c.no)+'/'+X.all+(c.got&&c.d?' · earned '+_bnDate(c.d):'')+'</div>';
   if(!c.got){var gp=_bnGap(c);h+='<div class="bn-card bn-hn"><div><span>Highest unlocked</span><b>'+(hi?esc(hi.n):'None yet')+'</b></div><div class="bn-r"><span>This card</span><b class="r-'+t+'">'+esc(String(c.how||c.n).replace(/ \(age-graded for \d+\)$/,''))+'</b></div>'
       +'<p>'+(L.filter(function(x){return x.got;}).length)+' of '+L.length+' '+esc(_bnSerName(c.s||S.name))+' cards collected'+(gp?' · '+esc(gp):'')+'</p></div>';
     var on=_bnChasing(c.n);h+='<button class="bn-big-btn r-'+t+'" onclick="bnChase(&#39;'+esc(key)+'&#39;)">'+(on?'Chasing ✓ · tap to stop':'Chase this card ›')+'</button>'
-      +'<div class="bn-card bn-note"><b>'+(on?(_bnPlan(c)?'Your 6-week plan is in Train › Extras.':'It shows on Train under your class plan.'):'Train towards it at your own pace.')+'</b><span>'+(on?'Log a valid result when you’re ready.':(_bnPlan(c)?'Chasing it gives you a 6-week plan in Train › Extras.':'Chasing it keeps it in front of you on Train.'))+'</span></div>';}
+      +(_bnPlan(c)?'<p class="bn-fine">'+(on?'Your 6-week plan is in Train › Extras':'Comes with a 6-week plan')+'</p>':'');}
   else{var pinned=_bnShelf().indexOf(key)>=0;h+='<div class="bn-btns"><button class="bn-big-btn r-'+t+'" onclick="bnReplay(&#39;'+esc(key)+'&#39;)">Replay the reveal</button><button class="bn-sec" onclick="bnPin(&#39;'+esc(key)+'&#39;)">'+(pinned?'★ On your shelf · unpin':'Pin to trophy shelf ›')+'</button></div>';
     if(nx)h+='<button class="bn-row bn-nxl r-'+_bnTier(nx.t)+'" onclick="bnOpen(&#39;'+esc(_bnKey(X,nx))+'&#39;)"><span class="bn-rt"><b>Next: '+esc(nx.n)+'</b><em>'+esc(_bnRar(nx.t))+(_bnGap(nx)?' · '+esc(_bnGap(nx)):'')+'</em></span><i>›</i></button>';}
   return '<div class="bn-wrap">'+h+'</div>';}
@@ -13827,7 +13826,7 @@ showReveal=function(){var g=_revQ.shift();var m=document.getElementById('revMask
   var prog='';if(c){var L=_bnSeries(X).by[c.s||X.S.name]||[];var gg=L.filter(function(x){return x.got;}).length;prog='<div class="bnr-prog"><div><b>'+esc(_bnSerName(c.s||X.S.name))+' collection</b><span>'+gg+' / '+L.length+'</span></div><span class="bn-bar"><i style="width:'+(L.length?Math.round(gg/L.length*100):0)+'%"></i></span></div>';}
   var key=c?_bnKey(X,c):'';var canPin=c&&_bnShelf().length<3&&_bnShelf().indexOf(key)<0;
   var spark='';for(var i=0;i<(t==='mythic'?8:(t==='legendary'?6:(t==='purple'?4:0)));i++)spark+='<i class="bnr-sp s'+i+'">✦</i>';
-  m.innerHTML='<div class="bnr-in r-'+t+'">'+(g.replay?'<div class="bnr-rp">Replay</div>':'')+'<div class="bnr-kick">'+kick+'</div><div class="bnr-sub">'+(isSet?'Every card in the set':'Earned through your training')+'</div>'
+  m.innerHTML='<div class="bnr-in r-'+t+'">'+(g.replay?'<div class="bnr-rp">Replay</div>':'')+'<div class="bnr-kick">'+kick+'</div>'
     +'<div class="bnr-stage"><div class="bnr-halo"></div>'+spark+'<div class="bnr-card" id="rvCard"><div class="bnr-back"><b>UR</b><span>UnRanked</span></div><div class="bnr-front">'+face+'<span class="bnr-foil"></span></div></div></div>'
     +'<div class="bnr-title">'+esc(title)+'</div><div class="bnr-meta">'+meta+'</div>'+prog
     +'<div class="bnr-btns">'+(canPin&&!g.replay?'<button class="bnr-pin" onclick="bnPin(&#39;'+esc(key)+'&#39;);this.textContent=&#39;★ Pinned&#39;;this.disabled=true">Pin to trophy shelf ›</button>':'')
@@ -13839,6 +13838,7 @@ showReveal=function(){var g=_revQ.shift();var m=document.getElementById('revMask
   setTimeout(function(){card.classList.add('flip');setTimeout(function(){card.classList.add('shown');m.querySelector('.bnr-in').classList.add('lit');},260);},wait);};
 </script><style>.tr-xk .ss-slab{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .tr-freelog{margin-top:14px}.tr-freelog p{margin:6px 2px 0;font-size:12px;color:var(--dim,#9a9aa8);text-align:center}
+.tr-wod .ss-snm{text-transform:uppercase;letter-spacing:.02em;font-weight:800}
 </style><script>/* ===== v116 (2027-01-02, Ash): Train tidy. Extras rows labelled like class blocks (type on top, name underneath);
    a Log button on every day that didn't have one (Coach's Choice, open days), today and past only.
    (v113 source also changed: End of class / recap rows gone from Class; nav order Train · Compete · Athlete · Progress · Recover; battery icon.) ===== */
@@ -13854,10 +13854,14 @@ function _trTitle(s){return String(s||'').toLowerCase().replace(/(^|[\s+\-&(\/])
   var X=(day&&day.xtra)||[];[].forEach.call(d.querySelectorAll('.ss-sec[id^="ssx-ath"]'),function(sec){var n=+sec.id.slice(7);var p=null;try{p=piece(X[n]);}catch(e){}if(!p)return;var K=_trKind(p.title||'');
     var lab=sec.querySelector('.ss-slab'),nm=sec.querySelector('.ss-snm');if(!lab||!nm)return;var rest=String(p.title||'').toLowerCase().replace(new RegExp(K[1].toLowerCase(),'g'),'').replace(/\b(skill|skills|work|conditioning|accessories|core|extra|session)\b/g,'').replace(/[^a-z]/g,'');var gen=!rest;
     var mv=gen?(K[1]==='Conditioning'?(_trModes(p)||_trMoves(p)):_trMoves(p)):'';lab.innerHTML=esc(K[1]);lab.style.color=K[2];if(mv){nm.textContent=mv;}else nm.textContent=_trTitle(p.title);sec.classList.add('tr-xk');ch=true;});
+  // class blocks: no format line under the name; WOD names in capitals like a named workout
+  [].forEach.call(d.querySelectorAll('.tr-plan>.ss-sec'),function(sec){[].forEach.call(sec.querySelectorAll('.ss-sh .tl-prev'),function(x){x.remove();ch=true;});var lab=sec.querySelector('.ss-slab');if(lab&&/^\s*WOD/i.test(lab.textContent)){sec.classList.add('tr-wod');ch=true;}});
+  // re-test nudge: one short line
+  [].forEach.call(d.querySelectorAll('.tl-rt em'),function(e){var t=e.textContent;var m=/last time ([^.—]+?) ago/.exec(t);e.textContent=/Not tested this season/.test(t)?('Not tested this season'+(m?' · last '+m[1]+' ago':'')):t.split('.')[0];ch=true;});
   // a Log button on days without one (today and past only)
   var tw=d.querySelector('.today-wrap')||d;if(!d.querySelector('.today-log')&&ds<=todayStr()){var closed=false;try{closed=!!(day&&(day.focus==='closed'));}catch(e){}
     var done=false;try{done=!!(LOG[ds]&&LOG[ds].pieces&&Object.keys(LOG[ds].pieces).length);}catch(e){}var isT=ds===todayStr();var on=isT?'todayLog()':'openLog(&#39;'+ds+'&#39;)';
-    tw.insertAdjacentHTML('beforeend','<div class="today-log tr-freelog">'+(done?'<button class="btn-primary td-done" onclick="'+on+'">✓ Logged — view or edit</button>':'<button class="btn-primary" onclick="'+on+'">'+(isT?'Log your workout':'Log this day')+'</button>')+'<p>'+(closed?'Trained anyway? Log it here.':'Log what you did today, whatever it was.')+'</p></div>');ch=true;}
+    tw.insertAdjacentHTML('beforeend','<div class="today-log tr-freelog">'+(done?'<button class="btn-primary td-done" onclick="'+on+'">✓ Logged — view or edit</button>':'<button class="btn-primary" onclick="'+on+'">'+(isT?'Log your workout':'Log this day')+'</button>')+'</div>');ch=true;}
   return ch?d.innerHTML:h;}catch(e){return h;}};})();
 </script><style>/* one font: every button uses the app font unless it sets its own */
 button{font-family:inherit}
@@ -13885,6 +13889,7 @@ button{font-family:inherit}
 .tr-tabs,.cmp-tabs,.bn-tabs,.pv-tabs{background:#15151d!important}
 .today-wrap .tr-tabs,.cmp-tabs{margin:0 -14px 14px!important;padding:6px 16px 0!important}
 #myLogMask .mlbody>.bn-tabs{margin:0 0 14px!important;padding:6px 16px 0!important}
+.rb-open em{display:none!important}
 </style><script>/* ===== v117 (2027-01-02): polish after the audit. Progress no longer builds the old page's heavy blocks before replacing it. ===== */
 (function(){try{var _r=pgRecordsHTML,_d=pgDevHTML;pgRecordsHTML=function(){return profilePage==='vault'?'':_r.apply(this,arguments);};pgDevHTML=function(){return profilePage==='vault'?'':_d.apply(this,arguments);};}catch(e){}})();
 (function(){try{var _p=progressChartsHTML;progressChartsHTML=function(){if(profilePage==='vault'&&!_pvLogsNow)return '';return _p.apply(this,arguments);};}catch(e){}})();
