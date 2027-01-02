@@ -14209,4 +14209,16 @@ function _lpHandLink(text,cands){var out=[];try{var R=lgParse(text||'');if(!R.le
     if(st)st.insertAdjacentHTML('beforeend',li);else _lpcStatus('<b>Ratings matched to clubs</b><ul>'+li+'</ul><span>Tap <b>Publish</b>.</span>',false);}catch(e){}},80);return r;};})();
 (function(){var _a=window.lgcAdd;if(typeof _a!=='function')return;window.lgcAdd=function(){var el=document.getElementById('lgcIn');var tx=el?el.value:'';var cands=[];try{if(LGC&&LGC.pairs)cands=_lpHandCands(_lpcP());}catch(e){}
   var r=_a.apply(this,arguments);try{var m=_lpHandLink(tx,cands);if(m.length)showToast(m.join(' · '));}catch(e){}return r;};})();
+</script><style></style><script>/* ===== v126 (2027-01-02, audit fixes).
+   1) Standings cache: _lpS cached by the week's score-text LENGTH, so a corrected score of the same length (245 → 254), a changed
+      challenge, a version change or a new standard kept showing the old table until the app restarted. Now keyed on everything
+      the standings use.
+   2) Before the rating lock, a re-sent rating could auto-move a club UP a division (lpDivOf3 by average), ignoring the coach's
+      manual division (t.dm). Unbroken Ambition (avg 60.7 with Viktor) would have jumped to Division 2 on any re-sent rating.
+      Clubs the coach placed by hand now keep their division; ratings still refresh. ===== */
+_lpS=function(P,w){_lpVRP=P;var k='';try{var ws=[];for(var i=1;i<=w;i++){var W=P.weeks&&P.weeks[i];ws.push(W?[W.type,W.sc||0,W.ch||0,W.std||0]:0);}
+    k=JSON.stringify([P.id||'',w,+P.done||0,P.len||0,P.waive||0,(P.teams||[]).map(function(t){return [t.id,t.div,lpMembers(t).map(function(x){return [x.n,+x.r||0];})];}),ws]);}catch(e){k=String(Math.random());}
+  if(!_lpSC[k]){var ks=Object.keys(_lpSC);if(ks.length>200)ks.forEach(function(q){delete _lpSC[q];});_lpSC[k]=lpStand(P,w);}return _lpSC[k];};
+(function(){var _r=_lpcResolve;_lpcResolve=function(){var keep={};try{(_lpcP().teams||[]).forEach(function(t){if(t.dm)keep[t.id]=t.div;});}catch(e){}
+  var n=_r.apply(this,arguments);try{var moved=0;(_lpcP().teams||[]).forEach(function(t){if(keep[t.id]&&t.div!==keep[t.id]){t.div=keep[t.id];moved++;}});if(moved)saveLGC();}catch(e){}return n;};})();
 </script></body></html>
