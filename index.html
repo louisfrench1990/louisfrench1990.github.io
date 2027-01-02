@@ -14170,4 +14170,43 @@ window.lpScore=(function(_f){return function(){_lpV3='';var r=_f.apply(this,argu
 </style><script>/* ===== v124 (2027-01-02, Ash): 11 more CrossFit Commons (files already uploaded by Ash): Amanda, Barbara, Chelsea, Elizabeth, Eva,
    Kelly, Linda, Lynne, Mary, Nancy, Nicole. ===== */
 ['amanda-green','barbara-green','chelsea-green','elizabeth-green','eva-green','kelly-green','linda-green','lynne-green','mary-green','nancy-green','nicole-green'].forEach(function(k){try{if(CARD_ART_KEYS.indexOf(k)<0)CARD_ART_KEYS.push(k);}catch(e){}});
+</script><style></style><script>/* ===== v125 (2027-01-02, Ash): add someone to a club by hand before they've sent a rating, and link them up when they do.
+   Teams code op hand:[[club, name, rating]] adds a typed name (not on the ratings list) to a club of 2 — same checks as signing
+   a third (room, not already in a club, caps) and, like rm/add, the club stops following its old sign-up message.
+   When that person later sends their rating (Paste & read or Add codes), the app matches it to the typed name — exact, or same
+   first name + surname initial ("Chris W" ↔ "Chris Walker") — and swaps in their real name, phone id and real rating
+   (kept at the typed rating if the real one would break a cap). Works for anyone in a club who isn't on the ratings list. ===== */
+function _lpHandAdd(P,club,name,r){var t=_lpcClubByName(P,club);if(!t)return 'No club called '+club;var cur=lpMembers(t);if(cur.length>=3)return t.name+' already has 3';
+  name=String(name||'').trim().replace(/\s+/g,' ');if(!name)return 'no name for '+t.name;var o=_lpTeamOf(P,name);if(o)return name+' is already in '+o.name;
+  r=Math.round(+r||0);var M=cur.concat([{n:name,r:r,u:''}]);var why=_lpCapWhy(P,M,t.div||'rx');if(why)return t.name+': '+why;
+  _lpSetTrio(t,M);t.j3=Date.now();t.man=Date.now();try{var k=_lpNorm(t.name);if(LGC.joins&&LGC.joins[k])delete LGC.joins[k];}catch(e){}return '';}
+(function(){var _r=window.lpcRead;if(typeof _r!=='function')return;window.lpcRead=function(){var el=document.getElementById('lpcIn');var text=el?el.value:'';var C=[];try{C=_lpTeamCodes(text);}catch(e){}
+  var has=C.some(function(p){return p.hand&&p.hand.length;});var r=_r.apply(this,arguments);if(!has)return r;
+  try{if(typeof LP_PRAC!=='undefined'&&LP_PRAC)return r;var st=document.querySelector('#lgOv .lpc-stat ul');var prev=st?st.innerHTML:'';var P=_lpcP(),ok=[],bad=[];
+    C.forEach(function(p){(p.hand||[]).forEach(function(a){var e=_lpHandAdd(P,a[0],a[1],a[2]);if(e)bad.push(e);else{var t=_lpcClubByName(P,a[0]);ok.push('Added '+a[1]+' to '+t.name+' by hand (rating '+(+a[2]||'–')+'; swaps to their real rating when they send one)');}});});
+    saveLGC();try{lpCoach();}catch(e){}
+    _lpcStatus('<b>Teams code</b><ul>'+prev+ok.map(function(x){return '<li>✓ '+esc(x)+'</li>';}).join('')+bad.map(function(x){return '<li>⚠ '+esc(x)+'</li>';}).join('')+'</ul><span>Check the Teams list, then tap <b>Publish</b>.</span>',!ok.length);
+  }catch(e){}return r;};})();
+
+// link a rating to a hand-typed club member
+function _lpHandCands(P){var L={};((typeof LGC!=='undefined'&&LGC&&LGC.list)||[]).forEach(function(m){L[_lpNameKey(m.n)]=1;});var out=[];
+  (P.teams||[]).forEach(function(t){lpMembers(t).forEach(function(x,i){if(!L[_lpNameKey(x.n)])out.push({t:t,i:i,x:x});});});return out;}
+function _lpHandMatch(h,n){var a=String(h||'').toLowerCase().replace(/\./g,'').trim().split(/\s+/),b=String(n||'').toLowerCase().trim().split(/\s+/);
+  if(a.join(' ')===b.join(' '))return 2;if(!a[0]||a[0]!==b[0])return 0;if(a.length===1)return b.length>1?1:0;return (b[1]&&b[1].indexOf(a[1])===0&&a.slice(2).every(function(w,j){return (b[j+2]||'').indexOf(w)===0;}))?1:0;}
+function _lpHandLink(text,cands){var out=[];try{var R=lgParse(text||'');if(!R.length||!cands.length)return out;var P=_lpcP();
+  R.forEach(function(p){if(!p||!p.n)return;var own=_lpTeamOf(P,p.n);var hits=cands.filter(function(c){return _lpHandMatch(c.x.n,p.n)>0;});
+    var ex=hits.filter(function(c){return _lpHandMatch(c.x.n,p.n)===2;});if(ex.length)hits=ex;
+    if(!hits.length)return;if(hits.length>1){out.push('⚠ '+p.n+' could be '+hits.map(function(c){return c.x.n+' ('+c.t.name+')';}).join(' or ')+' — not linked');return;}
+    var c=hits[0];if(own&&own!==c.t){out.push('⚠ '+p.n+' is already in '+own.name+' — not linked to '+c.x.n+' in '+c.t.name);return;}
+    var M=lpMembers(c.t).map(function(x){return x;}),old=M[c.i],nr=+p.o||0;var M2=M.slice();M2[c.i]={n:p.n,r:nr,u:p.u||old.u||''};
+    var why=nr>0?_lpCapWhy(P,M2,c.t.div||'rx'):'no rating';if(why){M2[c.i].r=+old.r||0;}
+    _lpSetTrio(c.t,M2);out.push('✓ '+(old.n===p.n?p.n+' in '+c.t.name:old.n+' in '+c.t.name+' is now '+p.n)+(why?' (kept rating '+(+old.r||'–')+': '+why+')':' · rating '+(old.r||'–')+' → '+nr));});
+  if(out.length)saveLGC();}catch(e){}return out;}
+// link after the whole read, so the cap gate (which drops a club whose line-up changed inside the read and breaks a cap) never sees it
+(function(){var _r=window.lpcRead;if(typeof _r!=='function')return;window.lpcRead=function(){var el=document.getElementById('lpcIn');var tx=el?el.value:'';var cands=[];try{cands=_lpHandCands(_lpcP());}catch(e){}
+  var r=_r.apply(this,arguments);var m=_lpHandLink(tx,cands);
+  if(m.length)setTimeout(function(){try{try{lpCoach();}catch(e){}var li=m.map(function(x){return '<li>'+esc(x)+'</li>';}).join('');var st=document.querySelector('#lgOv .lpc-stat ul');
+    if(st)st.insertAdjacentHTML('beforeend',li);else _lpcStatus('<b>Ratings matched to clubs</b><ul>'+li+'</ul><span>Tap <b>Publish</b>.</span>',false);}catch(e){}},80);return r;};})();
+(function(){var _a=window.lgcAdd;if(typeof _a!=='function')return;window.lgcAdd=function(){var el=document.getElementById('lgcIn');var tx=el?el.value:'';var cands=[];try{if(LGC&&LGC.pairs)cands=_lpHandCands(_lpcP());}catch(e){}
+  var r=_a.apply(this,arguments);try{var m=_lpHandLink(tx,cands);if(m.length)showToast(m.join(' · '));}catch(e){}return r;};})();
 </script></body></html>
